@@ -42,28 +42,5 @@
     };
     document.addEventListener('classtools:tab', changed);
     document.addEventListener('classtools:part', changed);
-    // The help of a piece comes in a balloon under it, or over it. A tool fills the board and the board does not scroll,
-    // so when there is no room on either side the balloon stays inside the screen, over the piece. Only the box of the
-    // notes is watched, once the piece puts it on the page.
-    const inSight = (b) => {
-        const r = b.getBoundingClientRect();
-        if (!r.height || r.bottom <= innerHeight - 8) { return; }
-        b.style.top = (Math.max(8, innerHeight - r.height - 8) + (scrollY || 0)) + 'px';
-        b.classList.remove('sg-punta-arriba', 'sg-punta-abajo');
-    };
-    const watchBox = (box) => {
-        new MutationObserver(() => box.querySelectorAll('.sg-globo').forEach(inSight))
-            .observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
-    };
-    const found = document.querySelector('body > .sg-notas');
-    if (found) {
-        watchBox(found);
-    } else {
-        const waiting = new MutationObserver(() => {
-            const box = document.querySelector('body > .sg-notas');
-            if (box) { waiting.disconnect(); watchBox(box); }
-        });
-        waiting.observe(document.body, { childList: true });
-    }
     window.ClasstoolsPieces = { name };
 })();
