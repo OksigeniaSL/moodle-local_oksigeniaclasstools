@@ -104,6 +104,9 @@
 .ct-ch-seguir strong { display: block; font-size: 1.02rem; line-height: 1.2; }
 .ct-ch-sin { display: flex; align-items: center; gap: .75rem; padding: .7rem; border: 2px dashed var(--borde); border-radius: 20px; color: var(--azul-osc); text-decoration: none; transition: border-color .15s, background-color .15s; }
 .ct-ch-sin:hover, .ct-ch-sin:focus-visible { border-color: var(--azul); background: var(--azul-suave); color: var(--azul-osc); text-decoration: none; }
+/* A theme may underline every link of the page in dark mode, by id and with many :not() (meant for links within a
+   text): these are whole cards, so they stay without it, as in light. */
+.ct-ch-curso, .ct-ch-curso:hover, .ct-ch-seguir, .ct-ch-seguir:hover, .ct-ch-sin, .ct-ch-sin:hover { text-decoration: none !important; }
 .ct-ch-sin strong { display: block; line-height: 1.2; }
 /* «Propose an improvement» (Marandu): the same card as the board without a course, as a button. */
 .ct-ch-proponer { width: 100%; background: none; font: inherit; text-align: start; cursor: pointer; }
