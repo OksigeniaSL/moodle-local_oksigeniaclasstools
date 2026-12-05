@@ -253,5 +253,41 @@ function xmldb_local_oksigeniaclasstools_upgrade($oldversion) {
         }
         upgrade_plugin_savepoint(true, 2026120107, 'local', 'oksigeniaclasstools');
     }
+    if ($oldversion < 2026120500) {
+        // «Sugerencias» and «No entiendo algo» of the kit of Oksigenia (copied from Marandu): their own tables.
+        if (!$dbman->table_exists('local_oksigeniaclasstools_proposal')) {
+            $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_oksigeniaclasstools_proposal');
+        }
+        $table = new xmldb_table('local_oksigeniaclasstools_proposal');
+        // Since Marandu 0.76.0, what each mark rounds; since 0.77.0, the piece of a doubt and its answer.
+        $fields = [
+            new xmldb_field('anchors', XMLDB_TYPE_TEXT, null, null, null, null, null, 'marks'),
+            new xmldb_field('piece', XMLDB_TYPE_CHAR, '255', null, null, null, null, 'anchors'),
+            new xmldb_field('noteid', XMLDB_TYPE_INTEGER, '10', null, null, null, null, 'piece'),
+        ];
+        foreach ($fields as $field) {
+            if (!$dbman->field_exists($table, $field)) {
+                $dbman->add_field($table, $field);
+            }
+        }
+        foreach (['local_oksigeniaclasstools_note', 'local_oksigeniaclasstools_help'] as $name) {
+            if (!$dbman->table_exists($name)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', $name);
+            }
+        }
+        // Since Marandu 0.80.0, the scope of each: a centre of a site that several share (README, «Ámbitos»).
+        $scopes = [
+            'local_oksigeniaclasstools_proposal' => 'noteid',
+            'local_oksigeniaclasstools_note' => 'timemissed',
+            'local_oksigeniaclasstools_help' => 'timemodified',
+        ];
+        foreach ($scopes as $name => $after) {
+            $field = new xmldb_field('scope', XMLDB_TYPE_CHAR, '100', null, null, null, null, $after);
+            if (!$dbman->field_exists(new xmldb_table($name), $field)) {
+                $dbman->add_field(new xmldb_table($name), $field);
+            }
+        }
+        upgrade_plugin_savepoint(true, 2026120500, 'local', 'oksigeniaclasstools');
+    }
     return true;
 }

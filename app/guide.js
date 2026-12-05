@@ -63,9 +63,8 @@
         return tool;
     };
     const lines = (key) => t(key).split('\n').map((x) => x.trim()).filter(Boolean);
-    // «Propose an improvement» (Marandu, when the site has it), under the title, in the head that stays while reading: the
-    // guide closes, so the picture is of the board, and the screen the proposal comes from is the tool, game or material
-    // on it.
+    // «Sugerencias» (the kit of Oksigenia), under the title, in the head that stays while reading: the guide closes, so
+    // the picture is of the board, and the screen the suggestion comes from is the tool, game or material on it.
     const proposal = site && site.proposal ? site.proposal : null;
     const screenName = () => {
         const id = which();
@@ -157,7 +156,13 @@
         if (e.target.closest('[data-a="propose"]')) {
             const screen = screenName();
             close();
-            if (window.MaranduProposal) { window.MaranduProposal.open({ component: proposal.component, screen }); }
+            if (window.ClasstoolsPieces) { window.ClasstoolsPieces.name(); }
+            if (window.MaranduProposal) {
+                window.MaranduProposal.open({
+                    component: proposal.component, screen, tool: proposal.tool, release: proposal.release,
+                    service: proposal.service, notes: proposal.notes, keeper: !!proposal.keeper,
+                });
+            }
             return;
         }
         if (e.target.closest('[data-a="wide"]')) {

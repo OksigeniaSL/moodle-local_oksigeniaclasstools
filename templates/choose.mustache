@@ -35,7 +35,7 @@
     * album - the teacher's stickers, when they are on: got (how many, as text) and json (what the page draws)
     * sala - the teachers' room, when it is on: joined, count, span, others (texts), json (what the page draws), ajax
       (Moodle's AJAX service), sesskey
-    * proposal - «Propose an improvement» of Marandu, when the site has it: component, label, screen
+    * proposal - «Sugerencias» of the kit of Oksigenia: component, label, screen, tool, release, service, notes, count, keeper
 
     Example context (json):
     {
@@ -65,7 +65,9 @@
         "sala": {"joined": false, "count": "3 in the room", "span": "It counts the last 12 weeks.",
             "others": "And 9 more colleagues play with their classes.", "json": "{}",
             "ajax": "https://example.org/lib/ajax/service.php", "sesskey": "abc"},
-        "proposal": {"component": "local_oksigeniaclasstools", "label": "Propose an improvement", "screen": "Which class?"}
+        "proposal": {"component": "local_oksigeniaclasstools", "label": "Suggestions", "screen": "Which class?", "tool": "Classroom tools",
+            "release": "1.5.0", "service": "local_oksigeniaclasstools_proposal_send", "notes": "local_oksigeniaclasstools_notes",
+            "count": 0, "keeper": "0"}
     }
 }}
 <div class="ct-ch">
@@ -95,13 +97,13 @@
         </div>
     </header>
     {{#stages.0}}
-    <div class="ct-ch-filtros" role="group" aria-label="{{#str}} choose_filter, local_oksigeniaclasstools {{/str}}">
+    <div class="ct-ch-filtros" data-oks-anchor="choose.stages" role="group" aria-label="{{#str}} choose_filter, local_oksigeniaclasstools {{/str}}">
         <button type="button" aria-pressed="true" data-mode="">{{#str}} choose_all, local_oksigeniaclasstools {{/str}}</button>
         {{#stages}}<button type="button" aria-pressed="false" data-mode="{{mode}}" class="ct-mode-{{mode}}">{{name}}</button>{{/stages}}
     </div>
     {{/stages.0}}
     <div class="ct-ch-cuerpo">
-        <div class="ct-ch-rejilla" data-ajax="{{ajax}}" data-sesskey="{{sesskey}}">
+        <div class="ct-ch-rejilla" data-oks-anchor="choose.classes" data-ajax="{{ajax}}" data-sesskey="{{sesskey}}">
             {{#courses}}
             <div class="ct-ch-sitio" data-id="{{id}}" data-name="{{name}}" data-mode="{{mode}}" data-cat="{{categoryid}}" data-oculto="{{#hidden}}1{{/hidden}}{{^hidden}}0{{/hidden}}"{{#hidden}} hidden{{/hidden}}>
             <a class="ct-ch-curso ct-mode-{{mode}}" href="{{url}}">
@@ -115,7 +117,7 @@
                     </span>
                 </span>
             </a>
-            <button type="button" class="ct-ch-ocultar" aria-label="{{#str}} choose_hide, local_oksigeniaclasstools {{/str}}: {{name}}" title="{{#str}} choose_hide, local_oksigeniaclasstools {{/str}}" data-hide="{{#str}} choose_hide, local_oksigeniaclasstools {{/str}}" data-show="{{#str}} choose_unhide, local_oksigeniaclasstools {{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path class="ct-ch-tachado" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+            <button type="button" class="ct-ch-ocultar" data-oks-anchor="choose.hide" aria-label="{{#str}} choose_hide, local_oksigeniaclasstools {{/str}}: {{name}}" title="{{#str}} choose_hide, local_oksigeniaclasstools {{/str}}" data-hide="{{#str}} choose_hide, local_oksigeniaclasstools {{/str}}" data-show="{{#str}} choose_unhide, local_oksigeniaclasstools {{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path class="ct-ch-tachado" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
             </div>
             {{/courses}}
             <p class="ct-ch-nada" id="ct-ch-nada" hidden>{{#str}} choose_none_found, local_oksigeniaclasstools {{/str}}</p>
@@ -123,13 +125,13 @@
         </div>
         <aside class="ct-ch-panel">
             {{#continue}}
-            <a class="ct-ch-seguir" href="{{url}}">
+            <a class="ct-ch-seguir" data-oks-anchor="choose.continue" href="{{url}}">
                 <img src="{{image}}" alt="" loading="lazy">
                 <span><span class="ct-ch-ante">{{#str}} choose_continue, local_oksigeniaclasstools {{/str}}</span><strong>{{name}}</strong></span>
             </a>
             {{/continue}}
             {{#album}}
-            <div class="ct-ch-logros" id="ct-ch-logros" data-album="{{json}}">
+            <div class="ct-ch-logros" data-oks-anchor="choose.album" id="ct-ch-logros" data-album="{{json}}">
                 <span class="ct-ch-ante">{{#str}} app_cr_album, local_oksigeniaclasstools {{/str}}</span>
                 <strong class="ct-ch-logros-n">{{got}}</strong>
                 {{#split}}<span class="ct-ch-nota ct-ch-logros-reparto">{{split}}</span>{{/split}}
@@ -138,7 +140,7 @@
             </div>
             {{/album}}
             {{#sala}}
-            <div class="ct-ch-sala" id="ct-ch-sala" data-sala="{{json}}" data-ajax="{{ajax}}" data-sesskey="{{sesskey}}">
+            <div class="ct-ch-sala" data-oks-anchor="choose.room" id="ct-ch-sala" data-sala="{{json}}" data-ajax="{{ajax}}" data-sesskey="{{sesskey}}">
                 <span class="ct-ch-ante">{{#str}} sala, local_oksigeniaclasstools {{/str}}</span>
                 <strong class="ct-ch-logros-n">{{count}}</strong>
                 <div class="ct-ch-sala-caras" id="ct-ch-sala-caras" aria-hidden="true"></div>
@@ -148,12 +150,12 @@
                 <p class="ct-ch-nota">{{#str}} sala_join_note, local_oksigeniaclasstools {{/str}}</p>
             </div>
             {{/sala}}
-            <a class="ct-ch-sin" href="{{standalone}}">
+            <a class="ct-ch-sin" data-oks-anchor="choose.standalone" href="{{standalone}}">
                 <span class="ct-ch-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
                 <span><strong>{{#str}} standalone, local_oksigeniaclasstools {{/str}}</strong><span class="ct-ch-nota">{{#str}} choose_standalone_desc, local_oksigeniaclasstools {{/str}}</span></span>
             </a>
             {{#remote}}
-            <div class="ct-ch-mando">
+            <div class="ct-ch-mando" data-oks-anchor="choose.remote">
                 <span class="ct-ch-ante">{{#str}} choose_remote, local_oksigeniaclasstools {{/str}}</span>
                 {{#on}}<div class="ct-ch-qr" id="ct-ch-qr" data-url="{{url}}"></div>
                 <p class="ct-ch-nota">{{#str}} choose_remote_on, local_oksigeniaclasstools {{/str}}</p>{{/on}}
@@ -161,7 +163,9 @@
             </div>
             {{/remote}}
             {{#proposal}}
-            <button type="button" class="ct-ch-sin ct-ch-proponer" data-marandu-proposal="{{component}}" data-screen="{{screen}}">
+            <button type="button" class="ct-ch-sin ct-ch-proponer" data-marandu-proposal="{{component}}" data-screen="{{screen}}"
+                data-tool="{{tool}}" data-release="{{release}}" data-service="{{service}}" data-notes-service="{{notes}}"
+                data-notes="{{count}}" data-keeper="{{keeper}}">
                 <span class="ct-ch-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
                 <strong>{{label}}</strong>
             </button>

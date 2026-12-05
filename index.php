@@ -62,15 +62,14 @@ if (!$id) {
             }
         }
         $PAGE->requires->js_call_amd('local_oksigeniaclasstools/choose', 'init');
-        // «Propose an improvement» of Marandu, when the site has it: its script opens it from the button of the panel
-        // (its styles come with every page of Moodle).
+        // «Sugerencias» of the kit of Oksigenia: its script opens it from the card of the panel, and draws the notes of
+        // the centre on the named pieces of the page.
         $proposal = local_oksigeniaclasstools_proposal();
-        if ($proposal && \local_oksigeniamarandu\api::proposal_js()) {
+        if ($proposal && \local_oksigeniaclasstools\local\proposals::js()) {
             $choose['proposal'] = [
-                'component' => 'local_oksigeniaclasstools',
-                'label' => $proposal['label'],
                 'screen' => get_string('choose', 'local_oksigeniaclasstools'),
-            ];
+                'keeper' => $proposal['keeper'] ? '1' : '0',
+            ] + array_intersect_key($proposal, array_flip(['component', 'label', 'tool', 'release', 'service', 'notes', 'count']));
         }
     }
     echo $OUTPUT->header();

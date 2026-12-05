@@ -32,6 +32,8 @@ use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use local_oksigeniaclasstools\local\hidden;
+use local_oksigeniaclasstools\local\notes;
+use local_oksigeniaclasstools\local\proposals;
 use local_oksigeniaclasstools\local\quizimages;
 use local_oksigeniaclasstools\local\remote;
 use local_oksigeniaclasstools\local\sala;
@@ -109,6 +111,33 @@ class provider implements
             'timecreated' => 'privacy:metadata:shared:timecreated',
             'timemodified' => 'privacy:metadata:shared:timemodified',
         ], 'privacy:metadata:shared');
+        // «Sugerencias» and «No entiendo algo», from the kit of Oksigenia.
+        $collection->add_database_table(proposals::TABLE, [
+            'userid' => 'privacy:metadata:proposal:userid',
+            'body' => 'privacy:metadata:proposal:body',
+            'pageurl' => 'privacy:metadata:proposal:pageurl',
+            'doneby' => 'privacy:metadata:proposal:doneby',
+            'browser' => 'privacy:metadata:proposal:browser',
+            'anchors' => 'privacy:metadata:proposal:anchors',
+            'note' => 'privacy:metadata:proposal:note',
+            'remoteby' => 'privacy:metadata:proposal:remoteby',
+            'timecreated' => 'privacy:metadata:proposal:timecreated',
+        ], 'privacy:metadata:proposal');
+        $collection->add_database_table(notes::TABLE, [
+            'userid' => 'privacy:metadata:note:userid',
+            'body' => 'privacy:metadata:note:body',
+            'questions' => 'privacy:metadata:note:questions',
+        ], 'privacy:metadata:note');
+        $collection->add_database_table(notes::HELP, [
+            'userid' => 'privacy:metadata:help:userid',
+            'body' => 'privacy:metadata:help:body',
+        ], 'privacy:metadata:help');
+        $collection->add_external_location_link('proposalreceiver', [
+            'body' => 'privacy:metadata:proposalreceiver:body',
+            'pageurl' => 'privacy:metadata:proposalreceiver:pageurl',
+            'browser' => 'privacy:metadata:proposalreceiver:browser',
+            'image' => 'privacy:metadata:proposalreceiver:image',
+        ], 'privacy:metadata:proposalreceiver');
         if (class_exists('\\core_ai\\manager')) {
             $collection->add_subsystem_link('core_ai', [], 'privacy:metadata:core_ai');
         }
@@ -183,6 +212,10 @@ class provider implements
               WHERE s.userid = :userid',
             ['level' => CONTEXT_USER, 'userid' => $userid]
         );
+        // The suggestions are of the whole site: they go with the person's own context.
+        if (self::has_suggestions($userid)) {
+            $contextlist->add_user_context($userid);
+        }
         return $contextlist;
     }
 
@@ -230,6 +263,9 @@ class provider implements
                 'SELECT userid FROM {local_oksigeniaclasstools_shared} WHERE userid = :userid',
                 ['userid' => $context->instanceid]
             );
+            if (self::has_suggestions((int) $context->instanceid)) {
+                $userlist->add_user((int) $context->instanceid);
+            }
             return;
         }
         if ($context->contextlevel != CONTEXT_COURSE) {
@@ -317,6 +353,7 @@ class provider implements
                         ], $items)]
                     );
                 }
+                self::export_suggestions($context, (int) $userid);
                 continue;
             }
             if ($context->contextlevel != CONTEXT_COURSE) {
@@ -449,6 +486,7 @@ class provider implements
         if ($context->contextlevel == CONTEXT_USER) {
             remote::delete((int) $context->instanceid);
             \local_oksigeniaclasstools\local\shared::delete_user((int) $context->instanceid);
+            self::delete_suggestions((int) $context->instanceid);
         }
         if ($context->contextlevel == CONTEXT_COURSE) {
             $DB->delete_records('local_oksigeniaclasstools_picks', ['courseid' => $context->instanceid]);
@@ -472,6 +510,7 @@ class provider implements
             if ($context->contextlevel == CONTEXT_USER && (int) $context->instanceid === (int) $userid) {
                 remote::delete((int) $userid);
                 \local_oksigeniaclasstools\local\shared::delete_user((int) $userid);
+                self::delete_suggestions((int) $userid);
                 continue;
             }
             if ($context->contextlevel != CONTEXT_COURSE) {
@@ -503,6 +542,7 @@ class provider implements
         if ($context->contextlevel == CONTEXT_USER && in_array($context->instanceid, $userlist->get_userids())) {
             remote::delete((int) $context->instanceid);
             \local_oksigeniaclasstools\local\shared::delete_user((int) $context->instanceid);
+            self::delete_suggestions((int) $context->instanceid);
             return;
         }
         if ($context->contextlevel != CONTEXT_COURSE || !$userlist->get_userids()) {
@@ -521,6 +561,86 @@ class provider implements
         self::delete_live((int) $context->instanceid, $userlist->get_userids());
         foreach ($userlist->get_userids() as $userid) {
             get_file_storage()->delete_area_files($context->id, 'local_oksigeniaclasstools', quizimages::AREA, $userid);
+        }
+    }
+
+    /**
+     * Whether the person has anything in «Sugerencias» or «No entiendo algo»: a suggestion they made, closed or passed to
+     * Oksigenia, a note they pinned or answered, or a help they made of an answer.
+     *
+     * @param int $userid
+     * @return bool
+     */
+    private static function has_suggestions(int $userid): bool {
+        global $DB;
+        return $DB->record_exists_select(
+            proposals::TABLE,
+            'userid = ? OR doneby = ? OR remoteby = ?',
+            [$userid, $userid, $userid]
+        )
+            || $DB->record_exists(notes::TABLE, ['userid' => $userid])
+            || $DB->record_exists(notes::HELP, ['userid' => $userid]);
+    }
+
+    /**
+     * Exports the suggestions the person made and the notes they pinned or answered.
+     *
+     * @param \context $context Their own context.
+     * @param int $userid
+     */
+    private static function export_suggestions(\context $context, int $userid): void {
+        global $DB;
+        $proposals = $DB->get_records(proposals::TABLE, ['userid' => $userid], 'id');
+        $notes = $DB->get_records(notes::TABLE, ['userid' => $userid], 'id');
+        if (!$proposals && !$notes) {
+            return;
+        }
+        writer::with_context($context)->export_data(
+            [get_string('proposal:button', 'local_oksigeniaclasstools')],
+            (object) [
+                'proposals' => array_values(array_map(fn($one) => [
+                    'screen' => (string) $one->screen,
+                    'url' => (string) $one->pageurl,
+                    'text' => $one->body,
+                    'status' => $one->status,
+                    'time' => transform::datetime($one->timecreated),
+                ], $proposals)),
+                'notes' => array_values(array_map(fn($one) => [
+                    'piece' => (string) $one->label,
+                    'text' => $one->body,
+                    'time' => transform::datetime($one->timecreated),
+                ], $notes)),
+            ]
+        );
+    }
+
+    /**
+     * Deletes the suggestions of a person, with their pictures. Those they closed or passed on stay, without who did it;
+     * the notes they pinned or answered stay for the centre, without who, and their questions leave the notes.
+     *
+     * @param int $userid
+     */
+    private static function delete_suggestions(int $userid): void {
+        global $DB;
+        foreach ($DB->get_fieldset_select(proposals::TABLE, 'id', 'userid = ?', [$userid]) as $proposalid) {
+            get_file_storage()->delete_area_files(
+                \context_system::instance()->id,
+                'local_oksigeniaclasstools',
+                proposals::AREA,
+                (int) $proposalid
+            );
+        }
+        $DB->delete_records(proposals::TABLE, ['userid' => $userid]);
+        $DB->set_field(proposals::TABLE, 'doneby', null, ['doneby' => $userid]);
+        $DB->set_field(proposals::TABLE, 'remoteby', null, ['remoteby' => $userid]);
+        $DB->set_field(notes::TABLE, 'userid', null, ['userid' => $userid]);
+        $DB->set_field(notes::HELP, 'userid', null, ['userid' => $userid]);
+        foreach ($DB->get_records_select(notes::TABLE, 'questions IS NOT NULL') as $note) {
+            $questions = (array) json_decode((string) $note->questions, true);
+            $kept = array_values(array_filter($questions, fn($q) => (int) ($q['userid'] ?? 0) !== $userid));
+            if (count($kept) !== count($questions)) {
+                $DB->set_field(notes::TABLE, 'questions', json_encode($kept, JSON_UNESCAPED_UNICODE), ['id' => $note->id]);
+            }
         }
     }
 }

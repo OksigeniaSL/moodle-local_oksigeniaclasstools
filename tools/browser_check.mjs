@@ -976,8 +976,9 @@ const CHECKS = {
         await window.shot('guide-index');
         return '';
     },
-    // «Propose an improvement» of Marandu (a pretend one on /proposal.html): under the title of the guide, and of its
-    // index, it closes the guide and opens the proposal with the tool on screen, game or material as its screen.
+    // «Sugerencias» of the kit of Oksigenia (a pretend sheet on /proposal.html): under the title of the guide, and of its
+    // index, it closes the guide and opens the sheet with the tool on screen, game or material as its screen, and the
+    // services and version of Classtools; the pieces of the board carry their common names.
     'guide-proposal': async () => {
         const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         const opened = window.FAKE_PROPOSALS;
@@ -986,12 +987,16 @@ const CHECKS = {
         await sleep(200);
         let sheet = await open();
         let button = sheet.querySelector('.ct-guia-cabeza [data-a="propose"]');
-        if (!button || !/Propose an improvement/.test(button.textContent)) { return 'no «Propose an improvement» in the guide'; }
+        if (!button || !/Suggestions/.test(button.textContent)) { return 'no «Suggestions» in the guide'; }
+        if (document.querySelector('#h-quien').getAttribute('data-oks-anchor') !== 'tools.picker'
+            || document.querySelector('#t-quien').getAttribute('data-oks-anchor') !== 'tabs.picker') { return 'the pieces have no names'; }
         await window.shot('guide-proposal');
         button.click();
         await sleep(150);
         if (!sheet.hidden) { return 'the guide stays open over the board'; }
-        if (opened.length !== 1 || opened[0].component !== 'local_oksigeniaclasstools' || opened[0].screen !== 'Whose turn?') {
+        if (opened.length !== 1 || opened[0].component !== 'local_oksigeniaclasstools' || opened[0].screen !== 'Whose turn?'
+            || opened[0].service !== 'local_oksigeniaclasstools_proposal_send' || opened[0].notes !== 'local_oksigeniaclasstools_notes'
+            || opened[0].release !== '1.5.0' || opened[0].keeper !== false) {
             return `the proposal opened with ${JSON.stringify(opened)}`;
         }
         // A tool without a guide of its own: the index, and the screen is the name of its tab.
@@ -1000,20 +1005,20 @@ const CHECKS = {
         sheet = await open();
         if (!sheet.querySelector('.ct-guia-indice')) { return 'no index for the QR'; }
         button = sheet.querySelector('.ct-guia-cabeza [data-a="propose"]');
-        if (!button) { return 'no «Propose an improvement» on the index'; }
+        if (!button) { return 'no «Suggestions» on the index'; }
         await window.shot('guide-proposal-index');
         button.click();
         await sleep(150);
         if (opened.length !== 2 || opened[1].screen !== 'QR') { return `from the index, the proposal opened with ${JSON.stringify(opened[1])}`; }
         return '';
     },
-    // Without Marandu (or for a student), no button.
+    // For whoever may not propose (or a student), no button.
     'guide-no-proposal': async () => {
         const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         document.querySelector('#b-guia').click();
         await sleep(250);
         const sheet = document.querySelector('.ct-guia');
-        return sheet && !sheet.hidden && !sheet.querySelector('[data-a="propose"]') ? '' : 'a proposal button without Marandu';
+        return sheet && !sheet.hidden && !sheet.querySelector('[data-a="propose"]') ? '' : 'a «Suggestions» button for whoever may not propose';
     },
     // Every guide has all its parts, valid levels and sources, in the language of the board.
     'guides-complete': async () => {
@@ -3085,10 +3090,12 @@ const server = createServer((req, res) => {
         res.writeHead(200, { 'Content-Type': 'text/html' }); res.end(html); return;
     }
     if (path === '/proposal.html') {
-        // The board with «Propose an improvement» of Marandu, as Moodle gives it to a teacher, and a pretend Marandu that
-        // keeps what it was asked to open.
+        // The board with «Sugerencias», as Moodle gives it to a teacher, and a pretend sheet that keeps what it was asked
+        // to open.
         const config = '<script>window.FAKE_PROPOSALS = []; window.MaranduProposal = { open: (o) => window.FAKE_PROPOSALS.push(o) };'
-            + 'window.CLASSTOOLS_SITE = { teacher: true, proposal: { component: "local_oksigeniaclasstools", label: "Propose an improvement" } };</script>\n';
+            + 'window.CLASSTOOLS_SITE = { teacher: true, proposal: { component: "local_oksigeniaclasstools", label: "Suggestions", tool: "Class tools",'
+            + ' release: "1.5.0", service: "local_oksigeniaclasstools_proposal_send", notes: "local_oksigeniaclasstools_notes", count: 0, keeper: false },'
+            + ' pieces: { \'.pestana[data-h="quien"]\': "tabs.picker", "#h-quien": "tools.picker" } };</script>\n';
         const html = readFileSync(join(APP, 'index.html'), 'utf8').replace('<script src="strings.js"></script>', '<script src="/fake.js"></script>\n' + config + '<script src="strings.js"></script>');
         res.writeHead(200, { 'Content-Type': 'text/html' }); res.end(html); return;
     }

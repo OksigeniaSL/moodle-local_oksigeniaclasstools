@@ -294,4 +294,20 @@ $functions = [
         'type' => 'write',
         'ajax' => true,
     ],
+    'local_oksigeniaclasstools_proposal_send' => [
+        'classname' => \local_oksigeniaclasstools\external\proposal_send::class,
+        'description' => 'A proposal of improvement of a tool, with the picture of its screen.',
+        'type' => 'write',
+        'capabilities' => 'local/oksigeniaclasstools:propose',
+        'ajax' => true,
+        'loginrequired' => true,
+    ],
+    'local_oksigeniaclasstools_notes' => [
+        'classname' => \local_oksigeniaclasstools\external\notes::class,
+        'description' => '«No entiendo algo»: the notes on the pieces of a page, the help of a piece, and pinning notes.',
+        'type' => 'write',
+        'capabilities' => 'local/oksigeniaclasstools:propose',
+        'ajax' => true,
+        'loginrequired' => true,
+    ],
 ];

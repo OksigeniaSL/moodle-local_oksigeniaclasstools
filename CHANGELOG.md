@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.5.0 (2026-12-05)
+
+- «Suggestions» is now part of Classtools and no longer needs Oksigenia Marandu. In the head of the teacher's guide and
+  in the panel of «Which class?», a teacher marks on a picture of the screen an idea or something that does not work.
+  Whoever gathers them reads, answers and closes them on their own page (Site administration › Reports › Class tools:
+  Suggestions), with a summary of the ideas each day, and whoever proposed gets the answer. What is about the tool
+  itself can be passed to Oksigenia, without the name or the email of the person. With Marandu on the site, what does
+  not work also arrives by Telegram.
+- «I don't understand something», in the same sheet: the teacher rounds a piece of the board (a tab, a tool, a game, a
+  material, a button of the top bar) or of «Which class?», and its help comes up at once (for the tools, games and
+  materials, what the teacher's guide says they are for). If it does not make it clear, they ask; the answer can stay
+  pinned on that piece for every teacher, and become its help.
+- New capabilities: `local/oksigeniaclasstools:propose` (every account) and `local/oksigeniaclasstools:proposals`
+  (managers). The button on the board is now called «Suggestions».
+
 ## 1.4.0 (2026-11-27)
 
 - The notice of a board shared with the class names the board in its subject when it has a name of its own

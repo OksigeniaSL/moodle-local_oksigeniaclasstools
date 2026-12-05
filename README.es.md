@@ -144,6 +144,14 @@ Después, *Administración del sitio → Notificaciones* para terminar la instal
 gestor) abre las herramientas con los alumnos de un curso. Guardar equipos como grupos del curso necesita además
 `moodle/course:managegroups`.
 
+**Sugerencias**: en la pizarra (en la cabecera de la Guía docente) y en «¿Con qué clase?», un profesor manda una idea o
+algo que no funciona, marcado sobre una captura de la pantalla, o rodea una pieza que no entiende y le sale su ayuda al
+momento; si no le aclara, pregunta, y la respuesta puede quedarse pegada en esa pieza para todos. Les llegan a los
+administradores del sitio (o a las personas de Oksigenia Marandu, si el sitio lo tiene) y a quien tenga
+`local/oksigeniaclasstools:proposals` (por defecto, los gestores), que las leen, responden y cierran en *Administración
+del sitio → Informes → Herramientas de clase: Sugerencias*, con un resumen de las ideas cada día. Proponer necesita
+`local/oksigeniaclasstools:propose` (por defecto, toda cuenta; en la pizarra solo la ven los profesores).
+
 **Profesores**: dentro de cada herramienta, sus propias listas, ruedas de letras, candados, concursos, canciones y páginas de
 la pizarra, y las opciones de cada juego. Las listas pegadas a mano y «¿Quién falta hoy?» se quedan en su navegador;
 el marcador, las ruedas de letras, los candados, los concursos, las canciones y las páginas de la pizarra se guardan además en
@@ -177,6 +185,11 @@ borran con su curso o su usuario:
 - `local_oksigeniaclasstools_shared`: las listas de clase, ruedas de letras y candados que un profesor comparte con el
   centro, con su autor. Se exportan y se borran con los datos del autor y se borran con el usuario; se quedan aunque se
   borre un curso.
+- `local_oksigeniaclasstools_proposal`, `local_oksigeniaclasstools_note` y `local_oksigeniaclasstools_help`: las
+  sugerencias (quién, la página, el texto, el navegador y la captura de la pantalla con sus marcas), las notas pegadas en
+  las piezas con las dudas que responden, y las ayudas hechas con una respuesta. Se exportan con el usuario y se borran
+  con él: sus sugerencias y sus capturas se van; lo que respondió, cerró o pegó se queda para el centro sin su nombre, y
+  sus dudas salen de las respuestas.
 
 **Las copias de seguridad del curso** llevan lo que la pizarra guarda del curso: siempre el uso de las pizarras y,
 con usuarios, lo que guarda cada profesor de cada herramienta, los turnos, los usos de los cromos en el curso y las
@@ -185,7 +198,10 @@ profesor son del profesor, no del curso, y no van. Restaurada en un curso que ya
 cada herramienta se queda con su versión más nueva (para que venga cualquier dato del curso hay que sobrescribir su
 configuración, como hace Moodle).
 
-Sin servicios externos, sin CDN y sin seguimiento: todo lo que necesita la pantalla viene con el plugin.
+Sin CDN y sin seguimiento: todo lo que necesita la pantalla viene con el plugin. Lo único que sale del sitio es una
+sugerencia que quien las lee pasa a Oksigenia con «Pasar a Oksigenia», porque es de la herramienta y no del centro: su
+texto, la página, el navegador y la captura con sus marcas, nunca el nombre ni el correo de la persona (a
+`https://aravo.oksigenia.com/v1/propuestas`).
 
 La pantalla está hecha para la pantalla del aula, así que no tiene sitio en la app móvil de Moodle. En un móvil, el mando del
 profesor y el lado de los alumnos de una sesión en vivo se abren en el navegador, desde su código QR.

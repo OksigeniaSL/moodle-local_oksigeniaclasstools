@@ -22,7 +22,9 @@ use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
 use core_privacy\tests\provider_testcase;
 use local_oksigeniaclasstools\local\kept;
+use local_oksigeniaclasstools\local\notes;
 use local_oksigeniaclasstools\local\picks;
+use local_oksigeniaclasstools\local\proposals;
 use local_oksigeniaclasstools\local\quizimages;
 
 defined('MOODLE_INTERNAL') || die();
@@ -64,6 +66,56 @@ final class provider_test extends provider_testcase {
         $this->assertContains('core_message', $tables);
         $this->assertContains('core_files', $tables);
         $this->assertContains(\local_oksigeniaclasstools\local\hidden::PREF, $tables);
+        $this->assertContains(proposals::TABLE, $tables);
+        $this->assertContains(notes::TABLE, $tables);
+        $this->assertContains(notes::HELP, $tables);
+        $this->assertContains('proposalreceiver', $tables);
+    }
+
+    public function test_the_suggestions(): void {
+        global $DB;
+        $this->resetAfterTest();
+        $gen = $this->getDataGenerator();
+        [$teacher, $keeper, $other] = [$gen->create_user(), $gen->create_user(), $gen->create_user()];
+        $now = time();
+        $proposal = $DB->insert_record(proposals::TABLE, ['userid' => $teacher->id, 'component' => 'local_oksigeniaclasstools',
+            'screen' => 'Timer', 'pageurl' => 'https://example.org/local/oksigeniaclasstools/index.php?id=2',
+            'body' => 'A bigger start button', 'status' => 'done', 'doneby' => $keeper->id, 'timecreated' => $now,
+            'timemodified' => $now]);
+        $context = \context_system::instance();
+        get_file_storage()->create_file_from_string(['contextid' => $context->id, 'component' => 'local_oksigeniaclasstools',
+            'filearea' => proposals::AREA, 'itemid' => $proposal, 'filepath' => '/', 'filename' => 'shot.jpg'], 'jpeg');
+        $note = $DB->insert_record(notes::TABLE, ['component' => 'local_oksigeniaclasstools', 'piece' => 'tools.timer',
+            'label' => 'Timer', 'pagepath' => '/local/oksigeniaclasstools/index.php', 'kind' => 'answer',
+            'body' => 'Touch the time to change it', 'userid' => $keeper->id, 'timecreated' => $now, 'timemodified' => $now,
+            'questions' => json_encode([['text' => 'How do I change it?', 'userid' => $teacher->id],
+                ['text' => 'And the sound?', 'userid' => $other->id]])]);
+        // Each one has it in their own context: who proposed, and who closed it and answered.
+        $usercontext = \context_user::instance($teacher->id);
+        $contexts = fn($user) => array_map('intval', provider::get_contexts_for_userid($user->id)->get_contextids());
+        $this->assertContains((int) $usercontext->id, $contexts($teacher));
+        $this->assertContains((int) \context_user::instance($keeper->id)->id, $contexts($keeper));
+        $userlist = new userlist($usercontext, 'local_oksigeniaclasstools');
+        provider::get_users_in_context($userlist);
+        $this->assertContains((int) $teacher->id, array_map('intval', $userlist->get_userids()));
+        // The export says what they proposed.
+        provider::export_user_data(new approved_contextlist($teacher, 'local_oksigeniaclasstools', [$usercontext->id]));
+        $data = writer::with_context($usercontext)->get_data([get_string('proposal:button', 'local_oksigeniaclasstools')]);
+        $this->assertSame('A bigger start button', $data->proposals[0]['text']);
+        // Deleting whoever proposed takes their suggestion and its picture, and their question leaves the answer.
+        provider::delete_data_for_user(new approved_contextlist($teacher, 'local_oksigeniaclasstools', [$usercontext->id]));
+        $this->assertFalse($DB->record_exists(proposals::TABLE, ['id' => $proposal]));
+        $files = get_file_storage()->get_area_files($context->id, 'local_oksigeniaclasstools', proposals::AREA, $proposal);
+        $this->assertCount(0, array_filter($files, fn($file) => !$file->is_directory()));
+        $questions = json_decode($DB->get_field(notes::TABLE, 'questions', ['id' => $note]), true);
+        $this->assertSame([(int) $other->id], array_map(fn($q) => (int) $q['userid'], $questions));
+        // Deleting whoever answered keeps the answer for the centre, without who.
+        provider::delete_data_for_users(new approved_userlist(
+            \context_user::instance($keeper->id),
+            'local_oksigeniaclasstools',
+            [$keeper->id]
+        ));
+        $this->assertNull($DB->get_field(notes::TABLE, 'userid', ['id' => $note]));
     }
 
     public function test_contexts_and_users(): void {

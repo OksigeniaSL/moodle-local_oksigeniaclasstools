@@ -28,7 +28,7 @@
 <h3>Configuration</h3>
 <p>Under Site administration → Plugins → Local plugins → Class tools: names on the board, fair picking, the default screen mode (also by category), which tools, games and materials the site shows, a limited board for students, live sessions, stickers and the teachers' room, and sharing lists, letter wheels and locks with the whole school. Under Reports → Use of the boards, what classes use most. Access is gated by the capability local/oksigeniaclasstools:use (teachers and managers by default).</p>
 <h3>Privacy</h3>
-<p>Covered by the Privacy API (export and deletion). Everything stays in your Moodle: no external services, no CDN, no tracking.</p>
+<p>Covered by the Privacy API (export and deletion). No CDN, no tracking. The only thing that can leave your Moodle is a suggestion that whoever reads them chooses to pass to Oksigenia because it is about the tool: its text, page, browser and marked picture, never the name or the email of the person.</p>
 <h3>Languages</h3>
 <p>English and Spanish, other languages through AMOS. The built-in content of the games comes in nine languages.</p>
 <h3>Support</h3>

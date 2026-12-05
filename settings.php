@@ -33,6 +33,13 @@ if ($hassiteconfig) {
         get_string('usage', 'local_oksigeniaclasstools'),
         new moodle_url('/local/oksigeniaclasstools/usage.php')
     ));
+    // The suggestions of the teachers and what they did not understand, among the reports too.
+    $ADMIN->add('reports', new admin_externalpage(
+        'local_oksigeniaclasstools_proposals',
+        get_string('pluginname', 'local_oksigeniaclasstools') . ': ' . get_string('proposals:title', 'local_oksigeniaclasstools'),
+        new moodle_url('/local/oksigeniaclasstools/proposals.php'),
+        'local/oksigeniaclasstools:proposals'
+    ));
     if ($ADMIN->fulltree) {
         $settings->add(new admin_setting_heading(
             'local_oksigeniaclasstools/usage',

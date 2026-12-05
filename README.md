@@ -139,6 +139,14 @@ Then visit *Site administration → Notifications* to finish the install.
 opens the tools with the students of a course. Saving teams as course groups also needs
 `moodle/course:managegroups`.
 
+**Suggestions** — on the board (in the head of the teacher's guide) and on «Which class?», a teacher sends an idea or
+something that does not work, marked on a picture of the screen, or rounds a piece they do not understand and gets its
+help at once; if it does not make it clear, they ask, and the answer can stay pinned on that piece for everyone. They
+reach the administrators of the site (or the people of Oksigenia Marandu, when the site has it) and whoever has
+`local/oksigeniaclasstools:proposals` (managers by default), who read, answer and close them in *Site administration →
+Reports → Class tools: Suggestions*, with a summary of the ideas each day. Proposing needs
+`local/oksigeniaclasstools:propose` (every account by default; on the board, only teachers see it).
+
 **Teachers** — inside each tool: their own lists, letter wheels, locks, quizzes, songs and board pages, and the options of
 each game. Lists pasted by hand and «who is missing today» stay in their browser; the scoreboard, letter wheels, locks,
 quizzes, songs and board pages are also kept in Moodle for the teacher in the course, so they go on from any
@@ -170,6 +178,11 @@ course or user:
 - `local_oksigeniaclasstools_shared`: the class lists, letter wheels and locks a teacher shares with the school, with
   their author. Exported and deleted with the author's data and deleted with the user; they stay when a course is
   deleted.
+- `local_oksigeniaclasstools_proposal`, `local_oksigeniaclasstools_note` and `local_oksigeniaclasstools_help`: the
+  suggestions (who, the page, the text, the browser and the picture of the screen with its marks), the notes pinned on
+  the pieces with the questions they answer, and the helps made from an answer. Exported with the user and deleted with
+  them: their suggestions and pictures go; what they answered, closed or pinned stays for the school without their name,
+  and their questions leave the answers.
 
 **Course backups** carry what the board keeps of the course: always the use of the boards, and with users what each
 teacher keeps of each tool, the picks, the stickers' uses in the course and the pictures of quiz questions. Live
@@ -177,7 +190,10 @@ sessions (gone after a day), the fixed remote and the guided helps a teacher did
 course, and stay out. Restored into a course that already has them, the counts add up and each tool keeps its newer
 version (the course settings have to be overwritten for any data of the course to come, as Moodle does).
 
-No external services, no CDN and no tracking: everything the board needs comes with the plugin.
+No CDN and no tracking: everything the board needs comes with the plugin. The only thing that leaves the site is a
+suggestion that whoever reads them passes to Oksigenia with «Pass to Oksigenia», because it is about the tool and not
+about the school: its text, the page, the browser and the picture with its marks, never the name or the address of the
+person (to `https://aravo.oksigenia.com/v1/propuestas`).
 
 The board is made for the screen of the classroom, so it has no place in the Moodle mobile app. On a phone, the teacher's
 remote and the students' side of a live session open in the browser, from their QR code.

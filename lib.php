@@ -444,22 +444,47 @@ function local_oksigeniaclasstools_teaches(?array $data): bool {
 }
 
 /**
- * «Propose an improvement» of Marandu (local_oksigeniamarandu 0.61.2 or later), when the site has it and the user may
- * propose: the person marks on a picture of the screen what they would change, and it reaches whoever gathers the
- * improvements of the site.
+ * «Sugerencias» of the kit of Oksigenia (its own copy, so it works without Marandu), for whoever may propose: the person
+ * marks on a picture of the screen what they would change, says what does not work, or rounds what they do not understand
+ * and gets its help; it reaches whoever gathers the suggestions of the site.
  *
- * @return array|null The label of its button and what the board links (js, css and the data to print), or null.
+ * @param string $url The page it is shown on, for the part of the site it belongs to (the page of Moodle by default).
+ * @return array|null What its button carries (component, label, tool, release, service, notes, count, keeper) and what a
+ *                    page without the header of Moodle links (js, css and data, the JSON to print); null for whoever may
+ *                    not propose.
  */
-function local_oksigeniaclasstools_proposal(): ?array {
-    $api = '\local_oksigeniamarandu\api';
-    if (!class_exists($api) || !method_exists($api, 'proposal_assets')) {
-        return null;
-    }
-    $assets = $api::proposal_assets();
+function local_oksigeniaclasstools_proposal(string $url = ''): ?array {
+    global $PAGE, $USER;
+    $proposals = \local_oksigeniaclasstools\local\proposals::class;
+    $assets = $proposals::assets();
     if (!$assets) {
         return null;
     }
-    return ['label' => get_string('proposal:button', 'local_oksigeniamarandu')] + $assets;
+    $component = 'local_oksigeniaclasstools';
+    if ($url === '') {
+        $url = $PAGE->has_set_url() ? $PAGE->url->out(false) : qualified_me();
+    }
+    $scope = $proposals::scope($component, (int) $USER->id, $url);
+    return [
+        'component' => $component,
+        'label' => get_string('proposal:button', $component),
+        'tool' => $proposals::tool_name($component),
+        'release' => $proposals::release($component),
+        'service' => $component . '_proposal_send',
+        'notes' => $component . '_notes',
+        'count' => \local_oksigeniaclasstools\local\notes::count($component),
+        'keeper' => $proposals::can_read((int) $USER->id, $scope, $component),
+    ] + $assets;
+}
+
+/**
+ * The help of each piece with a common name (data-oks-anchor), for «No entiendo algo» of the kit of Oksigenia.
+ *
+ * @param string $ambito The part of the site of the page (the board does not split the site: unused).
+ * @return array Name of the piece => titulo and cadena.
+ */
+function local_oksigeniaclasstools_oks_ayudas(string $ambito = ''): array {
+    return \local_oksigeniaclasstools\local\pieces::helps();
 }
 
 /**
@@ -796,13 +821,28 @@ function local_oksigeniaclasstools_output(?array $data): void {
     }
     // Whether the one who opens it teaches: what is only for teachers (the teacher's guide) shows only to them.
     $site['teacher'] = local_oksigeniaclasstools_teaches($data);
-    // «Propose an improvement», for whoever teaches, from the teacher's guide (the screen is the tool on the board).
+    // «Sugerencias», for whoever teaches, from the teacher's guide (the screen is the tool on the board); its pieces
+    // with their common names, for the help of each one.
     $proposal = $site['teacher'] ? local_oksigeniaclasstools_proposal() : null;
     if ($proposal) {
-        $site['proposal'] = ['component' => 'local_oksigeniaclasstools', 'label' => $proposal['label']];
+        $keys = ['component', 'label', 'tool', 'release', 'service', 'notes', 'count', 'keeper'];
+        $site['proposal'] = array_intersect_key($proposal, array_flip($keys));
+        $site['pieces'] = \local_oksigeniaclasstools\local\pieces::board();
+        // The notes of the centre pinned on the pieces of the board show from the start: the piece looks for a button
+        // of the tool on the page, and the board draws its own inside the guide.
+        $carrier = html_writer::span('', '', [
+            'hidden' => 'hidden',
+            'data-marandu-proposal' => $proposal['component'],
+            'data-tool' => $proposal['tool'],
+            'data-release' => $proposal['release'],
+            'data-service' => $proposal['service'],
+            'data-notes-service' => $proposal['notes'],
+            'data-notes' => $proposal['count'],
+            'data-keeper' => $proposal['keeper'] ? '1' : '0',
+        ]);
         $html = str_replace('</head>', '<link rel="stylesheet" href="' . s($proposal['css']) . "\">\n</head>", $html);
-        $html = str_replace('</body>', '<script type="application/json" id="marandu-proposal">' . $proposal['data']
-            . "</script>\n<script src=\"" . s($proposal['js']) . "\"></script>\n</body>", $html);
+        $html = str_replace('</body>', $carrier . "\n" . '<script type="application/json" id="marandu-proposal">'
+            . $proposal['data'] . "</script>\n<script src=\"" . s($proposal['js']) . "\"></script>\n</body>", $html);
     }
     $script = '<script>window.CLASSTOOLS_SITE = ' . json_encode($site, $flags) . ";</script>\n";
     if ($data) {
@@ -912,7 +952,8 @@ function local_oksigeniaclasstools_remote_output(string $token): void {
 }
 
 /**
- * Serves the pictures of the quiz questions, to those who can use the tools in the course.
+ * Serves the pictures of the quiz questions, to those who can use the tools in the course, and the picture of a
+ * suggestion («Sugerencias», from the kit of Oksigenia), only to whoever reads them.
  *
  * @param stdClass $course
  * @param stdClass|null $cm
@@ -924,6 +965,27 @@ function local_oksigeniaclasstools_remote_output(string $token): void {
  * @return bool False if there is no such file.
  */
 function local_oksigeniaclasstools_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+    global $USER;
+    $proposals = \local_oksigeniaclasstools\local\proposals::class;
+    if ($context->contextlevel == CONTEXT_SYSTEM && $filearea === $proposals::AREA && count($args) >= 2) {
+        require_login();
+        if (!$proposals::can_read_id((int) $USER->id, (int) $args[0])) {
+            return false;
+        }
+        $itemid = (int) array_shift($args);
+        $file = get_file_storage()->get_file(
+            $context->id,
+            'local_oksigeniaclasstools',
+            $filearea,
+            $itemid,
+            '/',
+            array_pop($args)
+        );
+        if (!$file || $file->is_directory()) {
+            return false;
+        }
+        send_stored_file($file, 0, 0, $forcedownload, ['cacheability' => 'private'] + $options);
+    }
     $area = \local_oksigeniaclasstools\local\quizimages::AREA;
     if ($context->contextlevel != CONTEXT_COURSE || $filearea !== $area || count($args) < 2) {
         return false;

@@ -2594,3 +2594,13 @@ dialog.ct-sala { width: min(60rem, 94vw); max-width: none; overflow-y: auto; }
 .ct-zoom button:hover:not(:disabled) { background: var(--azul-suave); color: var(--azul); }
 .ct-zoom button:disabled { opacity: .35; cursor: default; }
 .ct-zoom .ico, .ct-zoom svg { width: 1.05rem; height: 1.05rem; }
+
+/* «Sugerencias» of the kit of Oksigenia (proposal/proposal.css), on a board without the Bootstrap of Moodle: its paper,
+   ink, lines and main colour are the board's (the board is always light: data-bs-theme="light" on the page), and its
+   words are in the board's typeface. */
+.sg-boton, .sg-capa, .sg-recibe, .sg-avisos, .sg-captura, .sg-notas {
+    --bs-body-bg: var(--superficie); --bs-body-color: var(--tinta); --bs-secondary-color: var(--tinta-3);
+    --bs-border-color: var(--borde); --bs-tertiary-bg: var(--fondo); --bs-primary: var(--azul);
+    font-family: "Nunito", system-ui, sans-serif;
+}
+.sg-capa button, .sg-capa input, .sg-capa textarea, .sg-notas button, .sg-notas textarea { font-family: inherit; }

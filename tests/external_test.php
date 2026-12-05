@@ -84,12 +84,14 @@ final class external_test extends \advanced_testcase {
         global $CFG;
         $functions = [];
         require($CFG->dirroot . '/local/oksigeniaclasstools/db/services.php');
-        $this->assertCount(33, $functions);
+        $this->assertCount(35, $functions);
         foreach ($functions as $name => $f) {
             $this->assertStringStartsWith('local_oksigeniaclasstools_', $name);
             $this->assertTrue($f['ajax']);
+            // Without a method named, Moodle calls execute().
+            $method = $f['methodname'] ?? 'execute';
             foreach (['', '_parameters', '_returns'] as $suffix) {
-                $this->assertTrue(method_exists($f['classname'], $f['methodname'] . $suffix), $name . $suffix);
+                $this->assertTrue(method_exists($f['classname'], $method . $suffix), $name . $suffix);
             }
         }
         // Only the devices with the code and the phone of the fixed remote come without a session.

@@ -252,21 +252,32 @@ final class lib_test extends \advanced_testcase {
         $this->assertFalse(local_oksigeniaclasstools_teaches(['mode' => 'student']));
     }
 
-    public function test_proposal_only_with_marandu_and_for_whoever_may_propose(): void {
+    public function test_proposal_is_its_own_and_for_whoever_may_propose(): void {
+        global $DB;
         $this->resetAfterTest();
         [, $teacher] = $this->make_class(1);
         $this->setGuestUser();
         $this->assertNull(local_oksigeniaclasstools_proposal(), 'A guest never proposes.');
         $this->setUser($teacher);
-        $proposal = local_oksigeniaclasstools_proposal();
-        if (!method_exists('\local_oksigeniamarandu\api', 'proposal_assets')) {
-            $this->assertNull($proposal, 'Without Marandu 0.61.2 or later, no button.');
-            return;
-        }
-        $this->assertSame(get_string('proposal:button', 'local_oksigeniamarandu'), $proposal['label']);
-        $this->assertStringContainsString('/local/oksigeniamarandu/proposal/proposal.js', $proposal['js']);
-        $this->assertStringContainsString('/local/oksigeniamarandu/proposal/proposal.css', $proposal['css']);
+        $proposal = local_oksigeniaclasstools_proposal('https://example.org/local/oksigeniaclasstools/index.php?id=2');
+        // Its own copy of the kit: no Marandu needed, its own services, sheet and texts.
+        $this->assertSame(get_string('proposal:button', 'local_oksigeniaclasstools'), $proposal['label']);
+        $this->assertStringContainsString('/local/oksigeniaclasstools/proposal/proposal.js', $proposal['js']);
+        $this->assertStringContainsString('/local/oksigeniaclasstools/proposal/proposal.css', $proposal['css']);
+        $this->assertSame('local_oksigeniaclasstools_proposal_send', $proposal['service']);
+        $this->assertSame('local_oksigeniaclasstools_notes', $proposal['notes']);
+        $this->assertSame('local_oksigeniaclasstools_proposal_send', json_decode($proposal['data'], true)['service']);
         $this->assertNotEmpty(json_decode($proposal['data'], true)['strings']);
+        $this->assertSame(0, $proposal['count']);
+        $this->assertFalse($proposal['keeper'], 'A teacher does not read the suggestions of the site.');
+        $this->setAdminUser();
+        $this->assertTrue(local_oksigeniaclasstools_proposal()['keeper'], 'With nobody chosen, the administrators read them.');
+        // Whoever may not propose gets no button.
+        $userrole = $DB->get_field('role', 'id', ['shortname' => 'user']);
+        assign_capability('local/oksigeniaclasstools:propose', CAP_PROHIBIT, $userrole, \context_system::instance(), true);
+        accesslib_clear_all_caches_for_unit_testing();
+        $this->setUser($teacher);
+        $this->assertNull(local_oksigeniaclasstools_proposal());
     }
 
     public function test_picks_and_kept_tools_reach_the_screen(): void {
