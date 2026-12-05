@@ -14,6 +14,8 @@
   pinned on that piece for every teacher, and become its help.
 - New capabilities: `local/oksigeniaclasstools:propose` (every account) and `local/oksigeniaclasstools:proposals`
   (managers). The button on the board is now called «Suggestions».
+- «Which class?» in dark mode: the course cards are no longer underlined where the theme underlines every link of the
+  page.
 
 ## 1.4.0 (2026-11-27)
 
