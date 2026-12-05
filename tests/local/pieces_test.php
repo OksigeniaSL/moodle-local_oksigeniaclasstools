@@ -55,13 +55,18 @@ final class pieces_test extends \advanced_testcase {
     }
 
     /**
-     * Every named piece has its help, with a title and a string the plugin has, in both languages of the plugin.
+     * Every named piece has its help, a string the plugin has in both of its languages; the tools, games, materials and
+     * pieces of «Which class?» also a title, and the buttons and tabs, which already say their name, none.
      */
     public function test_every_piece_has_its_help(): void {
         $helps = pieces::helps();
         foreach (array_merge(array_values(pieces::board()), array_keys(pieces::CHOOSE)) as $name) {
             $this->assertArrayHasKey($name, $helps, $name);
-            $this->assertNotSame('', trim($helps[$name]['titulo']));
+            if (preg_match('/^(bar|tabs)\./', $name)) {
+                $this->assertArrayNotHasKey('titulo', $helps[$name], $name);
+            } else {
+                $this->assertNotSame('', trim($helps[$name]['titulo']), $name);
+            }
             foreach (['en', 'es'] as $lang) {
                 $text = get_string_manager()->get_string($helps[$name]['cadena'], 'local_oksigeniaclasstools', null, $lang);
                 $this->assertNotSame('', trim($text), $name . ' (' . $lang . ')');

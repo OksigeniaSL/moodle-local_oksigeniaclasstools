@@ -105,10 +105,11 @@ class pieces {
     }
 
     /**
-     * The help of each named piece, as the kit reads it (local_oksigeniaclasstools_oks_ayudas()): its title and the
-     * string of its help, which the kit reads in the language of whoever asks.
+     * The help of each named piece, as the kit reads it (local_oksigeniaclasstools_oks_ayudas()): the string of its
+     * help, which the kit reads in the language of whoever asks, and a title where what was rounded says other words (a
+     * tool, a game, a material, a piece of «Which class?»). A button or a tab already says its name above the help.
      *
-     * @return array Name => [titulo, cadena].
+     * @return array Name => [cadena, and titulo where it has one].
      */
     public static function helps(): array {
         global $CFG;
@@ -116,15 +117,15 @@ class pieces {
         $out = [];
         $add = function (string $name, string $title, string $help) use (&$out): void {
             if (get_string_manager()->string_exists($help, self::COMPONENT)) {
-                $out[$name] = ['titulo' => get_string($title, self::COMPONENT), 'cadena' => $help];
+                $out[$name] = ($title !== '' ? ['titulo' => get_string($title, self::COMPONENT)] : []) + ['cadena' => $help];
             }
         };
-        foreach (self::BAR as [$name, $title, $help]) {
-            $add($name, $title, $help);
+        foreach (self::BAR as [$name, , $help]) {
+            $add($name, '', $help);
         }
         foreach (self::TOOLS as $id => $name) {
             $help = self::TOOL_HELP[$id] ?? 'app_gd_' . $id . '_what';
-            $add('tabs.' . $name, LOCAL_OKSIGENIACLASSTOOLS_TOOLS[$id], $help);
+            $add('tabs.' . $name, '', $help);
             $add('tools.' . $name, LOCAL_OKSIGENIACLASSTOOLS_TOOLS[$id], $help);
         }
         foreach (self::GAMES as $id => $name) {
