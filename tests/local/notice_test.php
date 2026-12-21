@@ -37,6 +37,8 @@ final class notice_test extends \advanced_testcase {
         $student = $gen->create_and_enrol($course, 'student');
         $outsider = $gen->create_and_enrol($other, 'student');
         $live = live::start($course, (int) $teacher->id, 'vote', 'anon');
+        // A page of its own: the welcome mail of an enrolment may already have set up the theme of the one there was.
+        $PAGE = new \moodle_page();
         $PAGE->set_url('/course/view.php', ['id' => $course->id]);
         $PAGE->set_course($course);
         $PAGE->set_pagelayout('course');
