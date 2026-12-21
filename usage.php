@@ -104,4 +104,5 @@ if (!$items) {
     $label = get_string('downloadas', 'table');
     echo $OUTPUT->download_dataformat_selector($label, $url->out_omit_querystring(), 'download', $params);
 }
+echo \local_oksigeniaclasstools\local\signature::foot();
 echo $OUTPUT->footer();

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
+// Copied from Marandu by kit/proponer: do not edit it here.
 
 namespace local_oksigeniaclasstools\local;
 
@@ -36,8 +36,20 @@ class proposals {
     /** @var string The area of the files of the pictures. */
     public const AREA = 'proposal';
 
-    /** @var int The most bytes of a picture. */
-    public const MAX_BYTES = 6 * 1024 * 1024;
+    /** @var int The most bytes of a picture (the page sends a JPEG of 2,200 px wide at most: some hundreds of KB). */
+    public const MAX_BYTES = 3 * 1024 * 1024;
+
+    /** @var int The longest side of a picture, in pixels. */
+    public const MAX_SIDE = 6000;
+
+    /** @var int The most pixels of a picture, so that reading it does not take the memory of the server. */
+    public const MAX_PIXELS = 16000000;
+
+    /** @var int The most proposals and doubts of a person in an hour. */
+    public const PER_HOUR = 10;
+
+    /** @var int The most proposals and doubts of a person in a day. */
+    public const PER_DAY = 30;
 
     /** @var int The most characters of what the person writes. */
     public const MAX_TEXT = 4000;
@@ -141,6 +153,7 @@ class proposals {
      * @param string $anchors What each mark rounds on the page, in JSON: name, text, css and tag of each piece.
      * @return int Its id.
      * @throws \invalid_parameter_exception If it says nothing, or the picture is not a picture.
+     * @throws \moodle_exception If the person has sent too many in a while (proposal:toomany).
      */
     public static function save(
         int $userid,
@@ -156,9 +169,10 @@ class proposals {
     ): int {
         global $DB;
         $component = clean_param($component, PARAM_COMPONENT);
-        if ($component === '') {
+        if ($component === '' || ($component !== 'core' && \core_component::get_component_directory($component) === null)) {
             throw new \invalid_parameter_exception('A proposal needs its tool');
         }
+        self::check_pace($userid);
         $body = trim(\core_text::substr(str_replace(["\r\n", "\r"], "\n", clean_param($body, PARAM_TEXT)), 0, self::MAX_TEXT));
         if ($body === '') {
             throw new \invalid_parameter_exception('A proposal says what to change');
@@ -226,7 +240,32 @@ class proposals {
     }
 
     /**
-     * The picture as it came: its bytes and its kind, checked.
+     * Whether a person may send one more: a few in an hour and in a day, counted in the table (proposals and doubts).
+     *
+     * @param int $userid
+     * @param int|null $now
+     * @throws \moodle_exception proposal:toomany, with words for the person.
+     */
+    public static function check_pace(int $userid, ?int $now = null): void {
+        global $DB;
+        $now = $now ?? time();
+        $since = $DB->get_fieldset_select(
+            self::TABLE,
+            'timecreated',
+            'userid = :userid AND timecreated > :day',
+            ['userid' => $userid, 'day' => $now - DAYSECS]
+        );
+        $hour = count(array_filter($since, function ($t) use ($now) {
+            return (int)$t > $now - HOURSECS;
+        }));
+        if (count($since) >= self::PER_DAY || $hour >= self::PER_HOUR) {
+            throw new \moodle_exception('proposal:toomany', self::COMPONENT);
+        }
+    }
+
+    /**
+     * The picture as it came, checked whole and drawn again, so that what is kept is only a picture: its bytes and its
+     * kind.
      *
      * @param string $image Base64, with or without its data: prefix; empty for none.
      * @return array The bytes and the extension; two empty strings for none.
@@ -237,17 +276,39 @@ class proposals {
         if ($image === '') {
             return ['', ''];
         }
+        $bad = 'The picture of a proposal is a JPEG or a PNG of 3 MB at most';
         $bytes = base64_decode($image, true);
         if ($bytes === false || strlen($bytes) > self::MAX_BYTES) {
-            throw new \invalid_parameter_exception('The picture of a proposal is a JPEG or a PNG of 6 MB at most');
+            throw new \invalid_parameter_exception($bad);
         }
-        if (strncmp($bytes, "\xFF\xD8\xFF", 3) === 0) {
-            return [$bytes, 'jpg'];
+        $info = @getimagesizefromstring($bytes);
+        $type = $info ? (int)$info[2] : 0;
+        if (
+            !in_array($type, [IMAGETYPE_JPEG, IMAGETYPE_PNG], true) || $info[0] < 1 || $info[1] < 1 ||
+            max($info[0], $info[1]) > self::MAX_SIDE || $info[0] * $info[1] > self::MAX_PIXELS
+        ) {
+            throw new \invalid_parameter_exception($bad);
         }
-        if (strncmp($bytes, "\x89PNG\r\n\x1A\n", 8) === 0) {
-            return [$bytes, 'png'];
+        $extension = $type === IMAGETYPE_JPEG ? 'jpg' : 'png';
+        if (!function_exists('imagecreatefromstring')) {
+            return [$bytes, $extension];
         }
-        throw new \invalid_parameter_exception('The picture of a proposal is a JPEG or a PNG of 6 MB at most');
+        // Read whole and drawn again: whatever came after or inside the picture that is not the picture stays out.
+        $picture = @imagecreatefromstring($bytes);
+        if (!$picture) {
+            throw new \invalid_parameter_exception($bad);
+        }
+        ob_start();
+        if ($type === IMAGETYPE_JPEG) {
+            imagejpeg($picture, null, 88);
+        } else {
+            imagepng($picture, null, 6);
+        }
+        $clean = (string)ob_get_clean();
+        if ($clean === '') {
+            throw new \invalid_parameter_exception($bad);
+        }
+        return [$clean, $extension];
     }
 
     /**
@@ -576,14 +637,29 @@ class proposals {
      */
     public static function tools(): array {
         $tools = ['core' => get_string('proposal:platform', self::COMPONENT)];
+        $unsigned = !empty(get_config(self::COMPONENT, 'unsigned'));
         foreach (\core_plugin_manager::instance()->get_plugins() as $plugins) {
             foreach ($plugins as $plugin) {
                 if (strpos((string)$plugin->name, 'oksigenia') === 0 && $plugin->is_installed_and_upgraded()) {
-                    $tools[$plugin->component] = format_string($plugin->displayname);
+                    $name = format_string($plugin->displayname);
+                    // A site that does not sign: the name of the tool without who makes it.
+                    $tools[$plugin->component] = $unsigned ? preg_replace('/^Oksigenia\s+/u', '', $name) : $name;
                 }
             }
         }
         return $tools;
+    }
+
+    /**
+     * A text about where a suggestion goes: it names Oksigenia only when the receiver is that of Oksigenia; with another,
+     * the same text without a name (the key with :dev, «development»).
+     *
+     * @param string $key
+     * @param mixed $a
+     * @return string
+     */
+    public static function away_text(string $key, $a = null): string {
+        return get_string($key . (proposal_receiver::ours() ? '' : ':dev'), self::COMPONENT, $a);
     }
 
     /**
@@ -914,7 +990,7 @@ class proposals {
         global $DB;
         $now = $now ?? time();
         $record = $DB->get_record(self::TABLE, ['id' => $id]);
-        if (!$record || $record->status !== 'new') {
+        if (!$record || $record->status !== 'new' || !proposal_receiver::on()) {
             return false;
         }
         $DB->update_record(self::TABLE, (object)['id' => $id, 'status' => 'away', 'remotestate' => 'sending',
@@ -939,6 +1015,12 @@ class proposals {
         $now = $now ?? time();
         $record = $DB->get_record(self::TABLE, ['id' => $id]);
         if (!$record || $record->status !== 'away' || $record->remotestate !== 'sending') {
+            return '';
+        }
+        if (!proposal_receiver::on()) {
+            // The site has no receiver any more: it comes back to be attended here, as if it had not been passed.
+            $DB->update_record(self::TABLE, (object)['id' => $id, 'status' => 'new', 'remotestate' => null, 'remoteby' => null,
+                'timeremote' => null, 'timeasked' => null, 'timemodified' => $now]);
             return '';
         }
         $author = \core_user::get_user((int)$record->userid);
@@ -996,7 +1078,7 @@ class proposals {
         global $DB;
         $now = $now ?? time();
         $record = $DB->get_record(self::TABLE, ['id' => $id]);
-        if (!$record || $record->status !== 'away' || $record->remotestate !== 'received') {
+        if (!$record || $record->status !== 'away' || $record->remotestate !== 'received' || !proposal_receiver::on()) {
             return '';
         }
         [$status, $answer] = proposal_receiver::ask((string)$record->remoteid, (string)$record->remotekey);
@@ -1047,8 +1129,7 @@ class proposals {
             'id'
         );
         foreach ($away as $record) {
-            self::ask((int)$record->id, $now);
-            $counts['asked']++;
+            $counts['asked'] += self::ask((int)$record->id, $now) === '' ? 0 : 1;
         }
         $today = userdate($now, '%Y%m%d', \core_date::get_server_timezone());
         $hour = (int)userdate($now, '%H', \core_date::get_server_timezone());
@@ -1211,7 +1292,7 @@ class proposals {
             'backtopage', 'captured', 'sentwithidea', 'sentwithissue', 'browserin', 'dark', 'light', 'dunno', 'dunnodesc',
             'pinhere', 'pinheredesc', 'roundhint', 'roundpin', 'roundmove', 'exit', 'notwhat', 'notwhattext', 'rounded', 'nohelp',
             'helpok', 'helpno', 'whatdunno', 'goesdoubt', 'senddoubt', 'doubtsent', 'doubtsenttext', 'pinlead', 'pinplaceholder',
-            'pin', 'removenote', 'shownotes', 'hidenotes', 'notehere', 'gone', 'seeguide', 'seesteps', 'escexit'];
+            'pin', 'removenote', 'shownotes', 'hidenotes', 'notehere', 'gone', 'seeguide', 'seesteps', 'escexit', 'toomany'];
         foreach ($keys as $key) {
             $strings[$key] = get_string('proposal:js:' . $key, self::COMPONENT);
         }
@@ -1336,7 +1417,7 @@ class proposals {
     private static function org(): string {
         global $SITE;
         $cards = self::MARANDU . '\\local\\cards';
-        if (class_exists($cards)) {
+        if (class_exists($cards) && is_callable([$cards, 'org'])) {
             return $cards::org();
         }
         return html_entity_decode(
@@ -1429,16 +1510,18 @@ class proposals {
         ];
         if ($record->status === 'new') {
             $remote = in_array((string)$record->remotestate, ['refused', 'failed', 'lost'], true)
-                ? get_string('proposals:remote:' . $record->remotestate, $c) : '';
+                ? self::away_text('proposals:remote:' . $record->remotestate) : '';
             $card['open'] = [
                 'release' => self::release((string)$record->component),
                 'donelabel' => get_string($issue ? 'proposals:done:issue' : 'proposals:done:idea', $c),
                 'whyhint' => get_string('proposals:whyhint', $c, $first),
                 'remote' => $remote,
+                'canforward' => proposal_receiver::on(),
+                'forwardlabel' => self::away_text('proposals:forward'),
             ];
         } else if ($record->status === 'away') {
             $card['seal'] = ['kindseal' => 'oks', 'isoks' => true,
-                'title' => get_string('proposals:sealoks', $c, userdate(
+                'title' => self::away_text('proposals:sealoks', userdate(
                     (int)$record->timeremote,
                     get_string('strftimedaydate', 'langconfig')
                 )),
@@ -1522,10 +1605,16 @@ class proposals {
             $message->contexturl = $url;
             $message->contexturlname = $urlname;
         }
-        if (self::marandu()) {
-            // The mail in the common look of the tools, by the way of the site.
-            $api = self::MARANDU . '\\api';
-            $api::mail_notice($message, $pieces);
+        $api = self::MARANDU . '\\api';
+        if (self::marandu() && is_callable([$api, 'mail_notice'])) {
+            // The mail in the common look of the tools, by the way of the site (Marandu 0.70 and later). If it fails, the
+            // notice still goes, with the mail Moodle makes from the text.
+            try {
+                $api::mail_notice($message, $pieces);
+            } catch (\Throwable $e) {
+                debugging('The suggestions of ' . self::COMPONENT . ': the mail in the common look failed: ' .
+                    $e->getMessage(), DEBUG_DEVELOPER);
+            }
         }
         try {
             return (bool)message_send($message);

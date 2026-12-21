@@ -28,8 +28,8 @@
   "es": "Empezar de nuevo"
  },
  "gl_reset_sure": {
-  "en": "Sure? Press again",
-  "es": "¿Seguro? Pulsa otra vez"
+  "en": "Press again to start again",
+  "es": "Pulsa otra vez para empezar de nuevo"
  },
  "gl_help": {
   "en": "The whole class scores together; when it reaches the goal, the prize.",

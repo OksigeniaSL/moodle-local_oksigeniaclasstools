@@ -370,6 +370,7 @@
             return `<button type="button" class="ct-calc-key ${kind}${k2 !== k ? ' invertida' : ''}" data-k="${escape(k)}"${pressed}>${escape(text)}</button>`;
         };
         $('#ca-keys').className = `ct-calc-keys ${sci ? 'cientifica' : 'basica'}`;
+        $('#ca-keys').closest('.ct-calc').classList.toggle('con-cientifica', sci);
         // The scientific keys on the left, the basic ones on the right.
         $('#ca-keys').innerHTML = (sci ? `<div class="ct-calc-grid sci">${SCI.map(key).join('')}</div>` : '') + `<div class="ct-calc-grid">${BASIC.map(key).join('')}</div>`;
         panel.querySelectorAll('#ca-kind button').forEach((b) => b.setAttribute('aria-checked', String((b.dataset.v === 'sci') === sci)));

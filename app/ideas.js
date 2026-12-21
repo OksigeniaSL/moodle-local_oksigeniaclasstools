@@ -391,10 +391,18 @@
         const area = stage.querySelector('#id-foto');
         const box = area.getBoundingClientRect(), k = 2;
         const c = document.createElement('canvas');
-        c.width = Math.round(box.width * k); c.height = Math.round(box.height * k);
+        // The signature of the product, small, in a strip at the foot (none on a site that goes without it).
+        const sign = core.sign ? core.sign.text : '', strip = sign ? 26 : 0;
+        c.width = Math.round(box.width * k); c.height = Math.round((box.height + strip) * k);
         const g = c.getContext('2d');
         g.scale(k, k);
-        g.fillStyle = '#ffffff'; g.fillRect(0, 0, box.width, box.height);
+        g.fillStyle = '#ffffff'; g.fillRect(0, 0, box.width, box.height + strip);
+        if (sign) {
+            g.font = `600 12px ${getComputedStyle(area).fontFamily}`;
+            g.fillStyle = '#7a8494'; g.textAlign = 'right'; g.textBaseline = 'middle';
+            g.fillText(sign, box.width - 12, box.height + strip / 2 - 2);
+            g.textAlign = 'left';
+        }
         const q = stage.querySelector('#id-q');
         q.dataset.foto = q.value;
         [q, ...area.querySelectorAll('[data-foto]')].forEach((el) => {

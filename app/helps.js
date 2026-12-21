@@ -367,7 +367,7 @@
                 async (h) => { await h.wait(1400); await h.type('#id-q', t('hp_nube_q')); },
                 async (h) => { await h.wait(1600); await h.press('#id-open'); await h.wait(1400); await h.moveTo('#id-pending'); },
                 async (h) => {
-                    await h.moveTo('label.interruptor:has(#id-review)');
+                    await h.moveTo('label< #id-review');
                     await h.wait(2200);
                     await h.press('#id-pending [data-ok="0"][data-k="tengo hambre"]');
                 },
@@ -754,7 +754,7 @@
                     await h.press('#tc-missing > summary');
                     await h.moveTo('#tc-missing-list');
                     await h.wait(1200);
-                    await h.press('label.interruptor:has(#tc-names)');
+                    await h.press('label< #tc-names');
                     await h.moveTo('#tc-bars .tc-quienes');
                     await h.wait(1600);
                 },
@@ -781,14 +781,14 @@
                     for (const k of ['(', '2', '4', '−', '3', ')', '×', '6']) { await h.press(`#ca-keys [data-k="${k}"]`); }
                 },
                 async (h) => {
-                    await h.press('label.interruptor:has(#ca-guess-on)');
+                    await h.press('label< #ca-guess-on');
                     await h.press('#ca-keys [data-k="equals"]');
                     await h.moveTo('#ca-result');                 // «?», in yellow
                     await h.wait(2200);
                     await h.press('#ca-reveal');
                 },
                 async (h) => {
-                    await h.moveTo('label.interruptor:has(#ca-steps-on)');
+                    await h.moveTo('label< #ca-steps-on');
                     await h.wait(500);
                     await h.moveTo('#ca-lines li:first-child .ca-hacer');   // underlined: what is done now
                     await h.wait(900);
@@ -798,7 +798,7 @@
                 },
                 async (h) => {
                     // Estimating off again, so the cube root comes out at once.
-                    await h.press('label.interruptor:has(#ca-guess-on)', true);
+                    await h.press('label< #ca-guess-on', true);
                     await h.press('#ca-kind [data-v="sci"]');
                     await h.press('#ca-keys [data-k="second"]');
                     await h.moveTo('#ca-keys [data-k="sin("]');            // now sin⁻¹
@@ -811,7 +811,7 @@
                 prep: async (h) => {
                     await h.press('#t-material', true);
                     await h.press('#mt-mode [data-mode="calc"]', true);
-                    await h.press('label.interruptor:has(#ca-guess-on)', true);
+                    await h.press('label< #ca-guess-on', true);
                     for (const k of ['(', '2', '4', '−', '3', ')', '×', '6']) { await h.press(`#ca-keys [data-k="${k}"]`, true); }
                 },
                 targets: [{ sel: '#ca-keys [data-k="equals"]' }, { sel: '#ca-reveal', delay: 1600 }],

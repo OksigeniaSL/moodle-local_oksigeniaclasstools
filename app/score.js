@@ -1049,13 +1049,17 @@
             + `.sc-nombre{fill:#222;font-weight:800;font-size:${px(o.big ? 1.2 : 1.25)}px}`
             + `.sc-silaba{fill:#555;font-weight:800;font-size:${px(1.08)}px}.sc-letra{fill:#000;font-weight:700;font-size:${px(1.17)}px}`
             + `.sc-titulo{fill:#000;font-weight:800;font-size:${px(1.9)}px;text-anchor:start}`
-            + `.sc-origen{fill:#555;font-weight:600;font-size:${px(1.05)}px;text-anchor:start}`;
-        const h = top + d.height, mm = 170 / W;
+            + `.sc-origen{fill:#555;font-weight:600;font-size:${px(1.05)}px;text-anchor:start}`
+            + `.sc-firma{fill:#777;font-weight:600;font-size:${px(0.8)}px;text-anchor:end}`;
+        // The signature of the product, small, at the foot of the sheet (none on a site that goes without it).
+        const sign = core.sign ? core.sign.text : '';
+        const foot = sign ? `<text class="sc-firma" x="${f1(W - g * 0.8)}" y="${f1(top + d.height + g * 1.1)}">${escape(sign)}</text>` : '';
+        const h = top + d.height + (sign ? g * 1.7 : 0), mm = 170 / W;
         return {
             w: W, h,
             text: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${f1(h)}" width="170mm" height="${f1(h * mm)}mm">`
                 + `<title>${escape(song.title || t('sc_untitled'))}</title><style>${css}</style><rect width="${W}" height="${f1(h)}" fill="#fff"/>`
-                + `${head}<g transform="translate(0 ${f1(top)})">${d.markup}</g></svg>`,
+                + `${head}<g transform="translate(0 ${f1(top)})">${d.markup}</g>${foot}</svg>`,
         };
     };
     // A PNG says its resolution in a pHYs chunk (after the header), so a word processor puts it at its printed size.

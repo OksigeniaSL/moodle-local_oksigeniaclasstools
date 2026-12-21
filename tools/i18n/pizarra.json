@@ -172,8 +172,8 @@
   "es": "Borrar la página"
  },
  "wb_del_page_sure": {
-  "en": "Are you sure? Press again",
-  "es": "¿Seguro? Pulsa otra vez"
+  "en": "Press again to delete it",
+  "es": "Pulsa otra vez para borrarla"
  },
  "wb_too_big": {
   "en": "These pages are too big to keep in the course: they stay in this browser.",

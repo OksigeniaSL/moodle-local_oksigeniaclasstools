@@ -6,7 +6,7 @@
 [![Patrocinio](https://img.shields.io/badge/patrocinio-Oksigenia-00d4ff)](https://oksigenia.com/en/open-source#sponsor)
 
 Herramientas para la pizarra de clase, **con los alumnos del curso ya cargados y sus fotos**. Se abren desde
-cualquier curso, se proyectan en la pantalla del aula y juega toda la clase: un «¿A quién le toca?» justo a lo largo
+cualquier curso, se proyectan en la pantalla del aula y juega toda la clase: un **¿A quién le toca?** justo a lo largo
 de las semanas, grupos al azar que pueden pasar a ser grupos del curso, un marcador, herramientas de azar y juegos
 para toda la clase.
 
@@ -29,7 +29,7 @@ Las capturas están en inglés. Los alumnos que aparecen no existen: los nombres
 
 *Reception · Bears*: botones grandes, colores vivos y nada que leer.
 
-| Temporizador con aspecto de disco, legible desde el fondo del aula | Partitura: «Twinkle, Twinkle, Little Star» en el carillón |
+| Temporizador con aspecto de disco, legible desde el fondo del aula | Partitura: *Twinkle, Twinkle, Little Star* en el carillón |
 |---|---|
 | ![Temporizador en modo Infantil](docs/screenshots/e1-timer.webp) | ![Partitura con una canción y el carillón](docs/screenshots/e2-score.webp) |
 | **Tangram con líneas guía; las piezas encajan solas** | **Aprender la hora, moviendo las agujas con el dedo** |
@@ -39,7 +39,7 @@ Las capturas están en inglés. Los alumnos que aparecen no existen: los nombres
 
 *Year 5 · Science*: la lista de clase del curso, con fotos.
 
-| «¿A quién le toca?», justo a lo largo de las semanas | Grupos al azar con un papel para cada uno |
+| **¿A quién le toca?**, justo a lo largo de las semanas | Grupos al azar con un papel para cada uno |
 |---|---|
 | ![¿A quién le toca? con la foto del alumno](docs/screenshots/p1-picker.webp) | ![Grupos con papeles](docs/screenshots/p2-groups.webp) |
 | **Concurso en vivo: la clase entra con un código QR, y las preguntas pueden llevar imagen** | **Muro de fracciones** |
@@ -61,28 +61,28 @@ Las capturas están en inglés. Los alumnos que aparecen no existen: los nombres
 |---|---|---|
 | ![Fórmulas en la pizarra](docs/screenshots/a1-formulas.webp) | ![Votación en vivo](docs/screenshots/a2-vote.webp) | ![Cuenta atrás](docs/screenshots/a3-countdown.webp) |
 
-## Qué trae
+## Lo que trae
 
 | Herramienta | Qué hace |
 |---|---|
 | Temporizador y cronómetro | Grandes, legibles desde el fondo del aula, con sonido y cinco aspectos; en la barra, un cohete, un caracol, un tren, una abeja y más viajan hacia el final, o uno distinto cada vez. **Bloques de trabajo y descanso** (un pomodoro para la clase), aviso cuando queda un minuto, los diez últimos segundos para contarlos en voz alta, y un temporizador pequeño en una esquina mientras otra herramienta está delante. |
-| ¿A quién le toca? | Sale un alumno con su foto. No se repite nadie hasta que han salido todos, y el **sorteo es justo**: es más fácil que salga quien menos ha salido en las últimas semanas (con cualquier profesor del curso), y nadie se queda siempre para el final. «Participación» enseña las cuentas; «Rasca y gana», si se quiere. El mismo sorteo manda a alguien **a la pizarra o al carillón** desde esas herramientas. |
+| ¿A quién le toca? | Sale un alumno con su foto. No se repite nadie hasta que han salido todos, y el **sorteo es justo**: es más fácil que salga quien menos ha salido en las últimas semanas (con cualquier profesor del curso), y nadie se queda siempre para el final. **Participación** enseña las cuentas; **Rasca y gana**, si se quiere. El mismo sorteo saca a alguien **a la pizarra o al carillón** desde esas herramientas. |
 | ¿Quién falta hoy? | Se tocan los alumnos ausentes y quedan fuera de los sorteos y los grupos ese día. |
 | Grupos | Grupos al azar con caras, un papel para cada uno y cambios arrastrando. Si el profesor lo pide, **se guardan como grupos del curso**. |
 | Marcador y meta de la clase | De 2 a 8 equipos, botones grandes y corona para el que va primero; o una meta de toda la clase, como un bote que se llena de canicas o en aspectos que enseñan algo por el camino (el camino del bichito, una planta que crece, un cohete por el sistema solar, una canción nota a nota, un mosaico que destapa una imagen), con la cuenta como la aprende cada etapa. Se guarda en Moodle, así que sigue desde cualquier ordenador. |
 | Azar | Ruleta configurable (alumnos, listas propias, números), dados (de 4 a 20 caras, operaciones, direcciones, colores, letras o caras propias; **muchas tiradas de golpe** con una gráfica de cuántas veces ha salido cada resultado y cuántas debería), monedas con motivos y cartas. |
 | Juegos | Rueda de letras (con pistas; toda la clase o dos equipos), Simón (turnos con la lista de clase; colores, flechas, números con una regla, notas o las sílabas de una palabra, también al revés), **Eco de palmadas** (la pizarra palmea un ritmo y la clase lo repite, en un tambor que comprueba el eco), Ahorcado (con globos; en Infantil, la primera letra de un nombre con su foto), Palabra (adivinar la palabra oculta, con colores que dicen qué letras están y dónde), Parejas (conjuntos por nivel educativo, los glosarios del curso o las preguntas de emparejamiento del banco de preguntas; también tríos, un vistazo al empezar o la clase contra los intentos) y Código secreto (un candado de escape room con pistas). Cuatro más sobre un formato común con Oksigenia Tesapé: **Ordenar**, **Clasificar** (también el intruso y Venn), **Caza de errores** y **¿Quién soy?**, con ejemplos para cada etapa y los ejercicios propios del profesor, escritos a mano, con una instrucción para cualquier IA o, desde Moodle 4.5, con la **IA del sitio** (igual para preguntas del concurso, ruedas de letras, palabras y parejas). |
-| Material | Regletas, tangram, recta numérica (con intervalos desde Secundaria), muro de fracciones, geoplano, bloques multibase (base 10 u otras, de 2 a 16), una **balanza** (para comparar pesos, y ecuaciones desde Secundaria), un **plano de coordenadas** (puntos, figuras, vectores y hundir la flota por equipos), una **línea del tiempo** que se acerca de los días a la edad de la Tierra (hechos y periodos, ejemplos para cada etapa y líneas propias, escritas o pedidas a una IA), **cuerpos geométricos** (prismas, pirámides, cuerpos redondos y poliedros regulares que se giran con el dedo, se despliegan despacio en sus desarrollos, todos en los pequeños, y cuentan sus caras, aristas y vértices uno a uno), una **calculadora** (básica en Primaria, científica desde Secundaria, con paso a paso y estimar antes) y una **partitura**: clave de sol o de fa, notas que se escriben con un toque y suenan con sonidos creados en el navegador (piano, carillón, flauta…), «Toca conmigo» en un carillón, un juego de notas, canciones tradicionales de muchos países canciones traídas como texto o ABC (con una instrucción para una IA) y la partitura **en papel**, como imagen lista para imprimir en una ficha. |
+| Material | Regletas, tangram, recta numérica (con intervalos desde Secundaria), muro de fracciones, geoplano, bloques multibase (base 10 u otras, de 2 a 16), una **balanza** (para comparar pesos, y ecuaciones desde Secundaria), un **plano de coordenadas** (puntos, figuras, vectores y hundir la flota por equipos), una **línea del tiempo** que se acerca de los días a la edad de la Tierra (hechos y periodos, ejemplos para cada etapa y líneas propias, escritas o pedidas a una IA), **cuerpos geométricos** (prismas, pirámides, cuerpos redondos y poliedros regulares que se giran con el dedo, se despliegan despacio en sus desarrollos, todos en los pequeños, y cuentan sus caras, aristas y vértices uno a uno), una **calculadora** (básica en Primaria, científica desde Secundaria, con paso a paso y estimar antes) y una **partitura**: clave de sol o de fa, notas que se escriben con un toque y suenan con sonidos creados en el navegador (piano, carillón, flauta…), **Toca conmigo** en un carillón, un juego de notas, canciones tradicionales de muchos países canciones traídas como texto o ABC (con una instrucción para una IA) y la partitura **en papel**, como imagen lista para imprimir en una ficha. |
 | Pizarra | La **pizarra sencilla**: rotuladores, subrayador, formas, texto, borrador, deshacer, fondos (cuadrícula, pauta de escritura, pentagramas; blanco, verde o negro) y varios dedos a la vez. La **pizarra completa** añade páginas con miniaturas guardadas en el curso, una imagen o un PDF de fondo, seleccionar y mover lo dibujado, zoom, puntero láser, **formas mágicas** (un trazo tembloroso se convierte en una línea recta), **fórmulas** escritas en una línea y dibujadas como en un libro, y la **regla, la escuadra, el cartabón, el transportador y el compás**, el telón y el foco. Descarga en PNG, o **compartida con una clase** (se guarda en el curso y los alumnos reciben una notificación). |
-| En vivo | La clase entra desde tabletas o móviles con un **código QR o un código** (sin cuenta, también gente de fuera de Moodle) o con su cuenta de Moodle, con nombre o de forma anónima. **Votación**, **pulsadores** por equipos, el móvil del profesor como **mando** (también con una dirección fija que no pide entrar, que se puede cambiar o apagar y que se apaga sola tras las horas sin uso que elija el sitio; desde él la pizarra puede pasar a otra clase del profesor, y la cortina, los relevos y abrir o cerrar lo que hay en «En vivo» están a un toque), una **lluvia de ideas** (respuestas cortas que forman una nube de palabras en directo, u ordenadas en plantillas como DAFO o urgente/importante) y un **concurso** (una respuesta correcta o verdadero/falso, puntuación tranquila o rápida, equipos a partir de los grupos, una clasificación que no tiene por qué señalar a los últimos, imágenes, y preguntas escritas, pegadas o sacadas del banco de preguntas del curso, y conjuntos de **música** que se hacen solos: qué canción es, dictado rítmico y dictado melódico), y un **billete de salida** al acabar la clase (cómo lo llevan, con cuatro caras, y de una a tres preguntas cortas; las respuestas en montones por cara, para preparar la clase siguiente). Sin dispositivos: a mano alzada o con **tarjetas impresas** (una tarjeta que se gira para que la respuesta quede arriba, cuatro tarjetas sueltas, un semáforo, sí y no), contadas a mano, por grupos de color o leídas con la cámara del ordenador de la pizarra o del móvil del profesor; la marca de las tarjetas es un diseño abierto propio ([docs/cards-markers.md](docs/cards-markers.md)) y las imágenes nunca salen del dispositivo. Los alumnos matriculados en el curso reciben un aviso con «Entrar». |
+| En vivo | La clase entra desde tabletas o móviles con un **código QR o un código** (sin cuenta, también gente de fuera de Moodle) o con su cuenta de Moodle, con nombre o de forma anónima. **Votación**, **pulsadores** por equipos, el móvil del profesor como **mando** (también con una dirección fija que no pide entrar, que se puede cambiar o apagar y que se apaga sola tras las horas sin uso que elija el sitio; desde él la pizarra puede pasar a otra clase del profesor, y la cortina, los relevos y abrir o cerrar lo que hay en **En vivo** están a un toque), una **lluvia de ideas** (respuestas cortas que forman una nube de palabras en directo, u ordenadas en plantillas como DAFO o urgente/importante) y un **concurso** (una respuesta correcta o verdadero/falso, puntuación tranquila o rápida, equipos a partir de los grupos, una clasificación que no tiene por qué señalar a los últimos, imágenes, y preguntas escritas, pegadas o sacadas del banco de preguntas del curso, y conjuntos de **música** que se hacen solos: qué canción es, dictado rítmico y dictado melódico), y un **billete de salida** al acabar la clase (cómo lo llevan, con cuatro caras, y de una a tres preguntas cortas; las respuestas en montones por cara, para preparar la clase siguiente). Sin dispositivos: a mano alzada o con **tarjetas impresas** (una tarjeta que se gira para que la respuesta quede arriba, cuatro tarjetas sueltas, un semáforo, sí y no), contadas a mano, por grupos de color o leídas con la cámara del ordenador de la pizarra o del móvil del profesor; la marca de las tarjetas es un diseño abierto propio ([docs/cards-markers.md](docs/cards-markers.md)) y las imágenes nunca salen del dispositivo. Los alumnos matriculados en el curso reciben un aviso con **Entrar**. |
 | Reloj | La hora actual, **aprender la hora** (agujas que se mueven con el dedo, cifras y palabras, cinco niveles y dos juegos de clase) y una **cuenta atrás** para un acontecimiento con los días lectivos que faltan. |
-| Semáforo | Solo el nivel del micrófono (no se graba ni se envía nada). Una luz que respira con el ruido, una racha de calma, una reserva de paciencia que solo gasta el ruido sostenido y «Ajustar a esta clase». Sin micrófono, o si no se quiere escuchar, el docente enciende las luces a mano, en la pantalla o desde el mando. |
-| Además | Símbolos de trabajo («Así trabajamos») y un código QR con estilos, el logo del sitio en el centro y descarga en PNG o SVG. |
-| Mis logros | Cada herramienta tiene un cromo para el profesor, que se consigue usándola de verdad con una clase y sube de nivel con los días de uso; el álbum está en «¿Con qué clase?». Cada profesor ve solo el suyo, sin clasificaciones, y el administrador lo puede apagar. En la misma página, la **sala de profes**: los compañeros que quieren aparecer, cada uno con su bichito y sus cromos de las últimas semanas (o de la temporada en curso), y cuántos más juegan con sus clases; cada profesor decide si aparece, nunca con recuentos ni horas. |
-| Compartido con el centro | Un profesor comparte con todos los profesores del sitio una lista de clase pegada a mano, una rueda de letras o un candado («Compartir con el centro», en su editor). Los demás lo encuentran en la misma lista que lo suyo, marcado «Del centro» con su autor, y lo usan tal cual o lo copian para cambiarlo. Su autor puede dejar de compartirlo, y un gestor puede quitar cualquiera. |
+| Semáforo | Solo el nivel del micrófono (no se graba ni se envía nada). Una luz que respira con el ruido, una racha de calma, una reserva de paciencia que solo gasta el ruido sostenido y **Ajustar a esta clase**. Sin micrófono, o si no se quiere escuchar, el docente enciende las luces a mano, en la pantalla o desde el mando. |
+| Además | Símbolos de trabajo (**Así trabajamos**) y un código QR con estilos, el logo del sitio en el centro y descarga en PNG o SVG. |
+| Mis logros | Cada herramienta tiene un cromo para el profesor, que se consigue usándola de verdad con una clase y sube de nivel con los días de uso; el álbum está en **¿Con qué clase?**. Cada profesor ve solo el suyo, sin clasificaciones, y el administrador lo puede apagar. En la misma página, la **sala de profes**: los compañeros que quieren aparecer, cada uno con su bichito y sus cromos de las últimas semanas (o de la temporada en curso), y cuántos más juegan con sus clases; cada profesor decide si aparece, nunca con recuentos ni horas. |
+| Compartido con el centro | Un profesor comparte con todos los profesores del sitio una lista de clase pegada a mano, una rueda de letras o un candado (**Compartir con el centro**, en su editor). Los demás lo encuentran en la misma lista que lo suyo, marcado **Del centro** con su autor, y lo usan tal cual o lo copian para cambiarlo. Su autor puede dejar de compartirlo, y un gestor puede quitar cualquiera. |
 | Uso de las pizarras | Para el administrador, en *Informes*: cada herramienta, juego y material, cuántas veces lo eligieron alumnos y profesores y cuánto tiempo, en un curso o en todos, hoy, en los últimos 7 o 30 días o desde el principio. Lo que más gusta a las clases y lo que dejan de lado. |
-| Guía docente | Un botón en la barra de arriba abre la guía de lo que hay en pantalla: para qué sirve, qué trabaja, por qué (con sus fuentes), cómo llevarlo a clase y qué da en cada etapa, en el lateral o ampliada en el centro de la pantalla para leerla cómodamente. Solo la ven los profesores. Algunas herramientas tienen además **ayudas guiadas**: la pizarra enseña cómo se hace en una pizarra de práctica con una clase inventada, con voz y subtítulos, y luego lo hace el profesor («Ahora tú») y se lleva su cromo, «Aprendido». |
-| Modos de la pantalla | Infantil, Primaria, Secundaria o Superior: uno cada vez, por curso. Cambian el aspecto y los valores de partida (notas y colores más grandes para los pequeños, la pizarra completa para los mayores…) y ponen primero lo que va con la etapa; lo demás queda a un toque, en «Otros niveles». «Nombres en mayúsculas», en el mismo menú, pone en mayúsculas los nombres de los alumnos (encendido de serie en Infantil). |
+| Guía docente | Un botón en la barra de arriba abre la guía de lo que hay en pantalla: su utilidad, lo que trabaja, su fundamento (con las fuentes), la forma de llevarlo a clase y lo que da en cada etapa, en el lateral o ampliada en el centro de la pantalla para leerla cómodamente. Solo la ven los profesores. Algunas herramientas tienen además **ayudas guiadas**: la pizarra enseña cómo se hace en una pizarra de práctica con una clase inventada, con voz y subtítulos, y luego lo hace el profesor (**Ahora tú**) y se lleva su cromo, **Aprendido**. |
+| Modos de la pantalla | Infantil, Primaria, Secundaria o Superior: uno cada vez, por curso. Cambian el aspecto y los valores de partida (notas y colores más grandes para los pequeños, la pizarra completa para los mayores…) y ponen primero lo que va con la etapa; lo demás queda a un toque, en **Otros niveles**. **Nombres en mayúsculas**, en el mismo menú, pone en mayúsculas los nombres de los alumnos (encendido de serie en Infantil). |
 | Dos a la vez | **Dos herramientas a la vez**, una en cada mitad de la pantalla (el temporizador junto al concurso, el cronómetro junto a un material); y el **duelo** en seis materiales: el mismo material dos veces, uno para cada alumno con el mismo reto, a la vez (en una pantalla multitáctil), por turnos o para comparar. |
 
 Las listas salen del curso: una por grupo, una por cohorte matriculada con sincronización de cohortes, y el curso
@@ -91,7 +91,7 @@ entero. Un grupo y una cohorte con los mismos alumnos aparecen una sola vez. Se 
 ## Requisitos
 
 - Moodle 4.3 o posterior, probado en 4.3, 5.2, 5.3 y 6.0dev. Desde la 4.4 los enlaces van en la barra del curso y
-  en el menú principal (ganchos de navegación). En la 4.3 el enlace aparece en el menú «Más» del curso y no hay
+  en el menú principal (ganchos de navegación). En la 4.3 el enlace aparece en el menú **Más** del curso y no hay
   enlace en el menú principal: el administrador puede añadirlo como elemento de menú personalizado
   (`/local/oksigeniaclasstools/index.php`). Moodle 4.1 y 4.2 no admiten los nombres de tabla del plugin, que pasan
   de 28 caracteres.
@@ -119,7 +119,7 @@ git clone https://github.com/OksigeniaSL/moodle-local_oksigeniaclasstools.git ok
 
 Después, *Administración del sitio → Notificaciones* para terminar la instalación.
 
-## Quién decide qué
+## Lo que decide cada uno
 
 **Administrador del sitio**: *Administración del sitio → Extensiones → Plugins locales → Herramientas de clase
 (Oksigenia Classtools)*.
@@ -127,16 +127,16 @@ Después, *Administración del sitio → Notificaciones* para terminar la instal
 | Ajuste | Por defecto | Notas |
 |---|---|---|
 | Nombre en la pizarra | Nombre y primer apellido | O solo el nombre, o el nombre completo. |
-| Días que cuentan para el sorteo justo | 90 | También el periodo que enseña «Participación». |
+| Días que cuentan para el sorteo justo | 90 | También el periodo que enseña **Participación**. |
 | Modo de la pantalla por defecto | Primaria | Infantil, Primaria, Secundaria o Superior (Bachillerato y universidad). Uno cada vez; cada profesor lo cambia en su curso. |
 | Niveles del centro | Todos | Infantil, Primaria, Secundaria, Bachillerato y estudios superiores: los conjuntos de ejemplo que ofrecen los juegos. |
 | Herramientas, Juegos y Materiales | Todo | Qué herramientas, juegos y materiales aparecen en la pantalla. Los nuevos se añaden a la selección al actualizar el plugin. |
-| Aviso a los alumnos | Activado | Mientras hay una sesión en vivo abierta, sus alumnos ven «Entrar» en las páginas del curso. |
+| Aviso a los alumnos | Activado | Mientras hay una sesión en vivo abierta, sus alumnos ven **Entrar** en las páginas del curso. |
 | Abrir la pantalla a los alumnos | Desactivado | Los alumnos solo tienen las herramientas sin datos de la clase (juegos, material, pizarra, temporizador, reloj, QR): nunca nombres, fotos, sorteos ni grupos, y no se guarda nada suyo. |
 | Compartir con el centro | Activado | Los profesores pueden compartir sus listas pegadas a mano, ruedas de letras y candados con todos los profesores del sitio. Los gestores pueden quitar cualquiera (capacidad `local/oksigeniaclasstools:manageshared`). |
 | Vídeo o guía de ayuda | Página oficial | La dirección que abre el último paso del recorrido de profesores. Vacío: la página oficial de Classtools, con su vídeo, en el idioma de cada profesor. |
 | Enlace en el menú principal | Activado | Dentro de cada curso el enlace está siempre en la barra del curso. |
-| Sala de profes | Activada | En «¿Con qué clase?», los profesores que quieran aparecer, con sus cromos. Cada uno decide (de partida, no). Necesita los cromos encendidos. |
+| Sala de profes | Activada | En **¿Con qué clase?**, los profesores que quieran aparecer, con sus cromos. Cada uno decide (de partida, no). Necesita los cromos encendidos. |
 | Semanas que cuenta la sala | 12 | El tiempo de sus niveles, salvo que haya una temporada en curso. |
 | Temporadas de la sala | Ninguna | Una por línea, «2026-09-08 \| Primer trimestre»: la sala cuenta desde el comienzo de la temporada en curso. |
 
@@ -144,7 +144,7 @@ Después, *Administración del sitio → Notificaciones* para terminar la instal
 gestor) abre las herramientas con los alumnos de un curso. Guardar equipos como grupos del curso necesita además
 `moodle/course:managegroups`.
 
-**Sugerencias**: en la pizarra (en la cabecera de la Guía docente) y en «¿Con qué clase?», un profesor manda una idea o
+**Sugerencias**: en la pizarra (en la cabecera de la Guía docente) y en **¿Con qué clase?**, un profesor envía una idea o
 algo que no funciona, marcado sobre una captura de la pantalla, o rodea una pieza que no entiende y le sale su ayuda al
 momento; si no le aclara, pregunta, y la respuesta puede quedarse pegada en esa pieza para todos. Les llegan a los
 administradores del sitio (o a las personas de Oksigenia Marandu, si el sitio lo tiene) y a quien tenga
@@ -153,7 +153,7 @@ del sitio → Informes → Herramientas de clase: Sugerencias*, con un resumen d
 `local/oksigeniaclasstools:propose` (por defecto, toda cuenta; en la pizarra solo la ven los profesores).
 
 **Profesores**: dentro de cada herramienta, sus propias listas, ruedas de letras, candados, concursos, canciones y páginas de
-la pizarra, y las opciones de cada juego. Las listas pegadas a mano y «¿Quién falta hoy?» se quedan en su navegador;
+la pizarra, y las opciones de cada juego. Las listas pegadas a mano y **¿Quién falta hoy?** se quedan en su navegador;
 el marcador, las ruedas de letras, los candados, los concursos, las canciones y las páginas de la pizarra se guardan además en
 Moodle para ese profesor en ese curso, así que siguen desde cualquier ordenador. Las imágenes y los PDF puestos en la
 pizarra se quedan en el navegador donde se añadieron.
@@ -162,7 +162,7 @@ pizarra se quedan en el navegador donde se añadieron.
 
 Al instalar (o al actualizar a la 0.7.0) el plugin añade un recorrido de usuario para profesores. Sale una vez a cada
 profesor, señala el enlace de la barra del curso y del menú principal, y cuenta qué hay dentro; su último paso abre el
-vídeo o la guía de ayuda (el ajuste «Vídeo o guía de ayuda»; desde la 0.67.0). Sus textos son cadenas de idioma. Se
+vídeo o la guía de ayuda (el ajuste **Vídeo o guía de ayuda**; desde la 0.67.0). Sus textos son cadenas de idioma. Se
 puede editar o desactivar en *Administración del sitio → Apariencia → Recorridos de usuario*.
 
 ## Privacidad
@@ -199,7 +199,7 @@ cada herramienta se queda con su versión más nueva (para que venga cualquier d
 configuración, como hace Moodle).
 
 Sin CDN y sin seguimiento: todo lo que necesita la pantalla viene con el plugin. Lo único que sale del sitio es una
-sugerencia que quien las lee pasa a Oksigenia con «Pasar a Oksigenia», porque es de la herramienta y no del centro: su
+sugerencia que quien las lee pasa a Oksigenia con **Pasar a Oksigenia**, porque es de la herramienta y no del centro: su
 texto, la página, el navegador y la captura con sus marcas, nunca el nombre ni el correo de la persona (a
 `https://aravo.oksigenia.com/v1/propuestas`).
 
@@ -217,17 +217,22 @@ se usa a diario. Lo que trae la primera versión estable:
   ejemplos) sale de un paquete de contenido por idioma en `app/content/`, en esos nueve idiomas.
 - **Configuración del sitio**: qué herramientas, juegos y materiales se enseñan, el modo de pantalla por defecto
   (también por categoría), los niveles de los conjuntos de serie, el vídeo de ayuda del recorrido de profesores, y
-  listas, ruedas de letras y candados compartidos por todos los profesores del centro.
+  listas, ruedas de letras y candados compartidos por todos los profesores del centro. La firma «Classtools, de
+  Oksigenia» va pequeña al pie de lo que entrega la pizarra (la página para elegir clase, la Guía docente, el informe
+  de uso, el correo de una pizarra compartida, la hoja de una partitura, la imagen de un muro de ideas): texto, y
+  enlace solo a la dirección que el sitio ponga en **Adónde lleva la firma**.
 - **Código**: los scripts de las páginas propias de Moodle son módulos AMD (`amd/src`, compilados con el grunt de
   Moodle), y la pizarra habla con Moodle por servicios web (`db/services.php`). La pizarra (`app/`) sigue siendo una
   aplicación web propia, en JavaScript moderno sin compilar, porque los mismos ficheros funcionan también como paquete
-  SCORM, en la demo pública y en la pizarra de práctica de las ayudas guiadas, fuera de Moodle. `moodle-plugin-ci`
+  SCORM y en la pizarra de práctica de las ayudas guiadas, fuera de Moodle. `moodle-plugin-ci`
   (PHPUnit y Behat en Moodle 4.3 a 5.3) en GitHub Actions.
 
 ## Desarrollo
 
 La pantalla vive en `app/` y también se empaqueta como paquete SCORM 1.2 independiente. `./build.sh` crea el ZIP
-instalable en `dist/`. El nombre del componente, `local_oksigeniaclasstools`, no cambia nunca, así que cada versión
+instalable en `dist/`. El final de `app/styles.css`, entre sus dos marcas, es la reserva para navegadores sin
+consultas de contenedor (pizarras de aula antiguas): la escribe `python3 tools/cq_reserve.py` a partir del resto de la
+hoja, y `./build.sh` se para si no está al día. El nombre del componente, `local_oksigeniaclasstools`, no cambia nunca, así que cada versión
 se instala sobre la anterior y conserva sus datos.
 
 ## Licencia

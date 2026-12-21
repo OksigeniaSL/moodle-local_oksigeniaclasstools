@@ -139,7 +139,7 @@
         $('#ex-round').textContent = t('lv_ex_n', S.round);
         $('#ex-count').textContent = t('lv_ex_handed', { n, of: all });
         $('#ex-bar').style.width = `${all ? (100 * n / all).toFixed(1) : 0}%`;
-        const chip = (d, i) => `<li>${critter(d.device)}<span>${escape(nameOf(d, i))}</span></li>`;
+        const chip = (d, i) => { const c = critter(d.device); return `<li${c ? '' : ' class="sin-bicho"'}>${c}<span>${escape(nameOf(d, i))}</span></li>`; };
         const html = S.devices.map((d, i) => [d, i]).filter(([d]) => done.has(d.device)).map(([d, i]) => chip(d, i)).join('');
         const miss = S.devices.map((d, i) => [d, i]).filter(([d]) => !done.has(d.device)).map(([d, i]) => chip(d, i)).join('');
         if ($('#ex-done').dataset.html !== html) { $('#ex-done').innerHTML = html; $('#ex-done').dataset.html = html; }

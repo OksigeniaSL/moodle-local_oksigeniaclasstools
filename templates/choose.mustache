@@ -199,4 +199,7 @@
         {{#others}}<p class="ct-ch-sala-otros">{{others}}</p>{{/others}}
     </dialog>
     {{/sala}}
+    {{#sign}}
+    <p class="ct-ch-firma" translate="no">{{#url}}<a href="{{url}}" target="_blank" rel="noopener">{{text}}</a>{{/url}}{{^url}}{{text}}{{/url}}</p>
+    {{/sign}}
 </div>

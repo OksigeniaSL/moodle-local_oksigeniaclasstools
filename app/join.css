@@ -22,8 +22,8 @@ button { touch-action: manipulation; -webkit-user-select: none; user-select: non
 .jn-cabeza strong { color: var(--azul); font-weight: 900; }
 .jn-centro { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; }
 .jn-titulo { margin: 0; font-size: clamp(1.5rem, 6vw, 2.2rem); font-weight: 900; line-height: 1.15; text-wrap: balance; }
-.jn-texto { margin: 0; color: var(--tinta-3); font-size: 1.05rem; text-wrap: balance; }
-.jn-codigo { width: min(100%, 16rem); padding: .6rem .8rem; border: 3px solid var(--borde); border-radius: 18px; background: var(--superficie); font-size: 2.2rem; font-weight: 900; letter-spacing: .25em; text-align: center; text-transform: uppercase; }
+.jn-texto { margin: 0; color: var(--tinta-3); font-size: 1.05rem; }
+.jn-codigo { width: min(100%, 16rem); padding: .6rem .8rem; border: 3px solid var(--borde); border-radius: 18px; background: var(--superficie); font-size: 2.2rem; font-weight: 900; text-align: center; }
 .jn-codigo:focus { border-color: var(--azul); outline: none; }
 .jn-boton { min-height: 56px; padding: .6rem 1.6rem; border: 0; border-radius: 50rem; background: var(--azul); color: #fff; font-size: 1.15rem; font-weight: 900; }
 .jn-boton.suave { background: var(--azul-suave); color: var(--azul); }
@@ -69,7 +69,7 @@ button { touch-action: manipulation; -webkit-user-select: none; user-select: non
 .jn-fila button.jn-no { background: var(--rojo); color: #fff; }
 .jn-cortos button { padding: .2rem; font-size: .95rem; white-space: nowrap; }
 /* The options: the name of each, the switches, the choices (as buttons, or a list when they are many). */
-.jn-cap { grid-column: 1 / -1; margin-bottom: -.4rem; color: var(--tinta-3); font-size: .8rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+.jn-cap { grid-column: 1 / -1; margin-bottom: -.4rem; color: var(--tinta-3); font-size: .85rem; font-weight: 900; }
 .jn-seccion { margin: .6rem 0 -.2rem; padding-top: .8rem; border-top: 2px solid var(--borde); color: var(--azul); }
 .jn-fila button.jn-chk, .jn-fila button.jn-opt { min-height: 3.6rem; font-size: 1rem; }
 /* The main choice of the options as big buttons, each with its icon above its name. */
@@ -88,6 +88,9 @@ button { touch-action: manipulation; -webkit-user-select: none; user-select: non
 .jn-valor { display: flex; align-items: center; justify-content: center; color: var(--azul-osc); font-size: 1.3rem; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; }
 .jn-fila .jn-valor:only-child { grid-column: 1 / -1; justify-content: flex-start; font-size: 1.1rem; }
 .jn-linea { grid-column: 1 / -1; margin: 0; color: var(--azul-osc); font-size: 1.1rem; font-weight: 700; text-align: center; }
+/* The signature of the product: small, at the foot of the screens that wait. */
+.jn-firma { margin: 0; color: var(--tinta-3); font-size: .75rem; font-weight: 600; text-align: center; }
+.jn-firma a { color: inherit; }
 .jn-aviso { margin: 0; padding: .4rem .8rem; border-radius: 12px; background: #fff4d6; color: #6b4a00; font-size: .9rem; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .jn-op, .jn-ya { transition: none; } }
 /* The time left of a vote that closes by itself. */
@@ -106,7 +109,7 @@ button { touch-action: manipulation; -webkit-user-select: none; user-select: non
 .jn-ideas { display: flex; flex-direction: column; align-items: center; gap: .4rem; width: 100%; }
 .jn-ideas ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 0; padding: 0; list-style: none; }
 .jn-ideas li { display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .5rem .35rem 1rem; border-radius: 50rem; background: var(--azul-suave); color: var(--azul-osc); font-weight: 900; }
-.jn-ideas li:not(:has(button)) { padding-right: 1rem; }
+.jn-ideas li.fija { padding-right: 1rem; }
 .jn-quita { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; padding: 0; border: 0; border-radius: 50%; background: var(--superficie); color: var(--rojo); font-size: 1.4rem; font-weight: 900; line-height: 1; }
 /* Without their name: their critter and its name, and that nobody sees who they are. */
 .jn-yo { display: flex; align-items: center; gap: .7rem; padding: .5rem .9rem .5rem .6rem; border-radius: 20px; background: var(--superficie); box-shadow: 0 1px 0 var(--borde), 0 6px 18px rgba(15, 47, 94, .06); }
@@ -200,8 +203,8 @@ body.jn-verde .jn-boton.suave { background: rgba(255, 255, 255, .9); }
 .jn-toast.visto { opacity: 1; transform: translate(-50%, 0); }
 /* The sheets from the bottom. */
 .jn-hoja { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; background: rgba(15, 31, 56, .45); }
-.jn-hoja-panel { display: grid; gap: .9rem; width: min(40rem, 100%); max-height: 86dvh; margin: 0 auto; padding: .9rem 1rem max(1.2rem, env(safe-area-inset-bottom)); overflow-y: auto; border-radius: 26px 26px 0 0; background: var(--fondo); animation: jn-sube .2s ease-out; }
-@keyframes jn-sube { from { transform: translateY(30%); opacity: .4; } }
+.jn-hoja-panel { display: grid; gap: .9rem; width: min(40rem, 100%); max-height: 86vh; max-height: 86dvh; margin: 0 auto; padding: .9rem 1rem max(1.2rem, env(safe-area-inset-bottom)); overflow-y: auto; border-radius: 26px 26px 0 0; background: var(--fondo); animation: jn-sube .2s ease-out; }
+@keyframes jn-sube { from { opacity: 0; } }
 .jn-hoja-cabeza { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: 1.2rem; }
 .jn-hoja-cerrar { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 0; border-radius: 50%; background: var(--azul-suave); color: var(--azul); }
 .jn-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }

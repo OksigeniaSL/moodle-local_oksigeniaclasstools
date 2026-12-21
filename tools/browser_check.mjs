@@ -377,6 +377,84 @@ const CHECKS = {
         document.querySelector('#ct-zoom [data-z="0"]').click();
         return out.concat(window.FITS_REPORT ? report : []).join('\n     ');
     },
+    // Games and materials in the middle of play, where fits-height does not look (it opens each one and no more): the
+    // squares of Word have a side, Hangman keeps its keyboard in sight also with the settings open again, the pads of
+    // Simon stay in their board and the keys of the score in its panel. With VIEWPORT, on the screen of a whiteboard.
+    'in-play-fits': async () => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const q = (s) => document.querySelector(s);
+        const out = [];
+        const cut = (el) => {
+            const r = el.getBoundingClientRect();
+            if (r.width < 2 || r.height < 2 || getComputedStyle(el).visibility === 'hidden') { return false; }
+            for (let p = el.parentElement; p && p !== document.documentElement; p = p.parentElement) {
+                const s = getComputedStyle(p), b = p.getBoundingClientRect();
+                const outY = r.bottom > b.bottom + 1 || r.top < b.top - 1, outX = r.right > b.right + 1 || r.left < b.left - 1;
+                const scrollY = s.overflowY === 'auto' || s.overflowY === 'scroll', scrollX = s.overflowX === 'auto' || s.overflowX === 'scroll';
+                if ((outY && scrollY) || (outX && scrollX)) { return false; }
+                if ((outY && !scrollY && s.overflowY !== 'visible') || (outX && !scrollX && s.overflowX !== 'visible')) { return true; }
+            }
+            return r.bottom > innerHeight + 1 || r.right > innerWidth + 1;
+        };
+        const look = async (sel, name) => {
+            await sleep(450);
+            const bad = [...document.querySelectorAll(sel)].filter(cut);
+            if (bad.length) {
+                await shot(`in-play-${innerWidth}x${innerHeight}-${name.replace(/[^a-z]+/gi, '-')}`);
+                out.push(`${name}: ${bad.length} cut (${bad.slice(0, 4).map((b) => (b.textContent || '').trim().slice(0, 10)).join(' · ')})`);
+            }
+        };
+        q('#t-juegos').click();
+        await sleep(200);
+        q('#ga-mode [data-game="palabra"]').click();
+        await sleep(200);
+        q('#wo-start').click();
+        await sleep(500);
+        const side = q('.ct-wcell') ? q('.ct-wcell').getBoundingClientRect().width : 0;
+        if (side < 20) { await shot(`in-play-${innerWidth}x${innerHeight}-word`); out.push(`Word: squares of ${Math.round(side)} px`); }
+        await look('.ct-game[data-game="palabra"] .ct-wcell, .ct-game[data-game="palabra"] button', 'Word');
+        q('#ga-mode [data-game="ahorcado"]').click();
+        await sleep(200);
+        q('#ah-start').click();
+        await look('.ct-game[data-game="ahorcado"] button', 'Hangman');
+        q('#ga-setup').click();
+        await look('.ct-game[data-game="ahorcado"] button', 'Hangman with the settings open');
+        q('#ga-mode [data-game="simon"]').click();
+        await look('.ct-game[data-game="simon"] .ct-pad', 'Simon');
+        q('#t-material').click();
+        await sleep(200);
+        q('#mt-mode [data-mode="score"]').click();
+        await look('.ct-panel[data-panel="score"] button', 'Score');
+        // As it was for the checks that follow: the first material and the first game.
+        q('#mt-mode button[role="radio"]').click();
+        q('#t-juegos').click();
+        await sleep(200);
+        q('#ga-setup').click();
+        q('#ga-mode button[role="radio"]').click();
+        return out.join('\n     ');
+    },
+    // A student alone on their board opens each game: there is something to press to start it, in sight and not cut.
+    'student-games': async () => {
+        const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+        const q = (s) => document.querySelector(s);
+        const out = [];
+        q('#t-juegos').click();
+        await sleep(300);
+        // The row of games is drawn again when one is chosen: each button is looked for when its turn comes.
+        for (const game of [...document.querySelectorAll('#ga-mode button[data-game]')].map((x) => x.dataset.game)) {
+            const b = q(`#ga-mode button[data-game="${game}"]`);
+            b.click();
+            await sleep(450);
+            const panel = q(`.ct-game[data-game="${game}"]`);
+            const seen = [...panel.querySelectorAll('button.boton, button.ct-pad, button.ct-key, button.ct-mcard')].filter((x) => {
+                const r = x.getBoundingClientRect();
+                return r.width > 2 && r.height > 2 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 && !x.disabled;
+            });
+            await shot(`student-${game}`);
+            if (!seen.length) { out.push(`${game}: nothing to press in sight`); }
+        }
+        return out.join('\n     ');
+    },
     // A browser without clamp() (older panels, where «−» and «+» did nothing): the board works out the size of the
     // page as styles.css does, and «−» makes it smaller.
     'old-browser-zoom': async () => {
@@ -3051,7 +3129,7 @@ const CHECKS = {
 };
 
 // Checks that run on another page than the board.
-const PAGES = { 'old-browser-zoom': '/oldcss.html', 'shared-lists': '/shared.html', 'shared-rosco': '/shared.html', 'shared-locks': '/shared.html', 'remote-phone': '/phone.html', 'remote-live-buttons': '/phone.html', 'remote-cards': '/phone.html', 'exit-device': '/device.html', 'student-view': '/student.html', 'guide-proposal': '/proposal.html' };
+const PAGES = { 'old-browser-zoom': '/oldcss.html', 'shared-lists': '/shared.html', 'shared-rosco': '/shared.html', 'shared-locks': '/shared.html', 'remote-phone': '/phone.html', 'remote-live-buttons': '/phone.html', 'remote-cards': '/phone.html', 'exit-device': '/device.html', 'student-view': '/student.html', 'student-games': '/student.html', 'guide-proposal': '/proposal.html' };
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png',
     '.woff2': 'font/woff2', '.json': 'application/json', '.mp3': 'audio/mpeg' };

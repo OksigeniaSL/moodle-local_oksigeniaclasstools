@@ -105,7 +105,8 @@
         if (!GUIDES[id]) {
             sheet.innerHTML = head + `<p class="ct-guia-lead">${escape(t(id === 'index' ? 'gd_index_lead' : 'gd_none'))}</p>`
                 + Object.entries(GROUPS).map(([group, guides]) => `<section class="ct-guia-parte ct-guia-indice"><h3>${escape(t(group))}</h3>
-                    <div class="ct-guia-lista">${Object.entries(guides).map(([g, name]) => `<button type="button" class="boton suave" data-guide="${g}">${escape(t(name))}</button>`).join('')}</div></section>`).join('');
+                    <div class="ct-guia-lista">${Object.entries(guides).map(([g, name]) => `<button type="button" class="boton suave" data-guide="${g}">${escape(t(name))}</button>`).join('')}</div></section>`).join('')
+                + (core.signHtml ? core.signHtml('firma ct-guia-firma') : '');
             return;
         }
         const k = (part) => `gd_${id}_${part}`;
@@ -132,7 +133,8 @@
             + section('ct-guia-etapas', 'grupos', t('gd_stages'), `<dl>${stages}</dl>`)
             + section('ct-guia-escena', 'estrella', t('gd_scene'), lines(k('scene')).map((x) => `<p>${escape(x)}</p>`).join(''))
             + section('ct-guia-fuentes', 'info', t('gd_sources'), `<ul>${sources}</ul>`)
-            + `<p class="ct-guia-pie"><button type="button" class="boton suave" data-a="index"><span aria-hidden="true">${icon('lista')}</span><span>${escape(t('gd_all'))}</span></button></p>`;
+            + `<p class="ct-guia-pie"><button type="button" class="boton suave" data-a="index"><span aria-hidden="true">${icon('lista')}</span><span>${escape(t('gd_all'))}</span></button></p>`
+            + (core.signHtml ? core.signHtml('firma ct-guia-firma') : '');
     };
     const close = () => {
         sheet.hidden = true;

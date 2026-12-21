@@ -4,6 +4,8 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 RELEASE=$(sed -n "s/^\$plugin->release *= *'\([^']*\)'.*/\1/p" "$HERE/version.php")
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+# The reserve for browsers without container queries, in step with the sheet.
+python3 "$HERE/tools/cq_reserve.py" --check
 # The board's texts outside Moodle (English), always in step with the language pack.
 python3 "$HERE/tools/strings.py" en "$HERE/app/strings.js" >/dev/null
 mkdir "$TMP/oksigeniaclasstools"

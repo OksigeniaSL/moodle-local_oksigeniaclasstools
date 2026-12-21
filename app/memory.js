@@ -160,7 +160,7 @@
                         ${[6, 8, 10, 12].map((n) => `<button type="button" role="radio" aria-checked="${n === modePairs()}" data-n="${n}">${n}</button>`).join('')}
                     </div>
                     <p class="ante">${STR.who}</p>
-                    <div class="segmentos" role="radiogroup" aria-label="${escape(STR.who)}" id="me-who">
+                    <div class="segmentos apretada" role="radiogroup" aria-label="${escape(STR.who)}" id="me-who">
                         <button type="button" role="radio" aria-checked="true" data-who="class">${STR.wholeClass}</button>
                         <button type="button" role="radio" aria-checked="false" data-who="teams">${STR.twoTeams}</button>
                         <button type="button" role="radio" aria-checked="false" data-who="limit">${STR.limit}</button>

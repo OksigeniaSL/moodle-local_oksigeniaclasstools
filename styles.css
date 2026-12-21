@@ -51,3 +51,14 @@
         animation: none;
     }
 }
+
+/* The signature of the product: small, at the foot of the report. */
+.ct-firma {
+    margin: 1.5rem 0 0;
+    color: var(--bs-secondary-color, #55514d);
+    font-size: .8rem;
+    text-align: right;
+}
+.ct-firma a {
+    color: inherit;
+}

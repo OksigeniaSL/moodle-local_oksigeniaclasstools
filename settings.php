@@ -200,6 +200,15 @@ if ($hassiteconfig) {
             '',
             PARAM_TEXT
         ));
+        // Where the signature of the product leads: nowhere, until the site gives an address.
+        $settings->add(new admin_setting_configtext(
+            'local_oksigeniaclasstools/signurl',
+            get_string('signurl', 'local_oksigeniaclasstools'),
+            get_string('signurl_desc', 'local_oksigeniaclasstools'),
+            '',
+            PARAM_URL,
+            40
+        ));
         // Exercises written by the AI of the site, from Moodle 4.5.
         if (class_exists('\\core_ai\\manager')) {
             $settings->add(new admin_setting_configcheckbox(

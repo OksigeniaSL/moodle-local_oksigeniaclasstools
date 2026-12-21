@@ -312,8 +312,8 @@
   "es": "Borrar el candado"
  },
  "lock_remove_sure": {
-  "en": "Are you sure? Press again",
-  "es": "¿Seguro? Pulsa otra vez"
+  "en": "Press again to delete it",
+  "es": "Pulsa otra vez para borrarlo"
  },
  "lock_bad_code": {
   "en": "The code must have 2 to 8 numbers or letters.",
@@ -348,8 +348,8 @@
   "es": "Quitar todas"
  },
  "mt_clear_sure": {
-  "en": "Are you sure? Press again",
-  "es": "¿Seguro? Pulsa otra vez"
+  "en": "Press again to remove them",
+  "es": "Pulsa otra vez para quitarlas"
  },
  "mt_rods_help": {
   "en": "Drag rods from the staircase to the table. To rotate one, tap it twice. To remove it, put it back on the staircase.",
@@ -448,8 +448,8 @@
   "es": "Borrar todo"
  },
  "wb_clear_sure": {
-  "en": "Are you sure? Press again",
-  "es": "¿Seguro? Pulsa otra vez"
+  "en": "Press again to clear it all",
+  "es": "Pulsa otra vez para borrar todo"
  },
  "wb_background": {
   "en": "Background",

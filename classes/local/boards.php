@@ -266,6 +266,14 @@ class boards {
             $message->fullmessageformat = FORMAT_PLAIN;
             $message->fullmessagehtml = '<p>' . s($message->fullmessage) . '</p>';
             $message->smallmessage = $message->fullmessage;
+            // The signature of the product, last in the mail (the bell keeps the short text).
+            $sign = signature::text($lang);
+            if ($sign !== '') {
+                $signurl = signature::url();
+                $message->fullmessage .= "\n\n" . $sign;
+                $message->fullmessagehtml .= '<p><small>'
+                    . ($signurl === '' ? s($sign) : \html_writer::link($signurl, s($sign))) . '</small></p>';
+            }
             $message->notification = 1;
             $message->contexturl = $url->out(false);
             $message->contexturlname = $strings->get_string('boardshared_link', 'local_oksigeniaclasstools', null, $lang);
@@ -313,8 +321,14 @@ class boards {
         $blocks[] = ['link' => ['linkbefore' => $say('boardshared_prefsbefore'),
             'linkurl' => (new \moodle_url('/message/notificationpreferences.php'))->out(false),
             'linktext' => $say('boardshared_prefs')]];
-        return ['subject' => $subject, 'heading' => $titled ? $say('boardshared_heading', $a->name) : $subject,
+        $letter = ['subject' => $subject, 'heading' => $titled ? $say('boardshared_heading', $a->name) : $subject,
             'preheader' => $body, 'blocks' => $blocks, 'reason' => $say('boardshared_reason', $a->course)];
+        // The foot ends with the product that sends it (the common look takes it since Marandu 0.97.0).
+        $sign = signature::text($lang);
+        if ($sign !== '') {
+            $letter['credit'] = $sign;
+        }
+        return $letter;
     }
 
     /**

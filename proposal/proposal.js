@@ -13,7 +13,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
+// Copied from Marandu by kit/proponer: do not edit it here.
 
 /**
  * «Sugerencias»: the common piece of the tools for ideas and for what does not work. A page loads it (api::proposal_js()
@@ -40,8 +40,8 @@
 
     // What the page says: window.ProponerConfig set before this script, or the JSON a page prints in
     // <script type="application/json" id="marandu-proposal"> (or id="proponer"; api::proposal_assets() in Marandu).
-    // strings: the texts. send: function (fields) returning a promise; or endpoint: the address of a receiver such as
-    // Oksigenia's (fields as it takes them, plus producto); or service: the external function of Moodle that keeps it
+    // strings: the texts. send: function (fields) returning a promise; or endpoint: the address of a receiver of the makers
+    // of the tool (fields as it takes them, plus producto); or service: the external function of Moodle that keeps it
     // (local_oksigeniaclasstools_proposal_send by default). css and drawer: the addresses of the sheet and of html2canvas
     // (by default, next to Marandu's in the site). producto, sitio: for a receiver outside Moodle.
     var printed = null;
@@ -462,13 +462,18 @@
         });
     }
 
+    // Why it was not sent, in words: too many in a while, or any other failure.
+    function failure(e) {
+        var words = root.MaranduProposalStrings || data().strings || {};
+        return e && e.code === 'proposal:toomany' && words.toomany ? words.toomany : str('failed');
+    }
     function call(args, service) {
         var d = data();
         if (typeof d.send === 'function') {
             return Promise.resolve(d.send(args));
         }
         if (d.endpoint) {
-            // Straight to a receiver such as Oksigenia's, from outside Moodle: without the name of the person.
+            // Straight to a receiver of the makers of the tool, from outside Moodle: without the name of the person.
             return fetch(d.endpoint, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -506,7 +511,9 @@
         }).then(function (d) {
             var one = Array.isArray(d) ? d[0] : d;
             if (!one || one.error || (d && d.error)) {
-                throw new Error((one && one.exception && one.exception.message) || (d && d.error) || 'error');
+                var err = new Error((one && one.exception && one.exception.message) || (d && d.error) || 'error');
+                err.code = (one && one.exception && one.exception.errorcode) || '';
+                throw err;
             }
             return one.data;
         });
@@ -1106,11 +1113,11 @@
                 show('sent');
             }
             return true;
-        }).catch(function () {
+        }).catch(function (e) {
             if (layer) {
                 layer.classList.remove('sg-enviando');
                 button.disabled = false;
-                status.textContent = str('failed');
+                status.textContent = failure(e);
             }
         });
     }
@@ -1523,9 +1530,9 @@
                 }, opts.service).then(function () {
                     b.innerHTML = head + '<h3>' + esc(str('doubtsent')) + '</h3><p>' + esc(str('doubtsenttext')) + '</p>';
                     return setTimeout(closeBalloon, 2600);
-                }).catch(function () {
+                }).catch(function (e) {
                     t.disabled = false;
-                    b.querySelector('.sg-manda').textContent = str('failed');
+                    b.querySelector('.sg-manda').textContent = failure(e);
                 });
             } else if (what === 'pin' && area && area.value.trim()) {
                 t.disabled = true;

@@ -248,8 +248,8 @@
   "es": "Borrar la rueda"
  },
  "ro_remove_sure": {
-  "en": "Sure? Press again",
-  "es": "¿Seguro? Pulsa otra vez"
+  "en": "Press again to delete it",
+  "es": "Pulsa otra vez para borrarla"
  },
  "ro_need_one": {
   "en": "Write at least one letter with its clue and its answer.",

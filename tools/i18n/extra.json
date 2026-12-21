@@ -1400,8 +1400,8 @@
   "es": "Borrar todo"
  },
  "sc_clear_sure": {
-  "en": "Sure? Press again",
-  "es": "¿Seguro? Pulsa otra vez"
+  "en": "Press again to clear it all",
+  "es": "Pulsa otra vez para borrar todo"
  },
  "sc_f_r": {
   "en": "Whole note",

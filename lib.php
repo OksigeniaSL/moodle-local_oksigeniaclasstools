@@ -417,6 +417,8 @@ function local_oksigeniaclasstools_site(): array {
         'materials' => $chosen('materials', LOCAL_OKSIGENIACLASSTOOLS_MATERIALS),
         'tz' => core_date::get_user_timezone(),
         'lang' => current_language(),
+        // The signature of the product: its words and where it leads (null on a site that goes without it).
+        'sign' => \local_oksigeniaclasstools\local\signature::pieces(),
         'str' => (object) $str,
     ];
 }
@@ -646,6 +648,8 @@ function local_oksigeniaclasstools_choose(array $courses): array {
         'remote' => $remote ? ['on' => $remote['on'], 'url' => $remote['url'] ?? ''] : null,
         'album' => $album,
         'sala' => $album ? local_oksigeniaclasstools_sala((int) $USER->id) : null,
+        // The signature of the product, at the foot of the page (null on a site that goes without it).
+        'sign' => \local_oksigeniaclasstools\local\signature::pieces(),
     ];
 }
 
@@ -899,6 +903,8 @@ function local_oksigeniaclasstools_join_output(?stdClass $live, string $code): v
         'sesskey' => $moodle ? sesskey() : '',
         'page' => (new moodle_url('/local/oksigeniaclasstools/join.php'))->out(false),
         'site' => format_string($SITE->shortname, true, ['context' => context_system::instance(), 'escape' => false]),
+        // The signature of the product, at the foot of the screens that wait (null on a site that goes without it).
+        'sign' => \local_oksigeniaclasstools\local\signature::pieces(),
         'str' => (object) $str,
     ];
     $flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;

@@ -55,8 +55,15 @@
             + `<span>${escape(t(view.identity === 'hidden' ? 'lv_you_hidden' : 'lv_you_anon'))}</span></p></div>`;
     };
     const head = () => `<header class="jn-cabeza"><span>${escape(J.site || '')}</span><strong>${escape(J.code || '')}</strong></header>${me()}`;
+    // The signature of the product, small, at the foot of the screens that wait (none on a site that goes without it).
+    const sign = () => {
+        const g = J.sign;
+        if (!g || !g.text) { return ''; }
+        const said = /^https?:\/\//i.test(g.url || '') ? `<a href="${escape(g.url)}" target="_blank" rel="noopener">${escape(g.text)}</a>` : escape(g.text);
+        return `<p class="jn-firma" translate="no">${said}</p>`;
+    };
     const screen = (title, text = '', extra = '') => {
-        root.innerHTML = `${head()}<div class="jn-centro"><p class="jn-titulo">${escape(title)}</p>${text ? `<p class="jn-texto">${escape(text)}</p>` : ''}${extra}</div>`;
+        root.innerHTML = `${head()}<div class="jn-centro"><p class="jn-titulo">${escape(title)}</p>${text ? `<p class="jn-texto">${escape(text)}</p>` : ''}${extra}</div>${sign()}`;
     };
 
     // No session (no code, or none open with it): the code, typed.
@@ -65,12 +72,14 @@
             ${J.code ? `<p class="jn-aviso">${escape(t('lv_no_session'))}</p>` : ''}
             <form class="jn-centro" id="jn-form"><label class="jn-texto" for="jn-code">${escape(t('lv_type_code'))}</label>
             <input class="jn-codigo" id="jn-code" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" value="${escape(J.code || '')}">
-            <button class="jn-boton" type="submit">${escape(t('lv_enter'))}</button></form></div>`;
+            <button class="jn-boton" type="submit">${escape(t('lv_enter'))}</button></form></div>${sign()}`;
         document.getElementById('jn-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const code = document.getElementById('jn-code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
             if (code) { location.href = `${J.page}?c=${encodeURIComponent(code)}`; }
         });
+        // The code is written in capitals, as the board shows it.
+        document.getElementById('jn-code').addEventListener('input', (e) => { e.target.value = e.target.value.toUpperCase(); });
         document.getElementById('jn-code').focus();
         return;
     }
@@ -171,7 +180,7 @@
     // open. What is being typed survives the screen being drawn again.
     const ideas = (v) => {
         const mine = v.mine || [];
-        const list = mine.length ? `<div class="jn-ideas"><p class="jn-texto">${escape(t('lv_idea_yours'))}</p><ul>${mine.map((m) => `<li><span>${escape(m.text)}</span>`
+        const list = mine.length ? `<div class="jn-ideas"><p class="jn-texto">${escape(t('lv_idea_yours'))}</p><ul>${mine.map((m) => `<li${v.open ? '' : ' class="fija"'}><span>${escape(m.text)}</span>`
             + (v.open ? `<button type="button" class="jn-quita" data-slot="${m.slot}" aria-label="${escape(t('lv_idea_remove', m.text))}" title="${escape(t('lv_idea_remove', m.text))}">×</button>` : '')
             + '</li>').join('')}</ul></div>` : '';
         if (!v.round) { screen(t('lv_wait_question'), t('lv_joined')); return; }

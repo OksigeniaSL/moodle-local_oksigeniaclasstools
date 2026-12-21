@@ -316,8 +316,8 @@
   "es": "Poner a cero"
  },
  "sc_reset_sure": {
-  "en": "Sure? Press again",
-  "es": "¿Seguro? Pulsa otra vez"
+  "en": "Press again to reset it to zero",
+  "es": "Pulsa otra vez para ponerlo a cero"
  },
  "sc_team": {
   "en": "Team {$a}",

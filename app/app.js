@@ -50,6 +50,73 @@
         if (a === undefined) { return s; }
         return s.replace(/\{\$a(?:->(\w+))?\}/g, (m, k) => (k ? (a && a[k] !== undefined ? String(a[k]) : m) : String(a)));
     };
+    // --- Browsers without container queries (Firefox before 110, Chrome before 105: old classroom whiteboards). The
+    // sheet ends with a reserve block written by tools/cq_reserve.py: every measure in cq units again, from --cqw,
+    // --cqh and --cqmin, and every container query as a class. Here each container gets those three (a hundredth of
+    // its box, in px) and the classes of the widths and heights asked; which boxes and which measures, the sheet says on
+    // the root.
+    (() => {
+        if ((window.CSS && CSS.supports && CSS.supports('container-type', 'size')) || !window.ResizeObserver) { return; }
+        const said = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim().replace(/^["']|["']$/g, '');
+        const boxes = said('--ct-cq-boxes'), widths = said('--ct-cq-widths').split(/\s+/).filter(Boolean), heights = said('--ct-cq-heights').split(/\s+/).filter(Boolean);
+        if (!boxes) { return; }
+        const UNITS = ['w', 'h', 'min'];
+        // A box cannot measure itself: what is its own takes the measures of the box around it (--cqw-out…).
+        const around = (el) => {
+            let p = el.parentElement ? el.parentElement.closest(boxes) : null;
+            while (p && !p.style.getPropertyValue('--cqw')) { p = p.parentElement ? p.parentElement.closest(boxes) : null; }
+            UNITS.forEach((u) => {
+                if (p) { el.style.setProperty('--cq' + u + '-out', p.style.getPropertyValue('--cq' + u)); } else { el.style.removeProperty('--cq' + u + '-out'); }
+            });
+        };
+        const measure = (el, w, h) => {
+            // The mark is inherited: it counts only on what the sheet names as a box.
+            const on = el.matches(boxes) && getComputedStyle(el).getPropertyValue('--ct-box').trim() === '1';
+            const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+            UNITS.forEach((u) => {
+                if (on) { el.style.setProperty('--cq' + u, ((u === 'w' ? w : u === 'h' ? h : Math.min(w, h)) / 100) + 'px'); } else { el.style.removeProperty('--cq' + u); }
+            });
+            widths.forEach((n) => el.classList.toggle('ct-cq-maxw-' + n, on && w <= Number(n) * rem));
+            heights.forEach((n) => el.classList.toggle('ct-cq-maxh-' + n, on && h <= Number(n) * rem));
+            around(el);
+            el.querySelectorAll(boxes).forEach(around);
+        };
+        // In the next frame, not inside the observer: a box measured there resizes the boxes inside it at once, and the
+        // browser reports a loop.
+        let waiting = new Map(), frame = 0;
+        const watcher = new ResizeObserver((entries) => {
+            entries.forEach((e) => waiting.set(e.target, [e.contentRect.width, e.contentRect.height]));
+            if (frame) { return; }
+            frame = requestAnimationFrame(() => {
+                const now = waiting;
+                waiting = new Map(); frame = 0;
+                now.forEach((box, el) => measure(el, box[0], box[1]));
+            });
+        });
+        const watch = (root) => {
+            if (root.matches && root.matches(boxes)) { watcher.observe(root); }
+            if (root.querySelectorAll) { root.querySelectorAll(boxes).forEach((el) => watcher.observe(el)); }
+        };
+        watch(document);
+        // A class or an attribute can make a box of what was not one (the two halves of the board, a game with more pads).
+        new MutationObserver((changes) => changes.forEach((c) => {
+            if (c.type === 'childList') { c.addedNodes.forEach((n) => { if (n.nodeType === 1) { watch(n); } }); } else { watch(c.target); }
+        })).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    })();
+
+    // The signature of the product, small and at the foot of what the board hands over (the guide, the sheet of a
+    // score, the picture of a wall of ideas). Inside Moodle the site says it: its words, a link only if its settings
+    // give an address, or nothing on a site that goes without it. Outside Moodle, the words alone.
+    const SIGN = (() => {
+        const site = window.CLASSTOOLS_SITE;
+        if (site && 'sign' in site) { return site.sign && site.sign.text ? { text: String(site.sign.text), url: String(site.sign.url || '') } : null; }
+        return { text: t('sign'), url: '' };
+    })();
+    const signHtml = (cls = 'firma') => {
+        if (!SIGN) { return ''; }
+        const said = /^https?:\/\//i.test(SIGN.url) ? `<a href="${escapeHtml(SIGN.url)}" target="_blank" rel="noopener">${escapeHtml(SIGN.text)}</a>` : escapeHtml(SIGN.text);
+        return `<p class="${cls}" translate="no">${said}</p>`;
+    };
     // The fixed texts of the page: data-t (text), data-t-title, data-t-aria (aria-label) and data-t-placeholder.
     const translatePage = (root = document) => {
         $$('[data-t]', root).forEach((el) => { el.textContent = t(el.dataset.t); });
@@ -303,13 +370,22 @@
             }
         }
         // With their names, the buttons on top may not fit across: then, only with their icon.
-        if (topBar.classList.contains('dos-filas') && topBar.scrollWidth > topBar.clientWidth + 1) { topBar.classList.add('sin-nombres'); }
+        // They wrap instead of overflowing: fallen under the name of the board, a third row, they lose their names too.
+        const brand = $('.marca'), actions = $('.acciones');
+        const under = () => brand && actions && actions.offsetTop >= brand.offsetTop + brand.offsetHeight;
+        if (topBar.classList.contains('dos-filas') && (topBar.scrollWidth > topBar.clientWidth + 1 || under())) { topBar.classList.add('sin-nombres'); }
     };
     addEventListener('resize', fitBar);
     if (document.fonts && document.fonts.ready) { document.fonts.ready.then(fitBar); }
     // And again when the name or the buttons on top change size (the font arrives, the size of the board is added,
     // the course changes…).
-    if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitBar()); [$('.marca'), $('.acciones')].filter(Boolean).forEach((x) => ro.observe(x)); }
+    // In the next frame: fitting the bar changes the size of what is watched, and inside the observer the browser
+    // would report a loop.
+    if (window.ResizeObserver) {
+        let barFrame = 0;
+        const ro = new ResizeObserver(() => { cancelAnimationFrame(barFrame); barFrame = requestAnimationFrame(fitBar); });
+        [$('.marca'), $('.acciones')].filter(Boolean).forEach((x) => ro.observe(x));
+    }
 
     // --- Buttons of the bar: sound, another window, full screen ---
     const bSound = $('#b-sonido');
@@ -2304,6 +2380,7 @@
         relabel, repeatWhileHeld, register: (tool, def) => { TOOLS[tool] = def; }, show: showTool,
         lists: allLists, present: presentIn, face: faceHtml, initials: initialsOf, preload: preloadPhotos, activeList: pickerList, duelo: DUEL, practica: PRACTICE,
         moodle: MOODLE, lastGroups: () => gMade, openBig: openBigView, closeBig: closeBigView,
+        sign: SIGN, signHtml,  // the signature of the product: { text, url } or null, and its line for a foot
         has: hasService,       // has(name): whether this teacher has that web service of the board here
         call: callMoodle,      // call(name, args, {keepalive}) → the data of the web service, or an Error with errorcode
         callJson: callMoodleJson,   // the same, for a web service whose answer is a JSON document

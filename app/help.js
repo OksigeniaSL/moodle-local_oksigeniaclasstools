@@ -93,7 +93,16 @@
     // the practice board.
     const docOf = (sel) => (sel.indexOf('movil:') === 0 ? phoneFrame && phoneFrame.contentDocument : doc());
     const bare = (sel) => sel.replace(/^movil:/, '');
-    const el = (sel) => { const d = docOf(sel); return d && d.querySelector(bare(sel)); };
+    // «label< #id» is the label around that field (a switch is pressed on its label): written so, and not with :has(),
+    // which the browsers of old whiteboards do not know.
+    const el = (sel) => {
+        const d = docOf(sel);
+        if (!d) { return null; }
+        const around = /^\s*label<\s*(.+)$/.exec(bare(sel));
+        if (!around) { return d.querySelector(bare(sel)); }
+        const field = d.querySelector(around[1]);
+        return field ? field.closest('label') : null;
+    };
     // Where something of the practice board (or of the phone, drawn smaller than it lays out) is on the screen.
     const center = (e) => {
         const f = e.ownerDocument.defaultView.frameElement || frame, b = e.getBoundingClientRect(), o = f.getBoundingClientRect();

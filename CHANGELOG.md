@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.6.0 (2026-12-21)
+
+- In the middle of a game on a low screen (a whiteboard at 1280 × 664, a Chromebook at 1366 × 768): the keyboard of
+  Hangman no longer falls out at the foot of its panel, also with the settings open again, and the squares of Word are
+  larger. Balloons, slots, message and keys take their size from the room there is; on a low board the squares of Word
+  go beside the keyboard.
+- On a narrow screen the top bar keeps to two rows: the buttons that fell to a third one lose their names and stay
+  beside the name of the board.
+- Old whiteboard browsers without container queries (Firefox before 110, Chrome before 105): the board measures its
+  boxes itself, so Word shows its squares, the pads of Simon and Clap echo stay inside, the calculator and two tools at
+  once keep their layout, the zones of the templates of ideas keep their tint, and the guided helps find their
+  switches. Checked in a real Firefox 98 at 1280 × 664, 1280 × 600, 960 × 540, 1366 × 768 and 1517 × 717.
+- Touch screens: a button no longer stays highlighted after a tap (the highlight of the pointer is only for a pointer),
+  and the keyboard gets the same look when it reaches a button.
+- Groups: a long name stays beside the photo and breaks inside itself; the role goes after it, or under it.
+- The buttons that ask to be pressed twice say what they do (**Press again to delete it**) instead of **Sure? Press
+  again**.
+- **Classtools, by Oksigenia**, small at the foot of what the board hands over: the page to choose a class, the teacher's
+  guide, the report of use, the page of a live session on a phone while it waits, the mail of a shared board, the sheet
+  of a score and the picture of a wall of ideas. Plain text: it is a link only to the address of the new site setting
+  **Where the signature leads**. A site can go without it from `config.php`
+  (`$CFG->forced_plugin_settings['local_oksigeniaclasstools']['unsigned'] = 1`).
+- **Suggestions**: the mail of a suggestion no longer fails on a site with an Oksigenia Marandu older than 0.70; at most
+  10 suggestions an hour and 30 a day from one person; and on a site that goes without the signature, or with another
+  receiver, its texts name nobody.
+- Looks: the small labels in sentence case, the cards with their colour all around, and what comes in grows into place.
+- The code of a live session is written in capitals as it is typed.
+- For developers: the Moodle CI runs on a version tag (the lowest and the highest branch, with PostgreSQL and MariaDB)
+  or by hand (every branch); `tools/cq_reserve.py` writes the reserve block of `app/styles.css`; the browser checks
+  `in-play-fits` and `student-games`.
+
 ## 1.5.0 (2026-12-05)
 
 - «Suggestions» is now part of Classtools and no longer needs Oksigenia Marandu. In the head of the teacher's guide and

@@ -288,8 +288,8 @@
   "es": "Borrar este juego"
  },
  "qz_del_set_sure": {
-  "en": "Sure? Press again",
-  "es": "¿Seguro? Pulsa otra vez"
+  "en": "Press again to delete it",
+  "es": "Pulsa otra vez para borrarlo"
  },
  "qz_bank_title": {
   "en": "Questions from the question bank",
