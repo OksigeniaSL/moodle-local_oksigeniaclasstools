@@ -110,7 +110,7 @@ group and a cohort with the same students appear once. Separate groups mode is r
 
 ```bash
 cd /path/to/moodle/public/local/
-git clone https://github.com/OksigeniaSL/moodle-local_oksigeniaclasstools.git oksigeniaclasstools
+git clone https://github.com/aguatacuperche/moodle-local_oksigeniaclasstools.git oksigeniaclasstools
 ```
 
 Then visit *Site administration → Notifications* to finish the install.

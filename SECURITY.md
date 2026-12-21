@@ -6,7 +6,7 @@ If you find a security issue in `local_oksigeniaclasstools`, **do not open a pub
 these instead:
 
 1. **GitHub private vulnerability reporting** (preferred):
-   <https://github.com/OksigeniaSL/moodle-local_oksigeniaclasstools/security/advisories/new>
+   <https://github.com/aguatacuperche/moodle-local_oksigeniaclasstools/security/advisories/new>
 2. **Email**: `dev@oksigenia.cc` (PGP key
    [fingerprint `4D0E 67BD 1935 3CE2 A8E8  267F 8290 9111 546B AD97`](https://oksigenia.com/contacto_publickey.asc)).
 

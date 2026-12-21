@@ -114,7 +114,7 @@ entero. Un grupo y una cohorte con los mismos alumnos aparecen una sola vez. Se 
 
 ```bash
 cd /ruta/a/moodle/public/local/
-git clone https://github.com/OksigeniaSL/moodle-local_oksigeniaclasstools.git oksigeniaclasstools
+git clone https://github.com/aguatacuperche/moodle-local_oksigeniaclasstools.git oksigeniaclasstools
 ```
 
 Después, *Administración del sitio → Notificaciones* para terminar la instalación.
