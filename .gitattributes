@@ -1,0 +1,12 @@
+# What a site does not need stays out of «git archive» (and of the source archives of GitHub), as it stays out of the
+# zip of build.sh: the development tools, the notes, the provenance seals and the settings of the repository.
+/.gitattributes  export-ignore
+/.gitignore      export-ignore
+/.gitleaks.toml  export-ignore
+/.gitleaksignore export-ignore
+/.github         export-ignore
+/.githooks       export-ignore
+/build.sh        export-ignore
+/docs            export-ignore
+/provenance      export-ignore
+/tools           export-ignore

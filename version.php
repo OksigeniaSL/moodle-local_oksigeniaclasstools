@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_tekoclasstools';
-$plugin->version   = 2026122202;
-$plugin->release   = '1.7.0';
+$plugin->version   = 2026122203;
+$plugin->release   = '1.7.1';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->requires  = 2023100900; // Moodle 4.3: before it, table names could not be longer than 28 characters.
 $plugin->supported = [403, 503];

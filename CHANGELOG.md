@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.1 (2026-12-22)
+
+- A site that installs the plugin from the repository (`git archive`, or the source archive of a release) gets the same
+  files as with the zip of the release: the development tools, the notes for developers and the provenance seals stay
+  in the repository.
+
 ## 1.7.0 (2026-12-22)
 
 - **The plugin has a new component name, `local_tekoclasstools`** (before, `local_oksigeniaclasstools`), and its pages
