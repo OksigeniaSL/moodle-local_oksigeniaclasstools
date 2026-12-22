@@ -17,7 +17,7 @@
  * Minimal link with Moodle through SCORM 1.2: finds the API in the parent windows and keeps the progress
  * (suspend_data), the score and the status. Without Moodle it does nothing.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

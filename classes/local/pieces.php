@@ -17,12 +17,12 @@
 namespace local_oksigeniaclasstools\local;
 
 /**
- * The pieces of the board and of «Which class?» with a common name (data-oks-anchor="<screen>.<piece>"), for
- * «Sugerencias» and «No entiendo algo» of the kit of Oksigenia: what each one is called, where it is on the board and its
+ * The pieces of the board and of «Which class?» with a common name (data-sg-anchor="<screen>.<piece>"), for
+ * «Sugerencias» and «No entiendo algo» of the common kit: what each one is called, where it is on the board and its
  * help. A name never changes once given: the suggestions and the helps of the site are kept under it.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pieces {
@@ -105,7 +105,7 @@ class pieces {
     }
 
     /**
-     * The help of each named piece, as the kit reads it (local_oksigeniaclasstools_oks_ayudas()): the string of its
+     * The help of each named piece, as the kit reads it (local_oksigeniaclasstools_sg_ayudas()): the string of its
      * help, which the kit reads in the language of whoever asks, and a title where what was rounded says other words (a
      * tool, a game, a material, a piece of «Which class?»). A button or a tab already says its name above the help.
      *

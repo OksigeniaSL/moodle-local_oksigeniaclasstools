@@ -21,7 +21,7 @@
  * hints are language strings; the voice, clip by clip, in voice/<help>/<language>/NN.opus where there is one (without
  * it, the captions alone). From the prototype of the art direction (kit/ayuda-guiada/ayuda.html).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

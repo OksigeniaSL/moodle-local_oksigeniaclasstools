@@ -21,7 +21,7 @@
  * is two dates with a dash between them. «Hide the dates» shows only the names, to put them in order first; a tap on
  * one shows its date. Timelines of examples for each school level, and the teacher's own (written, or asked to an AI).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

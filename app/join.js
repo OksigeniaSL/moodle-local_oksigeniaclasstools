@@ -19,7 +19,7 @@
  * in a brainstorm, the exit ticket, or the remote for the teacher's own phone. It asks the site every second and a half
  * how the session goes.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

@@ -21,7 +21,7 @@
  * for and against, a scale from 1 to 5 — and saves the result as an image or sends it to the class. How the teacher
  * arranged each question stays in the browser.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

@@ -19,7 +19,7 @@
  * for the whole class: «What time is it?» (a time appears on the clock) and «Set the time» (the class moves the hands
  * and the board checks). Levels: o'clock, half past, quarters, five minutes, any minute.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

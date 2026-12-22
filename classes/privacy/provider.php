@@ -18,7 +18,7 @@
  * Privacy provider.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -111,7 +111,7 @@ class provider implements
             'timecreated' => 'privacy:metadata:shared:timecreated',
             'timemodified' => 'privacy:metadata:shared:timemodified',
         ], 'privacy:metadata:shared');
-        // «Sugerencias» and «No entiendo algo», from the kit of Oksigenia.
+        // «Sugerencias» and «No entiendo algo», from the common kit.
         $collection->add_database_table(proposals::TABLE, [
             'userid' => 'privacy:metadata:proposal:userid',
             'body' => 'privacy:metadata:proposal:body',
@@ -566,7 +566,7 @@ class provider implements
 
     /**
      * Whether the person has anything in «Sugerencias» or «No entiendo algo»: a suggestion they made, closed or passed to
-     * Oksigenia, a note they pinned or answered, or a help they made of an answer.
+     * development, a note they pinned or answered, or a help they made of an answer.
      *
      * @param int $userid
      * @return bool

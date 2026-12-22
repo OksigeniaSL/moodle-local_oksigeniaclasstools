@@ -18,7 +18,7 @@
  * finger or the mouse, like a scratch card. Once about half of it is gone it uncovers by itself; «Reveal» does it at
  * once (also from the keyboard).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

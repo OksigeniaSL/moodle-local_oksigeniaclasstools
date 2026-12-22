@@ -27,7 +27,7 @@ use local_oksigeniaclasstools\local\remote as local_remote;
  * off or changes its address.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class remote extends api {

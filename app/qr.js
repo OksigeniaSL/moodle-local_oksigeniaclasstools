@@ -19,7 +19,7 @@
  * of the teacher's). With a logo the code uses the highest error correction and keeps the middle clear. It can be
  * shown big and downloaded as PNG or SVG. Generated here, offline (qrcode-generator, MIT, in lib/).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

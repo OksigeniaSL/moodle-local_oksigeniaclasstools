@@ -21,7 +21,7 @@
  * logros.js and lib/qrcode.js) are loaded before it, as the board loads them.
  *
  * @module     local_oksigeniaclasstools/choose
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

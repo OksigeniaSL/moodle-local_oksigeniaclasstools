@@ -18,7 +18,7 @@
  * and how long is left in days, hours, minutes and seconds, with the school days in between (Monday to Friday). Kept
  * for each course in the browser and, inside Moodle, for the teacher in the course.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

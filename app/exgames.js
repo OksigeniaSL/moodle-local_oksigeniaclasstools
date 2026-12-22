@@ -20,7 +20,7 @@
  * are kept in the browser and, inside Moodle, for the teacher in the course. A wrong answer brings its «why», if the
  * exercise has one.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

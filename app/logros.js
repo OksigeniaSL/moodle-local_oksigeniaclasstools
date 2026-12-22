@@ -19,7 +19,7 @@
  * day, and when its level goes up the sticker comes in and «sticks» on the screen (a sober badge in the Advanced mode).
  * On «Which class?», the album: the stickers got, with their level, and the gaps of the ones still to get, with how.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

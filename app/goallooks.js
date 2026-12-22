@@ -20,7 +20,7 @@
  * note (reading music; at the goal it plays) and the mosaic that uncovers a picture (fractions and percentages). Each
  * one is drawn in an SVG from how far the class has got.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

@@ -18,7 +18,7 @@
  * What the board kept of a course, back from the course backup.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -29,7 +29,7 @@
  * the teacher already keeps there keeps the newer of the two, and a sticker use of the same day counts once.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class restore_local_oksigeniaclasstools_plugin extends restore_local_plugin {

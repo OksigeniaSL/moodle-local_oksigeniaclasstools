@@ -18,7 +18,7 @@
  * Checks the content packs of the board (app/content/*.js): keys, sizes, letters and the time in words.
  * Usage: node tools/content_check.js [app/content/xx.js …]
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

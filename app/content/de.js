@@ -17,7 +17,7 @@
  * Content of the games and materials in German: letters, keyboard, words, pairs, the time in words and the
  * examples. Every language has its file with the same keys (see README.md in this folder); Moodle loads the user's one.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

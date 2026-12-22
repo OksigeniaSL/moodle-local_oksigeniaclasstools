@@ -20,7 +20,7 @@
  * echo; or the teacher, listening, says «Well done!» or «Again». Then the rhythm shows written, each beat green or
  * red. A streak of echoes, and the record.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

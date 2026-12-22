@@ -23,7 +23,7 @@ namespace local_oksigeniaclasstools\local;
  * Site administration → Appearance → User tours.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tour {
@@ -114,15 +114,15 @@ class tour {
     }
 
     /**
-     * Where the last step of the tour leads: the video or guide the site chose, or the official page of Classtools
-     * (with its video) in the teacher's language.
+     * Where the last step of the tour leads: the video or guide the site chose, or the guide of Classtools in the
+     * teacher's language.
      *
      * @return \moodle_url
      */
     public static function help_url(): \moodle_url {
         $url = trim((string) get_config('local_oksigeniaclasstools', 'helpurl'));
         if (!preg_match('~^https?://~i', $url)) {
-            $url = get_string('help_official_url', 'local_oksigeniaclasstools');
+            $url = get_string('help_guide_url', 'local_oksigeniaclasstools');
         }
         return new \moodle_url($url);
     }

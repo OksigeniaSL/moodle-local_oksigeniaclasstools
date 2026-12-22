@@ -18,7 +18,7 @@
  * one; the class proposes codes and, when they get it right, the lock opens (with a final message if there is
  * one). Optional countdown. Teachers' locks are kept in the browser and, inside Moodle, for the teacher in the course.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

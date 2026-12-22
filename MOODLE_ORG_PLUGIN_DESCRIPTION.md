@@ -28,11 +28,11 @@
 <h3>Configuration</h3>
 <p>Under Site administration → Plugins → Local plugins → Class tools: names on the board, fair picking, the default screen mode (also by category), which tools, games and materials the site shows, a limited board for students, live sessions, stickers and the teachers' room, and sharing lists, letter wheels and locks with the whole school. Under Reports → Use of the boards, what classes use most. Access is gated by the capability local/oksigeniaclasstools:use (teachers and managers by default).</p>
 <h3>Privacy</h3>
-<p>Covered by the Privacy API (export and deletion). No CDN, no tracking. The only thing that can leave your Moodle is a suggestion that whoever reads them chooses to pass to Oksigenia because it is about the tool: its text, page, browser and marked picture, never the name or the email of the person.</p>
+<p>Covered by the Privacy API (export and deletion). No CDN, no tracking. Nothing leaves your Moodle, unless its administrator sets a receiver for the suggestions that are about the tool: then whoever reads them can pass one on, with its text, page, browser and marked picture, never the name or the email of the person.</p>
 <h3>Languages</h3>
 <p>English and Spanish, other languages through AMOS. The built-in content of the games comes in nine languages.</p>
 <h3>Support</h3>
-<p>Free and open source, and it stays so. Schools can <a href="https://oksigenia.com/en/open-source#sponsor">sponsor it</a> or ask for <a href="https://oksigenia.com/en/services/moodle">installation, configuration and training</a>.</p>
+<p>Free and open source, and it stays so.</p>
 <h3>Requirements</h3>
 <ul>
 <li>Moodle 4.3 or later (the main-menu link from 4.4).</li>

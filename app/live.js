@@ -20,7 +20,7 @@
  * goes (only inside a Moodle course, where the session lives). And, anywhere, a vote by a show of hands, counted on the
  * board with + and −.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

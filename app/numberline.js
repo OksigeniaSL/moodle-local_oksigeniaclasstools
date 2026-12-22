@@ -20,7 +20,7 @@
  * an inequality or an absolute value («[−2, 3)», «x ≥ 1», «|x − 1| < 2») and writes it the other ways; a tap on an end
  * opens or closes it, and one at random can come with its notation hidden.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

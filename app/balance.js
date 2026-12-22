@@ -20,7 +20,7 @@
  * other, or the scale tips; taking the same from both pans, or sharing both out, leaves a box on its own: x worked
  * out. The model only holds whole positive numbers, so the equations it takes have a whole solution above zero.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

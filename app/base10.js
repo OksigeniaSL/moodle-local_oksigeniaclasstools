@@ -20,7 +20,7 @@
  * Also in other bases (2, 3, 4, 5, 8, 16), as Dienes' multibase blocks: each column is worth the base times the one
  * before, the swaps are of «base» blocks, and the number is also written in that base («234 in base 5»).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

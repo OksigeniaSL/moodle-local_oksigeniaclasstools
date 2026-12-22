@@ -18,7 +18,7 @@
  * closes the shape), the corners can be dragged to other pegs, and the board can say the area in little squares and
  * the perimeter.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

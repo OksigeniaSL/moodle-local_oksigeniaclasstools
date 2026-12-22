@@ -21,11 +21,11 @@ namespace local_oksigeniaclasstools\task;
 use local_oksigeniaclasstools\local\proposals;
 
 /**
- * The hourly round of the suggestions: what waits to go to Oksigenia, what Oksigenia has, and the summary of the ideas
+ * The hourly round of the suggestions: what waits to go to the receiver, what the receiver has, and the summary of the ideas
  * of the day.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposal_round extends \core\task\scheduled_task {
@@ -43,7 +43,7 @@ class proposal_round extends \core\task\scheduled_task {
      */
     public function execute() {
         $counts = proposals::round();
-        mtrace('Suggestions: ' . $counts['sent'] . ' to Oksigenia, ' . $counts['asked'] . ' asked, ' . $counts['ideas']
+        mtrace('Suggestions: ' . $counts['sent'] . ' to the receiver, ' . $counts['asked'] . ' asked, ' . $counts['ideas']
             . ' ideas in the summary');
     }
 }

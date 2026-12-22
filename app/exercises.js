@@ -15,10 +15,10 @@
 
 /**
  * Exercises for Order, Sort (with Odd one out and Venn), Spot the mistakes and Who am I?: the plain text teachers
- * write, read into the JSON shared with Oksigenia Tesapé (docs/exercise-format.md). The game is chosen by the teacher
+ * write, read into the JSON shared with Tesapé (docs/exercise-format.md). The game is chosen by the teacher
  * and never guessed from the text: parse(text, type) reads it as that game.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

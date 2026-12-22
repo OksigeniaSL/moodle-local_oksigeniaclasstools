@@ -21,7 +21,7 @@
  * (one after the other, each with their own clock; for a projector or a screen of one touch) and «Compare» (two
  * models side by side, without clocks). «At once» is the default only where the screen takes several touches.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

@@ -20,7 +20,7 @@
  * tool for the phone (the main one first, with the names they have now); its panel (in «Live»,
  * «Remote») turns it on and off, shows its address and QR, and changes the address when it may have been shared.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

@@ -18,7 +18,7 @@
  * Classroom tools with the course students already loaded. Without a course: the teacher's courses.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -62,7 +62,7 @@ if (!$id) {
             }
         }
         $PAGE->requires->js_call_amd('local_oksigeniaclasstools/choose', 'init');
-        // «Sugerencias» of the kit of Oksigenia: its script opens it from the card of the panel, and draws the notes of
+        // «Sugerencias» of the common kit: its script opens it from the card of the panel, and draws the notes of
         // the centre on the named pieces of the page.
         $proposal = local_oksigeniaclasstools_proposal();
         if ($proposal && \local_oksigeniaclasstools\local\proposals::js()) {

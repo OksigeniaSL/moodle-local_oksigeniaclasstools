@@ -18,7 +18,7 @@
  * is in the word but somewhere else, grey if it is not. The class proposes, the teacher types. There is no
  * dictionary: any try with the right number of letters counts.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

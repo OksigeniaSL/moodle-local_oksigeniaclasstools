@@ -27,7 +27,7 @@ use local_oksigeniaclasstools\local\live as local_live;
  * remote), and the devices of the class that join it, with the code only or with their Moodle account.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class live extends api {

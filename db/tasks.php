@@ -18,7 +18,7 @@
  * Scheduled tasks: picks older than the days counted for fair picking are deleted every night.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -35,7 +35,7 @@ $tasks = [
         'dayofweek' => '*',
     ],
     [
-        // The suggestions: what waits to go to Oksigenia, what Oksigenia has, and the summary of the ideas from 8:00.
+        // The suggestions: what waits to go to the receiver, what the receiver has, and the summary of the ideas from 8:00.
         'classname' => 'local_oksigeniaclasstools\task\proposal_round',
         'blocking' => 0,
         'minute' => '20',

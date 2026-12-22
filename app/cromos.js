@@ -20,7 +20,7 @@
  * shiny. In the Superior screen mode, a sober badge instead. Everything is SVG drawn here; the texts come from outside
  * (language strings), so a sticker is translated with the rest of the plugin.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

@@ -22,7 +22,7 @@ namespace local_oksigeniaclasstools\local;
  * change or remove one, and a manager can remove any. The administrator can turn it all off.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class shared {

@@ -18,7 +18,7 @@
  * animal and a word from the content pack («Búho valiente», «Brave owl»). Used for those who take part in a live
  * session without their name: the board and their device show the same critter and the same name.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

@@ -26,13 +26,13 @@ require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
  *
  * @package    local_oksigeniaclasstools
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_oksigeniaclasstools\local\pieces
- * @covers     ::local_oksigeniaclasstools_oks_ayudas
+ * @covers     ::local_oksigeniaclasstools_sg_ayudas
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(pieces::class)]
-#[\PHPUnit\Framework\Attributes\CoversFunction('local_oksigeniaclasstools_oks_ayudas')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('local_oksigeniaclasstools_sg_ayudas')]
 final class pieces_test extends \advanced_testcase {
     /**
      * Every tool, game and material of the board has a common name, so a new one is not left without it.
@@ -79,7 +79,7 @@ final class pieces_test extends \advanced_testcase {
      */
     public function test_the_kit_reads_the_help(): void {
         $this->resetAfterTest();
-        $this->assertSame(pieces::helps(), local_oksigeniaclasstools_oks_ayudas());
+        $this->assertSame(pieces::helps(), local_oksigeniaclasstools_sg_ayudas());
         $this->assertSame(pieces::helps(), notes::tool_helps('local_oksigeniaclasstools'));
         $help = notes::help('local_oksigeniaclasstools', 'tools.picker');
         $this->assertSame(get_string('app_tab_picker', 'local_oksigeniaclasstools'), $help['title']);
@@ -98,7 +98,7 @@ final class pieces_test extends \advanced_testcase {
         foreach (array_keys(pieces::BAR) as $id) {
             $this->assertMatchesRegularExpression('/id(="| = \')' . preg_quote($id, '/') . '["\']/', $board, $id);
         }
-        preg_match_all('/data-oks-anchor="([^"]+)"/', file_get_contents($dir . '/templates/choose.mustache'), $m);
+        preg_match_all('/data-sg-anchor="([^"]+)"/', file_get_contents($dir . '/templates/choose.mustache'), $m);
         $this->assertEqualsCanonicalizing(array_keys(pieces::CHOOSE), array_unique($m[1]));
     }
 }

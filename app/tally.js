@@ -17,7 +17,7 @@
  * How much each tool, game and material of the board is used: the times it is chosen and the seconds it is on screen
  * while someone works with it, sent to the course every couple of minutes and when the board is closed (tally_add).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

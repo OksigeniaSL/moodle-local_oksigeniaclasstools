@@ -18,7 +18,7 @@
  * critter and their stickers in the span the site counts, how many more play, and whether one is in (the same room as
  * on «Which class?», asked to Moodle when it opens).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

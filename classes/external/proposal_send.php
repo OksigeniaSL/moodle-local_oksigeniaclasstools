@@ -29,7 +29,7 @@ use local_oksigeniaclasstools\local\proposals;
  * with their marks.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposal_send extends external_api {
@@ -40,7 +40,7 @@ class proposal_send extends external_api {
      */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'component' => new external_value(PARAM_COMPONENT, 'The tool, such as local_oksigeniameals'),
+            'component' => new external_value(PARAM_COMPONENT, 'The tool, such as local_tekomeals'),
             'screen' => new external_value(PARAM_TEXT, 'The screen, as the tool names it', VALUE_DEFAULT, ''),
             'url' => new external_value(PARAM_URL, 'The address of the page', VALUE_DEFAULT, ''),
             'text' => new external_value(PARAM_TEXT, 'What the person would change'),

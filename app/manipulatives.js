@@ -19,7 +19,7 @@
  * the seven pieces), with a hint that shows where the pieces go. Layouts are kept in the browser (the rods' and the
  * tangram's).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

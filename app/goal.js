@@ -21,7 +21,7 @@
  * fraction and the percentage. Kept for each course in the browser and, inside Moodle, for the teacher in the course,
  * like the scoreboard.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

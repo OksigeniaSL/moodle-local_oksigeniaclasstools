@@ -1,9 +1,8 @@
-# Class tools for Moodle (Oksigenia Classtools)
+# Class tools for Moodle (Classtools)
 
 [![License: GPLv3](https://img.shields.io/badge/license-GPLv3+-blue.svg)](LICENSE)
 ![Moodle](https://img.shields.io/badge/Moodle-4.3%2B-orange)
 ![Status](https://img.shields.io/badge/status-stable-brightgreen)
-[![Sponsor](https://img.shields.io/badge/sponsor-Oksigenia-00d4ff)](https://oksigenia.com/en/open-source#sponsor)
 
 Board tools for the classroom, **with the course students already loaded and their photos**. Open them from any
 course, put them on the classroom screen and the whole class plays along: a name picker that is fair over the
@@ -69,7 +68,7 @@ The students in these screenshots do not exist: their names are made up and thei
 | Groups | Random groups with faces, a role for each one, reordered by dragging. Optionally **saved as course groups** (only when the teacher asks). |
 | Scoreboard and class goal | 2 to 8 teams, big buttons, the leader crowned; or a goal of the whole class, as a jar that fills with marbles or in looks that teach something on the way (the critter's path, a plant that grows, a rocket through the solar system, a song note by note, a mosaic that uncovers a picture), with the count as each level learns it. Kept in Moodle, so it goes on from any computer. |
 | Chance | Configurable wheel (students, own lists, numbers), dice (4 to 20 faces, operations, directions, colours, letters, custom; **many throws at once** with a chart of how often each result came out and how often it should), coins with motifs, and cards. |
-| Games | Alphabet wheel (letter ring with clues; whole class or two teams), Simon (turns with the class list; colours, arrows, numbers with a rule, notes or the syllables of a word, also backwards), **Clap echo** (the board claps a rhythm and the class claps it back, on a drum that checks the echo), Hangman (with balloons; in Early years, the first letter of a name with its photo), Word (guess the hidden word, with colours that tell which letters are in it and where), Pairs (built-in sets by school level, the course glossaries or matching questions of the question bank; also trios, a glance at the start, or the class against the tries) and Secret code (an escape-room lock with clues). Four more on a format shared with Oksigenia Tesapé: **Order**, **Sort** (also odd one out and Venn), **Spot the mistakes** and **Who am I?**, with examples for each level and the teacher's own exercises, written by hand, with a prompt for any AI or, from Moodle 4.5, with the **AI of the site** (the same for quiz questions, alphabet wheels, words and pairs). |
+| Games | Alphabet wheel (letter ring with clues; whole class or two teams), Simon (turns with the class list; colours, arrows, numbers with a rule, notes or the syllables of a word, also backwards), **Clap echo** (the board claps a rhythm and the class claps it back, on a drum that checks the echo), Hangman (with balloons; in Early years, the first letter of a name with its photo), Word (guess the hidden word, with colours that tell which letters are in it and where), Pairs (built-in sets by school level, the course glossaries or matching questions of the question bank; also trios, a glance at the start, or the class against the tries) and Secret code (an escape-room lock with clues). Four more on a format shared with Tesapé: **Order**, **Sort** (also odd one out and Venn), **Spot the mistakes** and **Who am I?**, with examples for each level and the teacher's own exercises, written by hand, with a prompt for any AI or, from Moodle 4.5, with the **AI of the site** (the same for quiz questions, alphabet wheels, words and pairs). |
 | Materials | Cuisenaire rods, tangram, number line (with intervals from Secondary), fraction wall, geoboard, base blocks (base 10 or others, from 2 to 16), a **balance scale** (to compare weights, and equations from Secondary), a **coordinate plane** (points, shapes, vectors and battleship by teams), a **timeline** that zooms from days to the age of the Earth (events and periods, examples for each stage, timelines of your own, written or asked to an AI), **3D shapes** (prisms, pyramids, round solids and the regular polyhedra that turn with a finger, unfold slowly into their nets, all of them for the small ones, and count their faces, edges and vertices one by one), a **calculator** (basic in Primary, scientific from Secondary, with step by step and estimating first) and a **score**: treble or bass clef, notes written with a tap, played with sounds made in the browser (piano, glockenspiel, recorder…), **play with me** on a glockenspiel, a note game, traditional songs of many countries, songs brought in as text or ABC (with a prompt for an AI), and the score **on paper**, as a print-ready image to put in a worksheet. |
 | Drawing board | The **simple board**: pens, highlighter, shapes, text, eraser, undo, backgrounds (squared paper, handwriting lines, music staves; white, green or black), several fingers at once. The **full board** adds pages with thumbnails kept in the course, a picture or a PDF as background, selecting and moving what is drawn, zoom, a laser pointer, **magic shapes** (a shaky line becomes a straight one), **formulas** written in one line and drawn as in a book, and the **ruler, set squares, protractor and compass**, the curtain and the spotlight. PNG download, or **shared with a class** (saved in the course, the students get a notification). |
 | Live sessions | The class joins from tablets or phones with a **QR code or a code** (no account needed, also for people outside Moodle) or with their Moodle account, by name or anonymous. **Vote**, team **buzzers**, the teacher's phone as a **remote** (also with a fixed address that needs no login, which shows the buttons of the tool on the board, such as how many groups and **Make groups**, or **Right**, **Wrong** and the answer of the alphabet wheel, and its options, such as dealing the groups out with suspense, and that can hand a child just the big button to press, which can be changed or turned off and turns itself off after the hours without use the site chooses; from it the board can go to another of the teacher's classes, and the curtain, the relays and opening or closing what is on in **Live** are a tap away), a **brainstorm** (short answers that become a live word cloud, or sorted into templates such as SWOT or urgent/important) and a **quiz** (one right answer or true/false, calm or fast scoring, teams from the groups, a ranking that need not point at the last ones, pictures, questions written, pasted or from the course question bank, and **music** sets that make themselves: which song is it, rhythm dictation and melody dictation), and an **exit ticket** at the end of the lesson (how they are getting on with four faces and one to three short questions; the answers in piles by face, to plan the next lesson). Without devices: hands up or **printed cards** (one card turned so the answer is on top, four separate cards, a traffic light, yes and no), counted by hand, in groups by colour, or read with the camera of the board's computer or of the teacher's phone; the mark on the cards is our own open design ([docs/cards-markers.md](docs/cards-markers.md)) and the pictures never leave the device. Students enrolled in the course get a notice with **Join**. |
@@ -117,7 +116,7 @@ Then visit *Site administration → Notifications* to finish the install.
 
 ## Who decides what
 
-**Site administrator** — *Site administration → Plugins → Local plugins → Class tools (Oksigenia Classtools)*:
+**Site administrator** — *Site administration → Plugins → Local plugins → Class tools (Classtools)*:
 
 | Setting | Default | Notes |
 |---|---|---|
@@ -129,7 +128,7 @@ Then visit *Site administration → Notifications* to finish the install.
 | Notice for students | On | While a live session is open, its students see **Join** on the course pages. |
 | Open the board to students | Off | Students get only the tools without data of the class (games, materials, drawing board, timer, clock, QR): never names, photos, picks or groups, and nothing of theirs is saved. |
 | Share with the school | On | Teachers can share their lists pasted by hand, letter wheels and locks with every teacher of the site. Managers can remove any (capability `local/oksigeniaclasstools:manageshared`). |
-| Video or guide of help | Official page | The address the last step of the teachers' tour opens. Empty: the official page of Classtools, with its video, in each teacher's language. |
+| Video or guide of help | The guide | The address the last step of the teachers' tour opens. Empty: the guide of Classtools, in each teacher's language. |
 | Link in the main menu | On | Inside each course the link is always in the course bar. |
 | Teachers' room | On | On **Which class?**, the teachers who want to appear, with their stickers. Each one decides (at first, no). Needs the stickers on. |
 | Weeks the room counts | 12 | The span of its levels, unless a season is on. |
@@ -142,7 +141,7 @@ opens the tools with the students of a course. Saving teams as course groups als
 **Suggestions** — on the board (in the head of the teacher's guide) and on **Which class?**, a teacher sends an idea or
 something that does not work, marked on a picture of the screen, or rounds a piece they do not understand and gets its
 help at once; if it does not make it clear, they ask, and the answer can stay pinned on that piece for everyone. They
-reach the administrators of the site (or the people of Oksigenia Marandu, when the site has it) and whoever has
+reach the administrators of the site (or the people of Marandu, when the site has it) and whoever has
 `local/oksigeniaclasstools:proposals` (managers by default), who read, answer and close them in *Site administration →
 Reports → Class tools: Suggestions*, with a summary of the ideas each day. Proposing needs
 `local/oksigeniaclasstools:propose` (every account by default; on the board, only teachers see it).
@@ -190,10 +189,11 @@ sessions (gone after a day), the fixed remote and the guided helps a teacher did
 course, and stay out. Restored into a course that already has them, the counts add up and each tool keeps its newer
 version (the course settings have to be overwritten for any data of the course to come, as Moodle does).
 
-No CDN and no tracking: everything the board needs comes with the plugin. The only thing that leaves the site is a
-suggestion that whoever reads them passes to Oksigenia with **Pass to Oksigenia**, because it is about the tool and not
-about the school: its text, the page, the browser and the picture with its marks, never the name or the address of the
-person (to `https://aravo.oksigenia.com/v1/propuestas`).
+No CDN and no tracking: everything the board needs comes with the plugin, and nothing leaves the site. Only a site
+whose administrator sets a receiver for the suggestions (the setting `proposalreceiver`, an https address, from
+`config.php`) gets the button **Pass to development**: with it, whoever reads the suggestions passes on one that is
+about the tool and not about the school, with its text, the page, the browser and the picture with its marks, never
+the name or the address of the person.
 
 The board is made for the screen of the classroom, so it has no place in the Moodle mobile app. On a phone, the teacher's
 remote and the students' side of a live session open in the browser, from their QR code.
@@ -209,7 +209,7 @@ every day. What the first stable release brings:
   content pack per language in `app/content/`, in those nine languages.
 - **Site configuration**: which tools, games and materials are shown, the default screen mode (also by category), the
   school levels of the built-in sets, the help video of the teachers' tour, and class lists, letter wheels and locks
-  shared by all the teachers of the school. The signature «Classtools, by Oksigenia» goes small at the foot of what
+  shared by all the teachers of the school. The signature «Classtools» goes small at the foot of what
   the board hands over (the page to choose a class, the teacher's guide, the report of use, the mail of a shared
   board, the sheet of a score, the picture of a wall of ideas): plain text, and a link only to the address the site
   gives in **Where the signature leads**.
@@ -229,7 +229,7 @@ over the previous one and keeps its data.
 
 ## License
 
-GNU GPL v3 or later. © 2026 Oksigenia. Third-party parts are listed in `thirdpartylibs.xml`: the QR generator
+GNU GPL v3 or later. © 2026 Eraorahan. Third-party parts are listed in `thirdpartylibs.xml`: the QR generator
 (MIT), the Nunito font (SIL OFL 1.1, `app/fonts/OFL.txt`), Font Awesome Free icons (CC BY 4.0) and PDF.js (Apache
 2.0, loaded only to bring a PDF onto the board). The treble clef of the score is a public domain drawing from
 Wikimedia Commons; the songs that come with it are traditional or in the public domain. Ideas for the full board

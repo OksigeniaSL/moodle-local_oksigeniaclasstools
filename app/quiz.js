@@ -22,7 +22,7 @@
  * A question can have a picture, shown on the board beside its answers, or music, which the board plays when the
  * question opens (musicquiz.js makes those sets: which song it is, and rhythm and melody dictations).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

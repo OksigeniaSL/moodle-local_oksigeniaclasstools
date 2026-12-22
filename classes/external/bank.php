@@ -26,7 +26,7 @@ use local_oksigeniaclasstools\local\bank as local_bank;
  * Questions of the Moodle question bank of the course, for the quiz and for the pairs game.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class bank extends api {

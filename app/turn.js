@@ -20,7 +20,7 @@
  * Relays: with «Another every…», the card steps into a corner with a bar that empties, so the one chosen can use the
  * screen, and when the time is up the next one is chosen by itself.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

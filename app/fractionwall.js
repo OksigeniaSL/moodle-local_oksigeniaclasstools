@@ -18,7 +18,7 @@
  * Pieces are coloured with a tap; the board says which coloured parts are the same amount («1/2 = 2/4 = 3/6»), and a
  * ruler that slides across the wall lines them up.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

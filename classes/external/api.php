@@ -26,7 +26,7 @@ use core_external\external_value;
  * too nested and too changing for a fixed structure.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 abstract class api extends external_api {

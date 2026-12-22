@@ -32,7 +32,7 @@ use local_oksigeniaclasstools\local\proposals;
  * One service with an action and its data in JSON, so that a plugin that copies the piece declares one.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class notes extends external_api {
@@ -48,7 +48,7 @@ class notes extends external_api {
      */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'component' => new external_value(PARAM_COMPONENT, 'The tool, such as local_oksigeniameals'),
+            'component' => new external_value(PARAM_COMPONENT, 'The tool, such as local_tekomeals'),
             'action' => new external_value(PARAM_ALPHA, 'get, help, vote, seen, pin, remove or move'),
             'data' => new external_value(PARAM_RAW, 'What the action needs, in JSON', VALUE_DEFAULT, '{}'),
         ]);

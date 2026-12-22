@@ -25,7 +25,7 @@ use local_oksigeniaclasstools\local\logros as local_logros;
  * The teacher's stickers: a real use of a tool with a class, and the «Now you» of its guided help, done.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class logros extends api {

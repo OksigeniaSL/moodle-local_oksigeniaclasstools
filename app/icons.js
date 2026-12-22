@@ -17,7 +17,7 @@
  * Icons from Font Awesome Free 6.7.2 (CC BY 4.0, fontawesome.com): [viewBox, path]. The ones marked «own drawing»
  * (set squares, protractor, curtain, spotlight) are drawn for the plugin.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

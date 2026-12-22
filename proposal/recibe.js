@@ -20,7 +20,7 @@
  * the card comes back as it is now (its seal, with «Deshacer»); «Esto no, por esto…» opens its line, saved with Enter;
  * a picture is seen big with a touch. Without this script the same forms post and the page comes back. Plain ES5.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 (function () {

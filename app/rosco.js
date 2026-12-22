@@ -18,7 +18,7 @@
  * turns, each with its own wheel and clock. The teacher marks right, wrong or «pass». Teachers write their own
  * wheels; they are kept in the browser and, inside Moodle, for the teacher in the course.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

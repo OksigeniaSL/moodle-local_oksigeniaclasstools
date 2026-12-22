@@ -24,7 +24,7 @@
  * and some more, the sequence is the word (lit syllable by syllable, or written whole for them to split it), and the
  * words get longer, from two syllables to five (only in languages whose content pack has the words split).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

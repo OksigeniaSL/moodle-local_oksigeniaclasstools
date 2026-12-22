@@ -19,7 +19,7 @@
  * be the ends of vectors with their components; the coordinates can be hidden to ask where a point is. «Battleship»:
  * a hidden fleet on the crossings, and teams calling coordinates in turns: water, hit or sunk (a hit shoots again).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

@@ -22,7 +22,7 @@
  * projected by surprise), names only on request, one at random without a name to talk about it, and a download to
  * read them calmly after class, since the session goes after a day.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

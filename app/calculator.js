@@ -23,7 +23,7 @@
  * The whole expression stays on screen and every result goes to a strip beside it, to talk about it; a result of the
  * strip can be used again. The keyboard works too.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

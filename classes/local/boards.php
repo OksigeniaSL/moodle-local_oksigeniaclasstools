@@ -21,7 +21,7 @@ namespace local_oksigeniaclasstools\local;
  * restricted to its group when the class is a Moodle group) and its students get a Moodle notification.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class boards {
@@ -220,7 +220,21 @@ class boards {
     }
 
     /**
-     * Tells each student, in their language, that there is a new board. With Oksigenia Marandu 0.70 or later, whoever
+     * The class of Marandu that sends the mails, by its name of today or by the one it had before.
+     *
+     * @return string Empty on a site without Marandu.
+     */
+    public static function marandu(): string {
+        foreach (['\local_tekomarandu\api', '\local_oksigeniamarandu\api'] as $api) {
+            if (class_exists($api)) {
+                return $api;
+            }
+        }
+        return '';
+    }
+
+    /**
+     * Tells each student, in their language, that there is a new board. With Marandu 0.70 or later, whoever
      * gets it by mail gets the common mail of the site, with the board inside and a button to it.
      *
      * @param \stdClass $course
@@ -243,8 +257,8 @@ class boards {
         $strings = get_string_manager();
         $coursecontext = \context_course::instance($course->id);
         $coursename = format_string($course->fullname, true, ['context' => $coursecontext, 'escape' => false]);
-        $api = '\local_oksigeniamarandu\api';
-        $mail = class_exists($api) && method_exists($api, 'mail_notice');
+        $api = self::marandu();
+        $mail = $api !== '' && method_exists($api, 'mail_notice');
         $picture = $mail ? self::mail_picture($png) : null;
         $letters = [];
         $count = 0;

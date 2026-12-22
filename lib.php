@@ -18,7 +18,7 @@
  * Library functions: the data the classroom screen needs for a course.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -446,7 +446,7 @@ function local_oksigeniaclasstools_teaches(?array $data): bool {
 }
 
 /**
- * «Sugerencias» of the kit of Oksigenia (its own copy, so it works without Marandu), for whoever may propose: the person
+ * «Sugerencias» of the common kit (its own copy, so it works without Marandu), for whoever may propose: the person
  * marks on a picture of the screen what they would change, says what does not work, or rounds what they do not understand
  * and gets its help; it reaches whoever gathers the suggestions of the site.
  *
@@ -480,12 +480,12 @@ function local_oksigeniaclasstools_proposal(string $url = ''): ?array {
 }
 
 /**
- * The help of each piece with a common name (data-oks-anchor), for «No entiendo algo» of the kit of Oksigenia.
+ * The help of each piece with a common name (data-sg-anchor), for «No entiendo algo» of the common kit.
  *
  * @param string $ambito The part of the site of the page (the board does not split the site: unused).
  * @return array Name of the piece => titulo and cadena.
  */
-function local_oksigeniaclasstools_oks_ayudas(string $ambito = ''): array {
+function local_oksigeniaclasstools_sg_ayudas(string $ambito = ''): array {
     return \local_oksigeniaclasstools\local\pieces::helps();
 }
 
@@ -959,7 +959,7 @@ function local_oksigeniaclasstools_remote_output(string $token): void {
 
 /**
  * Serves the pictures of the quiz questions, to those who can use the tools in the course, and the picture of a
- * suggestion («Sugerencias», from the kit of Oksigenia), only to whoever reads them.
+ * suggestion («Sugerencias», from the common kit), only to whoever reads them.
  *
  * @param stdClass $course
  * @param stdClass|null $cm

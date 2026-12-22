@@ -26,7 +26,7 @@ require_once($CFG->dirroot . '/local/oksigeniaclasstools/tests/generator_trait.p
  *
  * @package    local_oksigeniaclasstools
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_oksigeniaclasstools\local\boards
  */
@@ -180,8 +180,8 @@ final class boards_test extends \advanced_testcase {
             $plain['blocks'][0]['paragraph']
         );
 
-        $api = '\local_oksigeniamarandu\api';
-        if (!method_exists($api, 'mail_html')) {
+        $api = boards::marandu();
+        if ($api === '' || !method_exists($api, 'mail_html')) {
             return;
         }
         // With Marandu, the common mail: the board inside it and the button, in the HTML and in the text.
@@ -195,8 +195,9 @@ final class boards_test extends \advanced_testcase {
     public function test_with_marandu_the_notice_still_reaches_every_student(): void {
         global $DB;
         $this->resetAfterTest();
-        if (!method_exists('\local_oksigeniamarandu\api', 'mail_notice')) {
-            $this->markTestSkipped('Without Oksigenia Marandu 0.70 or later the notice goes as always (covered above).');
+        $api = boards::marandu();
+        if ($api === '' || !method_exists($api, 'mail_notice')) {
+            $this->markTestSkipped('Without Marandu 0.70 or later the notice goes as always (covered above).');
         }
         [$course, $teacher] = $this->make_class(3);
         $this->setUser($teacher);
@@ -209,7 +210,7 @@ final class boards_test extends \advanced_testcase {
         // The mail Marandu keeps for the notice says where the board is, with the names it has in the course.
         $html = '';
         $files = $DB->get_records_select('files', 'component = ? AND ' . $DB->sql_like('filename', '?'), [
-            'local_oksigeniamarandu',
+            substr($api, 1, -4),
             '%.html',
         ]);
         foreach ($files as $record) {

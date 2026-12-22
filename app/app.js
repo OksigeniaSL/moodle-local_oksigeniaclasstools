@@ -18,7 +18,7 @@
  * groups, noise meter, chance, work symbols, clock and QR code), and window.ClasstoolsCore, what every other file
  * of app/ uses.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

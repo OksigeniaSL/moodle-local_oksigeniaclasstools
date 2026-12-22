@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.6.1 (2026-12-22)
+
+- The plugin is called **Class tools (Classtools)** and its signature says **Classtools**. The copyright holder of the
+  code is Eraorahan; the licence is still the GNU GPL v3 or later.
+- The last step of the teachers' tour, on a site without a guide of its own, opens the guide of Classtools in the
+  repository of the plugin, in the language of the teacher, and says **Read the guide**.
+- **Suggestions**: no suggestion leaves the site by default. **Pass to development** and its tab only show on a site
+  whose administrator sets a receiver (`proposalreceiver`, an https address); before, a site that signed had one of
+  series. The answers greet a person by the name of use of Family under its new name too.
+- With Marandu on the site, the mail of a shared board finds it by its new name (`local_tekomarandu`) and by the one
+  it had before; the notices of the suggestions stay out of its channel under both names.
+- For other plugins: the pieces of the board are named with `data-sg-anchor` and their help is given by
+  `local_oksigeniaclasstools_sg_ayudas()` (before, `data-oks-anchor` and `_oks_ayudas()`).
+
 ## 1.6.0 (2026-12-21)
 
 - In the middle of a game on a low screen (a whiteboard at 1280 × 664, a Chromebook at 1366 × 768): the keyboard of
@@ -17,12 +31,12 @@
 - Groups: a long name stays beside the photo and breaks inside itself; the role goes after it, or under it.
 - The buttons that ask to be pressed twice say what they do (**Press again to delete it**) instead of **Sure? Press
   again**.
-- **Classtools, by Oksigenia**, small at the foot of what the board hands over: the page to choose a class, the teacher's
+- **The signature of the product**, small at the foot of what the board hands over: the page to choose a class, the teacher's
   guide, the report of use, the page of a live session on a phone while it waits, the mail of a shared board, the sheet
   of a score and the picture of a wall of ideas. Plain text: it is a link only to the address of the new site setting
   **Where the signature leads**. A site can go without it from `config.php`
   (`$CFG->forced_plugin_settings['local_oksigeniaclasstools']['unsigned'] = 1`).
-- **Suggestions**: the mail of a suggestion no longer fails on a site with an Oksigenia Marandu older than 0.70; at most
+- **Suggestions**: the mail of a suggestion no longer fails on a site with a Marandu older than 0.70; at most
   10 suggestions an hour and 30 a day from one person; and on a site that goes without the signature, or with another
   receiver, its texts name nobody.
 - Looks: the small labels in sentence case, the cards with their colour all around, and what comes in grows into place.
@@ -33,11 +47,11 @@
 
 ## 1.5.0 (2026-12-05)
 
-- «Suggestions» is now part of Classtools and no longer needs Oksigenia Marandu. In the head of the teacher's guide and
+- «Suggestions» is now part of Classtools and no longer needs Marandu. In the head of the teacher's guide and
   in the panel of «Which class?», a teacher marks on a picture of the screen an idea or something that does not work.
   Whoever gathers them reads, answers and closes them on their own page (Site administration › Reports › Class tools:
   Suggestions), with a summary of the ideas each day, and whoever proposed gets the answer. What is about the tool
-  itself can be passed to Oksigenia, without the name or the email of the person. With Marandu on the site, what does
+  itself can be passed to development, without the name or the email of the person. With Marandu on the site, what does
   not work also arrives by Telegram.
 - «I don't understand something», in the same sheet: the teacher rounds a piece of the board (a tab, a tool, a game, a
   material, a button of the top bar) or of «Which class?», and its help comes up at once (for the tools, games and
@@ -52,7 +66,7 @@
 
 - The notice of a board shared with the class names the board in its subject when it has a name of its own
   («New board in Maths 5B: Fractions»).
-- By mail, in the common look of the site when it has Oksigenia Marandu 0.70 or later, on Moodle 5.3 and later: its
+- By mail, in the common look of the site when it has Marandu 0.70 or later, on Moodle 5.3 and later: its
   name, colour and logo; the board's name as the heading; the board itself inside the mail (on white, at most 1040 px
   wide and 200 KB); the folder and section of the course where it is kept; a button to it; and a link to choose which
   notices reach you, as it goes to the whole class at every board. With a plain text version, and by the way Marandu
@@ -60,7 +74,7 @@
 
 ## 1.3.0 (2026-11-26)
 
-- «Propose an improvement», when the site has Oksigenia Marandu 0.61.2 or later: in the head of the teacher's guide and in
+- «Propose an improvement», when the site has Marandu 0.61.2 or later: in the head of the teacher's guide and in
   the panel of «Which class?». The guide closes, the teacher marks on a picture of the board what they would change and
   says it, and it reaches whoever gathers the improvements of the site, with the tool, game or material that was on
   screen. Students never see it. Without Marandu nothing changes.
@@ -180,8 +194,8 @@
   at the restored group. Restored into a course that already has them, the counts add up and each tool keeps its
   newer version. Live sessions, the fixed remote and the guided helps a teacher did belong to the teacher and stay
   out. Asked for in the Moodle plugins directory review (#1).
-- Every source file carries the full Moodle boilerplate, also the scripts of the board, and the copyright is now
-  Oksigenia SL (#3).
+- Every source file carries the full Moodle boilerplate, also the scripts of the board, and names its copyright
+  holder (#3).
 
 ## 0.64.0 (2026-10-19)
 
@@ -759,7 +773,7 @@
     correction.
   - **Who am I?**: clues one by one, the hardest first; the answer is worth less with each clue.
   A wrong answer brings its «why», when the exercise has one. The exercises are plain text in a format shared with
-  Oksigenia Tesapé (docs/exercise-format.md), so that one written for a game works in the other.
+  Tesapé (docs/exercise-format.md), so that one written for a game works in the other.
 - New games appear on sites that had already chosen which games to show.
 
 ## 0.25.0 (2026-10-11)

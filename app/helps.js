@@ -20,7 +20,7 @@
  * are language strings (hp_<help>_1…, hp_<help>_h1…). From the guided helps of the art direction
  * (kit/ayuda-guiada/piezas.js), with their own words for each language.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

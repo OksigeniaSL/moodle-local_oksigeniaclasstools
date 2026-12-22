@@ -25,7 +25,7 @@ use local_oksigeniaclasstools\local\sala as local_sala;
  * The teachers' room: a teacher comes into it or leaves it, and the room as they see it.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sala extends api {

@@ -35,7 +35,7 @@
     <library>
         <location>proposal/html2canvas.min.js</location>
         <name>html2canvas</name>
-        <description>Screenshots with JavaScript, by Niklas von Hertzen: the picture of the screen that a suggestion marks on («Sugerencias», copied from the kit of Oksigenia).</description>
+        <description>Screenshots with JavaScript, by Niklas von Hertzen: the picture of the screen that a suggestion marks on («Sugerencias», copied from the common kit).</description>
         <version>1.4.1</version>
         <license>MIT</license>
         <licenseversion></licenseversion>

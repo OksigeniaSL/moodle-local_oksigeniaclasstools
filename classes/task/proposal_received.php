@@ -25,7 +25,7 @@ use local_oksigeniaclasstools\local\proposals;
  * something does not work, the notice to the people who receive them now (an idea waits for the summary of the day).
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposal_received extends \core\task\adhoc_task {

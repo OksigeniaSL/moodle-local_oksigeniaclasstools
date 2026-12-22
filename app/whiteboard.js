@@ -30,7 +30,7 @@
  * The pages are kept for each course in the browser and, inside Moodle, for the teacher in the course (the pictures
  * stay in the browser). A page can be saved as a PNG or sent to the class.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

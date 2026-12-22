@@ -26,7 +26,7 @@
  *   sum(i=1, n, x), int(a, b, f), lim(x->0, f)  sum, integral, limit
  *   * × · : ÷ <= >= != +- -> => <=> ~= and the names of the Greek letters (alfa, pi, Delta…), inf, sin, cos, log…
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

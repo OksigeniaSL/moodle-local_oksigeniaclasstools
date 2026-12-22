@@ -24,7 +24,7 @@
  * one reduced to four corners, the 6 × 6 cells sampled through the perspective of those corners, the border checked
  * (black, with white around), and the 16 cells inside compared with the codes in their four turns.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

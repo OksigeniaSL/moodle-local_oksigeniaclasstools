@@ -25,7 +25,7 @@
  * reads (the fixed remote sends only card numbers and letters): the answers in bars, who is still to be read, and,
  * on request, who answered what.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

@@ -18,7 +18,7 @@
  * to 3 (could explain it to someone), each with its colour. Not yet is not a sad face: it is a lesson that is still on
  * its way.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

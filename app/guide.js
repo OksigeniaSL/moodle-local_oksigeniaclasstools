@@ -20,7 +20,7 @@
  * way it was left is kept). The texts are language strings (gd_<id>_…), so they are translated with the rest of the plugin; lists are
  * one item per line, the levels «mode|text» and the sources «reference|address».
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';
@@ -63,7 +63,7 @@
         return tool;
     };
     const lines = (key) => t(key).split('\n').map((x) => x.trim()).filter(Boolean);
-    // «Sugerencias» (the kit of Oksigenia), under the title, in the head that stays while reading: the guide closes, so
+    // «Sugerencias» (the common kit), under the title, in the head that stays while reading: the guide closes, so
     // the picture is of the board, and the screen the suggestion comes from is the tool, game or material on it.
     const proposal = site && site.proposal ? site.proposal : null;
     const screenName = () => {

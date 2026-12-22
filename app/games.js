@@ -17,7 +17,7 @@
  * Whole-class games for the board. Each game lives in its own file and registers here with
  * window.ClasstoolsGames.add({ id, name, mount(panel), enter(), leave(), space() }).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

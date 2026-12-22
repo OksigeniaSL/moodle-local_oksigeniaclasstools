@@ -20,7 +20,7 @@
  * «Melody dictation»: a few notes that start on do (C), and four ways of writing them. Each question keeps what it
  * plays, so a set can be kept, edited and played again like any other.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

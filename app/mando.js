@@ -24,7 +24,7 @@
  * phone into the reader of the printed cards: the camera, each card outlined in the colour of its answer, and the
  * readings sent to the board (only the numbers of the cards and their answers: the names are on the board).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

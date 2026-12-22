@@ -18,7 +18,7 @@
  * «Hacer grupos» (with their faces) in one tap. It is kept for each course in the browser and, inside Moodle, for
  * the teacher in the course, so the contest can go on another day from any computer. UI strings live in STR.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

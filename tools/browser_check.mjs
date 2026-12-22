@@ -22,7 +22,7 @@
  * one (await shot('name') in the check), to look at what it has checked, and the files a check keeps (await
  * keep('name.ext', blob)). SONG=<file> gives score-paper a song of your own, whose paper it keeps.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';
@@ -1054,7 +1054,7 @@ const CHECKS = {
         await window.shot('guide-index');
         return '';
     },
-    // «Sugerencias» of the kit of Oksigenia (a pretend sheet on /proposal.html): under the title of the guide, and of its
+    // «Sugerencias» of the common kit (a pretend sheet on /proposal.html): under the title of the guide, and of its
     // index, it closes the guide and opens the sheet with the tool on screen, game or material as its screen, and the
     // services and version of Classtools; the pieces of the board carry their common names.
     'guide-proposal': async () => {
@@ -1066,8 +1066,8 @@ const CHECKS = {
         let sheet = await open();
         let button = sheet.querySelector('.ct-guia-cabeza [data-a="propose"]');
         if (!button || !/Suggestions/.test(button.textContent)) { return 'no «Suggestions» in the guide'; }
-        if (document.querySelector('#h-quien').getAttribute('data-oks-anchor') !== 'tools.picker'
-            || document.querySelector('#t-quien').getAttribute('data-oks-anchor') !== 'tabs.picker') { return 'the pieces have no names'; }
+        if (document.querySelector('#h-quien').getAttribute('data-sg-anchor') !== 'tools.picker'
+            || document.querySelector('#t-quien').getAttribute('data-sg-anchor') !== 'tabs.picker') { return 'the pieces have no names'; }
         await window.shot('guide-proposal');
         button.click();
         await sleep(150);

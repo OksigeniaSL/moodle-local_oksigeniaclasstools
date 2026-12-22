@@ -24,7 +24,7 @@ use local_oksigeniaclasstools\local\proposals;
  * Whoever proposed a suggestion hears how it ended, a few seconds after it was closed: the time to undo.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposal_tell extends \core\task\adhoc_task {

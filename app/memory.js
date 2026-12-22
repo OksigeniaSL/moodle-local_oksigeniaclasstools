@@ -20,7 +20,7 @@
  * the turn), or the class plays against a number of tries. A glance at the start shows all the cards for a few
  * seconds. Trios: three cards that go together (a number as dots, figure and word, or lists «a = b = c»).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

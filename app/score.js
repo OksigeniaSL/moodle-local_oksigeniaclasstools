@@ -23,7 +23,7 @@
  * the prompt for an AI that it gives. For the youngest: big notes in the colours of the glockenspiel, their names
  * under them, the rhythm in syllables (ta, ti-ti) and a little quaver that jumps from note to note.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

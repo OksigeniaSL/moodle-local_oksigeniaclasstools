@@ -21,7 +21,7 @@
  * And two things to show: the curtain, which covers the board and uncovers it from any side, and the spotlight, which
  * leaves only a circle lit. Ideas from OpenBoard (GPL 3), written anew for the web.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

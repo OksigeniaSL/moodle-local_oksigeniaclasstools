@@ -25,7 +25,7 @@ use core_external\external_value;
  * The teams made on the board, saved as groups of the course (only when the teacher asks).
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class groups extends api {

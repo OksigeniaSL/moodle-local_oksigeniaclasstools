@@ -22,7 +22,7 @@
  * face, and its colour stays in the net; «See through» shows the hidden edges dashed; and the views from the front,
  * from above and from a side are drawn without perspective.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

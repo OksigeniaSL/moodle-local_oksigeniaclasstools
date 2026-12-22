@@ -19,7 +19,7 @@
  * the teacher can use (Moodle 4.5 and later), «Generate», which asks the server to send that same prompt and puts the
  * answer in the editor to check before saving. The first time, Moodle's AI policy.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

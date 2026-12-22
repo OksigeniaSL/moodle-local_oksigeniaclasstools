@@ -26,7 +26,7 @@ require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
  *
  * @package    local_oksigeniaclasstools
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_oksigeniaclasstools\local\signature
  * @covers     ::local_oksigeniaclasstools_site
@@ -39,11 +39,11 @@ final class signature_test extends \advanced_testcase {
      */
     public function test_text_without_a_link_until_the_site_gives_an_address(): void {
         $this->resetAfterTest();
-        $this->assertSame('Classtools, by Oksigenia', signature::text('en'));
+        $this->assertSame('Classtools', signature::text('en'));
         $this->assertSame('', signature::url());
-        $this->assertSame(['text' => 'Classtools, by Oksigenia', 'url' => ''], signature::pieces());
+        $this->assertSame(['text' => 'Classtools', 'url' => ''], signature::pieces());
         $foot = signature::foot();
-        $this->assertStringContainsString('Classtools, by Oksigenia', $foot);
+        $this->assertStringContainsString('Classtools', $foot);
         $this->assertStringNotContainsString('<a ', $foot);
         $this->assertSame(signature::pieces(), local_oksigeniaclasstools_site()['sign']);
     }
@@ -69,7 +69,7 @@ final class signature_test extends \advanced_testcase {
         $this->resetAfterTest();
         $a = (object) ['teacher' => 'Ana Ruiz', 'course' => 'Maths', 'name' => 'Fractions', 'titled' => true];
         $url = new \moodle_url('/course/view.php', ['id' => 2]);
-        $this->assertSame('Classtools, by Oksigenia', boards::letter($a, $url, null, 'en')['credit']);
+        $this->assertSame('Classtools', boards::letter($a, $url, null, 'en')['credit']);
         set_config('signurl', 'https://example.com/', 'local_oksigeniaclasstools');
         set_config('unsigned', 1, 'local_oksigeniaclasstools');
         $this->assertTrue(signature::unsigned());

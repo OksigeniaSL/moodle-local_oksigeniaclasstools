@@ -21,7 +21,7 @@
  * In Early years it plays another game by default: the photo of a classmate, their name without its first letter
  * and three big letters to choose from (the first name is the first written word children recognise).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

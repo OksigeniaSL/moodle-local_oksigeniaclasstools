@@ -20,7 +20,7 @@
  * plays the same way. «#practica&rapido»: the class is already in when the session opens.
  * From the prototype of the guided helps of the art direction (kit/ayuda-guiada/practica.js).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

@@ -34,7 +34,7 @@ require_once($CFG->dirroot . '/local/oksigeniaclasstools/backup/moodle2/restore_
  *
  * @package    local_oksigeniaclasstools
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \backup_local_oksigeniaclasstools_plugin
  * @covers     \restore_local_oksigeniaclasstools_plugin

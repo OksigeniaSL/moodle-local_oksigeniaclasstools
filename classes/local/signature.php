@@ -17,12 +17,12 @@
 namespace local_oksigeniaclasstools\local;
 
 /**
- * The signature of the product, «Classtools, by Oksigenia»: small and at the foot of what the board hands over (the
+ * The signature of the product, «Classtools»: small and at the foot of what the board hands over (the
  * pages of the teacher, the report, the mail of a shared board, the sheet of a score, the picture of a wall of ideas).
  * The plugin leads nowhere by itself: the signature is text, and a link only to the address the site's settings give.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class signature {

@@ -26,7 +26,7 @@ use local_oksigeniaclasstools\local\shared as local_shared;
  * Class lists, letter wheels and locks shared with the whole school: the ones there are, sharing one, and stopping.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class shared extends api {

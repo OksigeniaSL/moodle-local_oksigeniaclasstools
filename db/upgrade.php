@@ -18,7 +18,7 @@
  * Upgrade steps. Stored data is never removed, only added to.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -254,7 +254,7 @@ function xmldb_local_oksigeniaclasstools_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026120107, 'local', 'oksigeniaclasstools');
     }
     if ($oldversion < 2026120500) {
-        // «Sugerencias» and «No entiendo algo» of the kit of Oksigenia (copied from Marandu): their own tables.
+        // «Sugerencias» and «No entiendo algo» of the common kit (copied from Marandu): their own tables.
         if (!$dbman->table_exists('local_oksigeniaclasstools_proposal')) {
             $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', 'local_oksigeniaclasstools_proposal');
         }

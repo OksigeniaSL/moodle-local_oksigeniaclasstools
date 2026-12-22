@@ -18,7 +18,7 @@
  * over the stage, a glow on what was done and a big message on top, which stays until the teacher taps «Continue» (or
  * «Again», if the tool offers it). With reduced motion there is only the message.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

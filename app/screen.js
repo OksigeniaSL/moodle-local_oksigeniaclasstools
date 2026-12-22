@@ -21,7 +21,7 @@
  * long press from opening the browser's menus, and the page from being zoomed by a pinch (the board has its own
  * zoom). With #toques in the address, a test of the screen: each finger is a circle until the screen says it has left.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

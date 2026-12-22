@@ -26,7 +26,7 @@ use local_oksigeniaclasstools\local\glossary as local_glossary;
  * Words from the glossaries of the course, for the word games.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class glossary extends api {

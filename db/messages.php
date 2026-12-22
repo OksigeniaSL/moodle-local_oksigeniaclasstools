@@ -18,7 +18,7 @@
  * Notifications: a board shared with the student's class.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -38,6 +38,7 @@ $messageproviders = [
             'airnotifier' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
             'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
             'email' => MESSAGE_PERMITTED,
+            'tekomarandu' => MESSAGE_DISALLOWED,
             'oksigeniamarandu' => MESSAGE_DISALLOWED,
         ],
     ],
@@ -47,6 +48,7 @@ $messageproviders = [
             'airnotifier' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
             'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
             'email' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+            'tekomarandu' => MESSAGE_DISALLOWED,
             'oksigeniamarandu' => MESSAGE_DISALLOWED,
         ],
     ],

@@ -21,7 +21,7 @@ namespace local_oksigeniaclasstools\local;
  *
  * @package    local_oksigeniaclasstools
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_oksigeniaclasstools\local\tour
  */
@@ -61,13 +61,13 @@ final class tour_test extends \advanced_testcase {
         $this->assertSame('tourstep4title,local_oksigeniaclasstools', $steps[3]->get_title());
     }
 
-    public function test_the_help_leads_to_the_sites_guide_or_the_official_page(): void {
+    public function test_the_help_leads_to_the_sites_guide_or_the_one_of_classtools(): void {
         $this->resetAfterTest();
-        $official = get_string('help_official_url', 'local_oksigeniaclasstools');
+        $official = get_string('help_guide_url', 'local_oksigeniaclasstools');
         $this->assertSame($official, tour::help_url()->out(false));
         set_config('helpurl', 'https://school.example/guide.pdf', 'local_oksigeniaclasstools');
         $this->assertSame('https://school.example/guide.pdf', tour::help_url()->out(false));
-        // Something that is not a web address: the official page.
+        // Something that is not a web address: the guide of Classtools.
         set_config('helpurl', 'javascript:alert(1)', 'local_oksigeniaclasstools');
         $this->assertSame($official, tour::help_url()->out(false));
     }

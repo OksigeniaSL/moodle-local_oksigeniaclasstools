@@ -2,7 +2,7 @@
 #
 # No commit of this repository carries the signature of an AI tool.
 #
-# The rule of Oksigenia for all its repositories, applied here since 2026-10-11 (history before it is not
+# The rule of this repository, applied here since 2026-10-11 (history before it is not
 # rewritten). This hook stops the line before the commit exists; the «no-ai-signature» CI job checks the new commits
 # in case someone uses --no-verify.
 #

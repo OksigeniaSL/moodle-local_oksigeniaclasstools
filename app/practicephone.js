@@ -18,7 +18,7 @@
  * board of help.js): it talks to that board instead of Moodle, in the teacher's language, and keeps nothing.
  * From the prototype of the guided helps of the art direction (kit/ayuda-guiada/mandofijo.js).
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';

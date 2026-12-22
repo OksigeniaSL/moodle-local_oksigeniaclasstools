@@ -1,7 +1,7 @@
 # Exercise format
 
 The format of the exercises of four games of the board: **Order**, **Sort** (with **Odd one out** and **Venn**),
-**Spot the mistakes** and **Who am I?**. Agreed with Oksigenia Tesapé so that an exercise written for one works in the
+**Spot the mistakes** and **Who am I?**. Agreed with Tesapé so that an exercise written for one works in the
 other: teachers write it as plain text, and it is kept and shared as JSON.
 
 ## Plain text

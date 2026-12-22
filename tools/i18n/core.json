@@ -196,5 +196,5 @@
   "bar_zoom_out": { "en": "Smaller", "es": "Más pequeña" },
   "bar_zoom_in": { "en": "Bigger", "es": "Más grande" },
   "bar_zoom_reset": { "en": "Normal size", "es": "Tamaño normal" },
-  "sign": { "en": "Classtools, by Oksigenia", "es": "Classtools, de Oksigenia" }
+  "sign": { "en": "Classtools", "es": "Classtools" }
 }

@@ -24,7 +24,7 @@ use core_external\external_value;
  * The turn of a student picked on the board, for fair picking.
  *
  * @package    local_oksigeniaclasstools
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pick extends api {

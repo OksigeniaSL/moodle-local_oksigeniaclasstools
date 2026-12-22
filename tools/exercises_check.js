@@ -18,7 +18,7 @@
  * Checks app/exercises.js against the examples of docs/exercise-format.md: plain text in, the shared JSON out, and
  * back to text. Usage: node tools/exercises_check.js
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 'use strict';
