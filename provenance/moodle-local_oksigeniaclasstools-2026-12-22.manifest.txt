@@ -1,0 +1,20 @@
+Provenance seal (OpenTimestamps)
+================================
+
+Repository:   aguatacuperche/moodle-local_oksigeniaclasstools
+Holder:       Eraorahan
+Commit:       3f4dbfbc7a16760e62e7d4df45b179eb2bdd57b6
+Tree:         ea3eeda9749c66c24adb09e4a995a61b569daed1
+Commit date:  2026-12-22T11:35:22+00:00
+Sealed (UTC): 2026-12-22T11:42:46Z
+Signed tag:   provenance-2026-12-22
+
+This file pins the state of the repository. Its .ots proof anchors it in the
+Bitcoin blockchain through OpenTimestamps: the content existed no later than
+the time of that block. The tree hash identifies the content alone, so a later
+copy with the same files has the same tree. The signed tag adds who sealed it.
+
+Verify:
+  git rev-parse 3f4dbfbc7a16760e62e7d4df45b179eb2bdd57b6^{tree}
+  ots verify moodle-local_oksigeniaclasstools-2026-12-22.manifest.txt.ots
+  git -c gpg.ssh.allowedSignersFile=provenance/allowed_signers verify-tag provenance-2026-12-22
