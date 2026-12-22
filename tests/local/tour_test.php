@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Tests for the user tour that shows teachers where the tools are.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\tour
+ * @covers     \local_tekoclasstools\local\tour
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(tour::class)]
 final class tour_test extends \advanced_testcase {
@@ -41,7 +41,7 @@ final class tour_test extends \advanced_testcase {
         // Its name is a language string, shown in each teacher's language.
         $this->assertSame(tour::NAME, $tour->get_name());
         $this->assertSame(
-            get_string('tourname', 'local_oksigeniaclasstools'),
+            get_string('tourname', 'local_tekoclasstools'),
             \tool_usertours\helper::get_string_from_input($tour->get_name())
         );
     }
@@ -52,23 +52,23 @@ final class tour_test extends \advanced_testcase {
         $id = tour::install();
         // As installed before the step existed: three steps.
         $where = 'tourid = ? AND ' . $DB->sql_compare_text('title') . ' = ' . $DB->sql_compare_text('?');
-        $DB->delete_records_select('tool_usertours_steps', $where, [$id, 'tourstep4title,local_oksigeniaclasstools']);
+        $DB->delete_records_select('tool_usertours_steps', $where, [$id, 'tourstep4title,local_tekoclasstools']);
         $this->assertCount(3, \tool_usertours\tour::instance($id)->get_steps());
         $this->assertTrue(tour::add_help_step());
         $this->assertFalse(tour::add_help_step());
         $steps = array_values(\tool_usertours\tour::instance($id)->get_steps());
         $this->assertCount(4, $steps);
-        $this->assertSame('tourstep4title,local_oksigeniaclasstools', $steps[3]->get_title());
+        $this->assertSame('tourstep4title,local_tekoclasstools', $steps[3]->get_title());
     }
 
     public function test_the_help_leads_to_the_sites_guide_or_the_one_of_classtools(): void {
         $this->resetAfterTest();
-        $official = get_string('help_guide_url', 'local_oksigeniaclasstools');
+        $official = get_string('help_guide_url', 'local_tekoclasstools');
         $this->assertSame($official, tour::help_url()->out(false));
-        set_config('helpurl', 'https://school.example/guide.pdf', 'local_oksigeniaclasstools');
+        set_config('helpurl', 'https://school.example/guide.pdf', 'local_tekoclasstools');
         $this->assertSame('https://school.example/guide.pdf', tour::help_url()->out(false));
         // Something that is not a web address: the guide of Classtools.
-        set_config('helpurl', 'javascript:alert(1)', 'local_oksigeniaclasstools');
+        set_config('helpurl', 'javascript:alert(1)', 'local_tekoclasstools');
         $this->assertSame($official, tour::help_url()->out(false));
     }
 }

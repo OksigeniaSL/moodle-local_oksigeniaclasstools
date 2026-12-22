@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Live sessions: the board opens one, the students' devices join it (with a code, or with their Moodle account) and
@@ -24,7 +24,7 @@ namespace local_oksigeniaclasstools\local;
  * sockets): the state lives in two small tables, where each answer is one row, so presses at the same moment never
  * overwrite each other.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -161,7 +161,7 @@ class live {
         }
         $now = time();
         $DB->set_field_select(
-            'local_oksigeniaclasstools_live',
+            'local_tekoclasstools_live',
             'timeend',
             $now,
             'courseid = ? AND userid = ? AND kind = ? AND timeend = 0',
@@ -172,7 +172,7 @@ class live {
             'identity' => $identity, 'state' => json_encode($state), 'round' => 0,
             'timecreated' => $now, 'timemodified' => $now, 'timeend' => 0,
         ];
-        $live->id = $DB->insert_record('local_oksigeniaclasstools_live', $live);
+        $live->id = $DB->insert_record('local_tekoclasstools_live', $live);
         return $live;
     }
 
@@ -188,7 +188,7 @@ class live {
             for ($i = 0; $i < 6; $i++) {
                 $code .= self::CODE_CHARS[random_int(0, strlen(self::CODE_CHARS) - 1)];
             }
-        } while ($DB->record_exists_select('local_oksigeniaclasstools_live', 'code = ? AND timeend = 0', [$code]));
+        } while ($DB->record_exists_select('local_tekoclasstools_live', 'code = ? AND timeend = 0', [$code]));
         return $code;
     }
 
@@ -205,7 +205,7 @@ class live {
             return null;
         }
         $live = $DB->get_record_select(
-            'local_oksigeniaclasstools_live',
+            'local_tekoclasstools_live',
             'code = ? AND timeend = 0 AND timemodified > ?',
             [$code, time() - self::IDLE],
             '*',
@@ -224,10 +224,10 @@ class live {
      */
     public static function mine(int $id, int $teacherid): \stdClass {
         global $DB;
-        $live = $DB->get_record('local_oksigeniaclasstools_live', ['id' => $id, 'userid' => $teacherid], '*', MUST_EXIST);
+        $live = $DB->get_record('local_tekoclasstools_live', ['id' => $id, 'userid' => $teacherid], '*', MUST_EXIST);
         if (!$live->timeend && $live->timemodified < time() - 10) {
             $live->timemodified = time();
-            $DB->set_field('local_oksigeniaclasstools_live', 'timemodified', $live->timemodified, ['id' => $live->id]);
+            $DB->set_field('local_tekoclasstools_live', 'timemodified', $live->timemodified, ['id' => $live->id]);
         }
         return $live;
     }
@@ -241,7 +241,7 @@ class live {
     public static function others(int $excludeid): int {
         global $DB;
         return $DB->count_records_select(
-            'local_oksigeniaclasstools_live',
+            'local_tekoclasstools_live',
             "timeend = 0 AND timemodified > ? AND id <> ? AND kind <> 'remote'",
             [time() - self::IDLE, $excludeid]
         );
@@ -337,7 +337,7 @@ class live {
                     $state['kicked'][] = $device;
                     // Its row of joining and its answers (in a brainstorm, «device:slot»).
                     $DB->delete_records_select(
-                        'local_oksigeniaclasstools_livein',
+                        'local_tekoclasstools_livein',
                         'liveid = :liveid AND (device = :device OR ' . $DB->sql_like('device', ':slots') . ')',
                         ['liveid' => $live->id, 'device' => $device, 'slots' => $DB->sql_like_escape($device) . ':%']
                     );
@@ -358,7 +358,7 @@ class live {
                 throw new \moodle_exception('invalidparameter', 'debug');
         }
         $live->state = json_encode($state);
-        $DB->update_record('local_oksigeniaclasstools_live', $live);
+        $DB->update_record('local_tekoclasstools_live', $live);
         return $live;
     }
 
@@ -420,7 +420,7 @@ class live {
         global $DB;
         $state = json_decode($live->state, true);
         if (in_array($device, $state['kicked'], true)) {
-            throw new \moodle_exception('kicked', 'local_oksigeniaclasstools');
+            throw new \moodle_exception('kicked', 'local_tekoclasstools');
         }
         if ($live->kind === 'quiz') {
             // The team of their group if there is one; otherwise the one they chose (if they may choose).
@@ -430,15 +430,15 @@ class live {
             $team = $live->kind === 'buzz' ? max(0, min(count($state['teams']), $team)) : 0;
         }
         $where = ['liveid' => $live->id, 'round' => 0, 'device' => $device];
-        if ($id = $DB->get_field('local_oksigeniaclasstools_livein', 'id', $where)) {
-            $DB->set_field('local_oksigeniaclasstools_livein', 'team', $team, ['id' => $id]);
+        if ($id = $DB->get_field('local_tekoclasstools_livein', 'id', $where)) {
+            $DB->set_field('local_tekoclasstools_livein', 'team', $team, ['id' => $id]);
             return;
         }
-        if ($DB->count_records('local_oksigeniaclasstools_livein', ['liveid' => $live->id, 'round' => 0]) >= self::MAX_DEVICES) {
-            throw new \moodle_exception('livefull', 'local_oksigeniaclasstools');
+        if ($DB->count_records('local_tekoclasstools_livein', ['liveid' => $live->id, 'round' => 0]) >= self::MAX_DEVICES) {
+            throw new \moodle_exception('livefull', 'local_tekoclasstools');
         }
         try {
-            $DB->insert_record('local_oksigeniaclasstools_livein', (object) ($where + [
+            $DB->insert_record('local_tekoclasstools_livein', (object) ($where + [
                 'userid' => $userid, 'team' => $team, 'answer' => '', 'timecreated' => self::ms(),
             ]));
         } catch (\dml_write_exception $e) {
@@ -460,22 +460,22 @@ class live {
     public static function answer(\stdClass $live, string $device, string $answer): int {
         global $DB;
         $state = json_decode($live->state, true);
-        $joined = $DB->get_record('local_oksigeniaclasstools_livein', ['liveid' => $live->id, 'round' => 0, 'device' => $device]);
+        $joined = $DB->get_record('local_tekoclasstools_livein', ['liveid' => $live->id, 'round' => 0, 'device' => $device]);
         if (!$joined || in_array($device, $state['kicked'], true) || !self::is_open($state) || $live->round < 1) {
-            throw new \moodle_exception('liveclosed', 'local_oksigeniaclasstools');
+            throw new \moodle_exception('liveclosed', 'local_tekoclasstools');
         }
         $where = ['liveid' => $live->id, 'round' => $live->round, 'device' => $device];
         if ($live->kind === 'vote') {
             if (!in_array($answer, self::VOTES[$state['vote']], true)) {
                 throw new \moodle_exception('invalidparameter', 'debug');
             }
-            $row = $DB->get_record('local_oksigeniaclasstools_livein', $where);
+            $row = $DB->get_record('local_tekoclasstools_livein', $where);
             if ($row) {
                 // Changing the vote is fine; a burst of taps is not (one change every 300 ms at most).
                 if (self::ms() - $row->timecreated >= 300) {
                     $row->answer = $answer;
                     $row->timecreated = self::ms();
-                    $DB->update_record('local_oksigeniaclasstools_livein', $row);
+                    $DB->update_record('local_tekoclasstools_livein', $row);
                 }
                 return 0;
             }
@@ -489,7 +489,7 @@ class live {
             throw new \moodle_exception('invalidparameter', 'debug');
         }
         try {
-            $DB->insert_record('local_oksigeniaclasstools_livein', (object) ($where + [
+            $DB->insert_record('local_tekoclasstools_livein', (object) ($where + [
                 'userid' => $joined->userid, 'team' => $joined->team, 'answer' => $answer, 'timecreated' => self::ms(),
             ]));
         } catch (\dml_write_exception $e) {
@@ -499,7 +499,7 @@ class live {
         if ($live->kind !== 'buzz') {
             return 0;
         }
-        return self::place($DB->get_record('local_oksigeniaclasstools_livein', $where));
+        return self::place($DB->get_record('local_tekoclasstools_livein', $where));
     }
 
     /**
@@ -515,10 +515,10 @@ class live {
     public static function idea(\stdClass $live, string $device, string $text): void {
         global $DB;
         $state = json_decode($live->state, true);
-        $joined = $DB->get_record('local_oksigeniaclasstools_livein', ['liveid' => $live->id, 'round' => 0, 'device' => $device]);
+        $joined = $DB->get_record('local_tekoclasstools_livein', ['liveid' => $live->id, 'round' => 0, 'device' => $device]);
         $kicked = in_array($device, $state['kicked'], true);
         if ($live->kind !== 'ideas' || !$joined || $kicked || !self::is_open($state) || $live->round < 1) {
-            throw new \moodle_exception('liveclosed', 'local_oksigeniaclasstools');
+            throw new \moodle_exception('liveclosed', 'local_tekoclasstools');
         }
         $text = \core_text::substr(trim(preg_replace('/\s+/u', ' ', clean_param($text, PARAM_TEXT))), 0, self::IDEA_LENGTH);
         if ($text === '') {
@@ -534,7 +534,7 @@ class live {
             $slot++;
         }
         try {
-            $DB->insert_record('local_oksigeniaclasstools_livein', (object) [
+            $DB->insert_record('local_tekoclasstools_livein', (object) [
                 'liveid' => $live->id, 'round' => $live->round, 'device' => $device . ':' . $slot,
                 'userid' => $joined->userid, 'team' => 0, 'answer' => $text, 'timecreated' => self::ms(),
             ]);
@@ -555,7 +555,7 @@ class live {
         global $DB;
         $state = json_decode($live->state, true);
         if ($live->kind === 'ideas' && self::is_open($state) && $slot >= 1 && $slot <= self::MAX_IDEAS) {
-            $DB->delete_records('local_oksigeniaclasstools_livein', ['liveid' => $live->id, 'round' => $live->round,
+            $DB->delete_records('local_tekoclasstools_livein', ['liveid' => $live->id, 'round' => $live->round,
                 'device' => $device . ':' . $slot]);
         }
     }
@@ -574,10 +574,10 @@ class live {
     public static function ticket(\stdClass $live, string $device, string $feel, array $texts): void {
         global $DB;
         $state = json_decode($live->state, true);
-        $joined = $DB->get_record('local_oksigeniaclasstools_livein', ['liveid' => $live->id, 'round' => 0, 'device' => $device]);
+        $joined = $DB->get_record('local_tekoclasstools_livein', ['liveid' => $live->id, 'round' => 0, 'device' => $device]);
         $kicked = in_array($device, $state['kicked'], true);
         if ($live->kind !== 'exit' || !$joined || $kicked || !self::is_open($state) || $live->round < 1) {
-            throw new \moodle_exception('liveclosed', 'local_oksigeniaclasstools');
+            throw new \moodle_exception('liveclosed', 'local_tekoclasstools');
         }
         $rows = [];
         if (!empty($state['feel']) && in_array($feel, self::FEELINGS, true)) {
@@ -595,13 +595,13 @@ class live {
         }
         $transaction = $DB->start_delegated_transaction();
         $DB->delete_records_select(
-            'local_oksigeniaclasstools_livein',
+            'local_tekoclasstools_livein',
             'liveid = :liveid AND round = :round AND ' . $DB->sql_like('device', ':slots'),
             ['liveid' => $live->id, 'round' => $live->round, 'slots' => $DB->sql_like_escape($device) . ':%']
         );
         $now = self::ms();
         foreach ($rows as $slot => $answer) {
-            $DB->insert_record('local_oksigeniaclasstools_livein', (object) [
+            $DB->insert_record('local_tekoclasstools_livein', (object) [
                 'liveid' => $live->id, 'round' => $live->round, 'device' => $device . ':' . $slot,
                 'userid' => $joined->userid, 'team' => 0, 'answer' => $answer, 'timecreated' => $now,
             ]);
@@ -629,7 +629,7 @@ class live {
             $params['slots'] = $DB->sql_like_escape($device) . ':%';
         }
         $rows = $DB->get_records_select(
-            'local_oksigeniaclasstools_livein',
+            'local_tekoclasstools_livein',
             $where,
             $params,
             'timecreated, id',
@@ -663,7 +663,7 @@ class live {
     private static function ideas_of(\stdClass $live, string $device): array {
         global $DB;
         $rows = $DB->get_records_select(
-            'local_oksigeniaclasstools_livein',
+            'local_tekoclasstools_livein',
             'liveid = :liveid AND round = :round AND ' . $DB->sql_like('device', ':slots'),
             ['liveid' => $live->id, 'round' => $live->round, 'slots' => $DB->sql_like_escape($device) . ':%'],
             'device',
@@ -686,7 +686,7 @@ class live {
     private static function place(\stdClass $press): int {
         global $DB;
         return 1 + $DB->count_records_select(
-            'local_oksigeniaclasstools_livein',
+            'local_tekoclasstools_livein',
             'liveid = ? AND round = ? AND (timecreated < ? OR (timecreated = ? AND id < ?))',
             [$press->liveid, $press->round, $press->timecreated, $press->timecreated, $press->id]
         );
@@ -710,7 +710,7 @@ class live {
             // Its critter and its name come from its token (the same on the board).
             $view['seed'] = $device;
         }
-        $joined = $DB->get_record('local_oksigeniaclasstools_livein', ['liveid' => $live->id, 'round' => 0, 'device' => $device]);
+        $joined = $DB->get_record('local_tekoclasstools_livein', ['liveid' => $live->id, 'round' => 0, 'device' => $device]);
         $view['joined'] = (bool) $joined;
         $view['team'] = $joined ? (int) $joined->team : 0;
         if ($live->kind === 'vote') {
@@ -730,7 +730,7 @@ class live {
             $view['teams'] = $state['teams'];
             $view['pick'] = !empty($state['pick']);
             $mine = $live->round ? $DB->get_record(
-                'local_oksigeniaclasstools_livein',
+                'local_tekoclasstools_livein',
                 ['liveid' => $live->id, 'round' => $live->round, 'device' => $device]
             ) : null;
             $view['mine'] = $mine ? $mine->answer : '';
@@ -766,7 +766,7 @@ class live {
             return $view;
         }
         $mine = $live->round ? $DB->get_record(
-            'local_oksigeniaclasstools_livein',
+            'local_tekoclasstools_livein',
             ['liveid' => $live->id, 'round' => $live->round, 'device' => $device]
         ) : null;
         $view['mine'] = $mine ? $mine->answer : '';
@@ -794,18 +794,18 @@ class live {
             'round' => (int) $live->round, 'open' => self::is_open($state), 'left' => self::left($state),
             'show' => !empty($state['show']),
             'ended' => (bool) $live->timeend, 'others' => self::others((int) $live->id),
-            'notice' => get_config('local_oksigeniaclasstools', 'livenotice') !== '0',
-            'url' => (new \moodle_url('/local/oksigeniaclasstools/join.php', ['c' => $live->code]))->out(false),
+            'notice' => get_config('local_tekoclasstools', 'livenotice') !== '0',
+            'url' => (new \moodle_url('/local/tekoclasstools/join.php', ['c' => $live->code]))->out(false),
         ];
         if ($live->kind === 'remote') {
             $view['cmds'] = array_values(array_filter($state['cmds'], fn($c) => $c['seq'] > $since));
             $view['seq'] = (int) $state['seq'];
-            $view['joined'] = $DB->record_exists('local_oksigeniaclasstools_livein', ['liveid' => $live->id, 'round' => 0]);
+            $view['joined'] = $DB->record_exists('local_tekoclasstools_livein', ['liveid' => $live->id, 'round' => 0]);
             return $view;
         }
         $names = self::names($live);
         $devices = [];
-        $joined = $DB->get_records('local_oksigeniaclasstools_livein', ['liveid' => $live->id, 'round' => 0], 'timecreated, id');
+        $joined = $DB->get_records('local_tekoclasstools_livein', ['liveid' => $live->id, 'round' => 0], 'timecreated, id');
         foreach ($joined as $row) {
             $devices[] = ['device' => $row->device, 'name' => $names[$row->device] ?? '', 'team' => (int) $row->team];
         }
@@ -820,7 +820,7 @@ class live {
             $presses = [];
             if ($live->round) {
                 $rows = $DB->get_records(
-                    'local_oksigeniaclasstools_livein',
+                    'local_tekoclasstools_livein',
                     ['liveid' => $live->id, 'round' => $live->round],
                     'timecreated, id'
                 );
@@ -839,7 +839,7 @@ class live {
             $ideas = [];
             if ($live->round) {
                 $rows = $DB->get_records_select(
-                    'local_oksigeniaclasstools_livein',
+                    'local_tekoclasstools_livein',
                     'liveid = ? AND round = ?',
                     [$live->id, $live->round],
                     'timecreated, id',
@@ -869,7 +869,7 @@ class live {
             $view['top'] = (int) $state['top'];
             $view['revealed'] = $live->round && (int) $state['revealed'] === (int) $live->round;
             $answers = $live->round ? $DB->get_records_menu(
-                'local_oksigeniaclasstools_livein',
+                'local_tekoclasstools_livein',
                 ['liveid' => $live->id, 'round' => $live->round],
                 '',
                 'device, answer'
@@ -890,7 +890,7 @@ class live {
             $view['teamscores'] = $state['teams'] ? self::team_scores($state, $scores) : [];
             // For the teacher's summary: each question, how many answered it and how many got it right.
             $all = $DB->get_records_select(
-                'local_oksigeniaclasstools_livein',
+                'local_tekoclasstools_livein',
                 'liveid = ? AND round > 0',
                 [$live->id],
                 'id',
@@ -921,7 +921,7 @@ class live {
         $state = json_decode($live->state, true);
         $scores = [];
         $joined = $DB->get_records(
-            'local_oksigeniaclasstools_livein',
+            'local_tekoclasstools_livein',
             ['liveid' => $live->id, 'round' => 0],
             'id',
             'id, device, team'
@@ -931,7 +931,7 @@ class live {
         }
         $upto = (int) $state['revealed'] === (int) $live->round ? (int) $live->round : (int) $live->round - 1;
         $rows = $DB->get_records_select(
-            'local_oksigeniaclasstools_livein',
+            'local_tekoclasstools_livein',
             'liveid = ? AND round > 0 AND round <= ?',
             [$live->id, $upto],
             'id',
@@ -987,7 +987,7 @@ class live {
         $state = json_decode($live->state, true);
         $counts = array_fill_keys(self::VOTES[$state['vote']], 0);
         $rows = $DB->get_records_sql_menu(
-            'SELECT answer, COUNT(1) FROM {local_oksigeniaclasstools_livein} WHERE liveid = ? AND round = ? GROUP BY answer',
+            'SELECT answer, COUNT(1) FROM {local_tekoclasstools_livein} WHERE liveid = ? AND round = ? GROUP BY answer',
             [$live->id, $live->round]
         );
         foreach ($rows as $answer => $n) {
@@ -1010,7 +1010,7 @@ class live {
             return [];
         }
         $sql = 'SELECT li.device, u.*
-                  FROM {local_oksigeniaclasstools_livein} li
+                  FROM {local_tekoclasstools_livein} li
                   JOIN {user} u ON u.id = li.userid
                  WHERE li.liveid = ? AND li.round = 0';
         $names = [];
@@ -1025,11 +1025,11 @@ class live {
      */
     public static function cleanup(): void {
         global $DB;
-        $old = $DB->get_fieldset_select('local_oksigeniaclasstools_live', 'id', 'timecreated < ?', [time() - DAYSECS]);
+        $old = $DB->get_fieldset_select('local_tekoclasstools_live', 'id', 'timecreated < ?', [time() - DAYSECS]);
         foreach (array_chunk($old, 500) as $ids) {
             [$in, $params] = $DB->get_in_or_equal($ids);
-            $DB->delete_records_select('local_oksigeniaclasstools_livein', "liveid $in", $params);
-            $DB->delete_records_select('local_oksigeniaclasstools_live', "id $in", $params);
+            $DB->delete_records_select('local_tekoclasstools_livein', "liveid $in", $params);
+            $DB->delete_records_select('local_tekoclasstools_live', "id $in", $params);
         }
     }
 

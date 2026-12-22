@@ -19,7 +19,7 @@
  * with the code only and the phone of the fixed remote come without a Moodle session (service-nologin.php): the code
  * or the key of the remote is what they bring.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,96 +27,96 @@
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
-    'local_oksigeniaclasstools_ai_accept' => [
-        'classname' => 'local_oksigeniaclasstools\external\ai',
+    'local_tekoclasstools_ai_accept' => [
+        'classname' => 'local_tekoclasstools\external\ai',
         'methodname' => 'accept',
         'description' => 'The teacher accepts the AI policy of the site.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:generate',
+        'capabilities' => 'local/tekoclasstools:generate',
     ],
-    'local_oksigeniaclasstools_ai_generate' => [
-        'classname' => 'local_oksigeniaclasstools\external\ai',
+    'local_tekoclasstools_ai_generate' => [
+        'classname' => 'local_tekoclasstools\external\ai',
         'methodname' => 'generate',
         'description' => 'Exercises or content written by the AI of the site, for the teacher to check.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:generate',
+        'capabilities' => 'local/tekoclasstools:generate',
     ],
-    'local_oksigeniaclasstools_bank_categories' => [
-        'classname' => 'local_oksigeniaclasstools\external\bank',
+    'local_tekoclasstools_bank_categories' => [
+        'classname' => 'local_tekoclasstools\external\bank',
         'methodname' => 'categories',
         'description' => 'The categories of the question bank the board can use.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_bank_pairs' => [
-        'classname' => 'local_oksigeniaclasstools\external\bank',
+    'local_tekoclasstools_bank_pairs' => [
+        'classname' => 'local_tekoclasstools\external\bank',
         'methodname' => 'pairs',
         'description' => 'The matching questions of a category, as pairs.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_bank_questions' => [
-        'classname' => 'local_oksigeniaclasstools\external\bank',
+    'local_tekoclasstools_bank_questions' => [
+        'classname' => 'local_tekoclasstools\external\bank',
         'methodname' => 'questions',
         'description' => 'The questions of a category for the quiz.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_board_share' => [
-        'classname' => 'local_oksigeniaclasstools\external\board',
+    'local_tekoclasstools_board_share' => [
+        'classname' => 'local_tekoclasstools\external\board',
         'methodname' => 'share',
         'description' => 'Shares a page of the drawing board with a class.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use, moodle/course:manageactivities',
+        'capabilities' => 'local/tekoclasstools:use, moodle/course:manageactivities',
     ],
-    'local_oksigeniaclasstools_course_hide' => [
-        'classname' => 'local_oksigeniaclasstools\external\course',
+    'local_tekoclasstools_course_hide' => [
+        'classname' => 'local_tekoclasstools\external\course',
         'methodname' => 'hide',
         'description' => 'Hides a course on «Which class?», or shows it again.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_glossary_list' => [
-        'classname' => 'local_oksigeniaclasstools\external\glossary',
+    'local_tekoclasstools_glossary_list' => [
+        'classname' => 'local_tekoclasstools\external\glossary',
         'methodname' => 'glossaries',
         'description' => 'The glossaries of the course.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_glossary_words' => [
-        'classname' => 'local_oksigeniaclasstools\external\glossary',
+    'local_tekoclasstools_glossary_words' => [
+        'classname' => 'local_tekoclasstools\external\glossary',
         'methodname' => 'words',
         'description' => 'The words of a glossary, with a clue from each definition.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_groups_save' => [
-        'classname' => 'local_oksigeniaclasstools\external\groups',
+    'local_tekoclasstools_groups_save' => [
+        'classname' => 'local_tekoclasstools\external\groups',
         'methodname' => 'save',
         'description' => 'Saves the teams made on the board as groups of the course.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use, moodle/course:managegroups',
+        'capabilities' => 'local/tekoclasstools:use, moodle/course:managegroups',
     ],
-    'local_oksigeniaclasstools_live_control' => [
-        'classname' => 'local_oksigeniaclasstools\external\live',
+    'local_tekoclasstools_live_control' => [
+        'classname' => 'local_tekoclasstools\external\live',
         'methodname' => 'control',
         'description' => 'Something the teacher does in an open live session.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_live_device' => [
-        'classname' => 'local_oksigeniaclasstools\external\live',
+    'local_tekoclasstools_live_device' => [
+        'classname' => 'local_tekoclasstools\external\live',
         'methodname' => 'device',
         'description' => 'A device in a live session with the code only, without an account.',
         'type' => 'write',
@@ -124,48 +124,48 @@ $functions = [
         'loginrequired' => false,
         'readonlysession' => true,
     ],
-    'local_oksigeniaclasstools_live_member' => [
-        'classname' => 'local_oksigeniaclasstools\external\live',
+    'local_tekoclasstools_live_member' => [
+        'classname' => 'local_tekoclasstools\external\live',
         'methodname' => 'member',
         'description' => 'Someone in a live session with their Moodle account.',
         'type' => 'write',
         'ajax' => true,
     ],
-    'local_oksigeniaclasstools_live_start' => [
-        'classname' => 'local_oksigeniaclasstools\external\live',
+    'local_tekoclasstools_live_start' => [
+        'classname' => 'local_tekoclasstools\external\live',
         'methodname' => 'start',
         'description' => 'Opens a live session from the board.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_live_state' => [
-        'classname' => 'local_oksigeniaclasstools\external\live',
+    'local_tekoclasstools_live_state' => [
+        'classname' => 'local_tekoclasstools\external\live',
         'methodname' => 'state',
         'description' => 'How an open live session is going, for the board.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
         'readonlysession' => true,
     ],
-    'local_oksigeniaclasstools_logros_learn' => [
-        'classname' => 'local_oksigeniaclasstools\external\logros',
+    'local_tekoclasstools_logros_learn' => [
+        'classname' => 'local_tekoclasstools\external\logros',
         'methodname' => 'learn',
         'description' => 'The «Now you» of a guided help, done: its sticker is learned.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_logros_record' => [
-        'classname' => 'local_oksigeniaclasstools\external\logros',
+    'local_tekoclasstools_logros_record' => [
+        'classname' => 'local_tekoclasstools\external\logros',
         'methodname' => 'record',
         'description' => 'A real use of a tool with a class, for its sticker.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_phone_command' => [
-        'classname' => 'local_oksigeniaclasstools\external\phone',
+    'local_tekoclasstools_phone_command' => [
+        'classname' => 'local_tekoclasstools\external\phone',
         'methodname' => 'command',
         'description' => 'An order from the teacher\'s phone, with the key of the fixed remote.',
         'type' => 'write',
@@ -173,8 +173,8 @@ $functions = [
         'loginrequired' => false,
         'readonlysession' => true,
     ],
-    'local_oksigeniaclasstools_phone_courses' => [
-        'classname' => 'local_oksigeniaclasstools\external\phone',
+    'local_tekoclasstools_phone_courses' => [
+        'classname' => 'local_tekoclasstools\external\phone',
         'methodname' => 'courses',
         'description' => 'The teacher\'s courses, for the fixed remote.',
         'type' => 'read',
@@ -182,8 +182,8 @@ $functions = [
         'loginrequired' => false,
         'readonlysession' => true,
     ],
-    'local_oksigeniaclasstools_phone_state' => [
-        'classname' => 'local_oksigeniaclasstools\external\phone',
+    'local_tekoclasstools_phone_state' => [
+        'classname' => 'local_tekoclasstools\external\phone',
         'methodname' => 'state',
         'description' => 'The teacher\'s open boards, for the fixed remote.',
         'type' => 'read',
@@ -191,122 +191,122 @@ $functions = [
         'loginrequired' => false,
         'readonlysession' => true,
     ],
-    'local_oksigeniaclasstools_pick_record' => [
-        'classname' => 'local_oksigeniaclasstools\external\pick',
+    'local_tekoclasstools_pick_record' => [
+        'classname' => 'local_tekoclasstools\external\pick',
         'methodname' => 'record',
         'description' => 'The turn of a student picked on the board, for fair picking.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_quizimage_save' => [
-        'classname' => 'local_oksigeniaclasstools\external\quizimage',
+    'local_tekoclasstools_quizimage_save' => [
+        'classname' => 'local_tekoclasstools\external\quizimage',
         'methodname' => 'save',
         'description' => 'Keeps the picture of a quiz question for the teacher in the course.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_remote_enable' => [
-        'classname' => 'local_oksigeniaclasstools\external\remote',
+    'local_tekoclasstools_remote_enable' => [
+        'classname' => 'local_tekoclasstools\external\remote',
         'methodname' => 'enable',
         'description' => 'Turns the teacher\'s fixed remote on or off.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_remote_poll' => [
-        'classname' => 'local_oksigeniaclasstools\external\remote',
+    'local_tekoclasstools_remote_poll' => [
+        'classname' => 'local_tekoclasstools\external\remote',
         'methodname' => 'poll',
         'description' => 'The orders of the phone for a board.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
         'readonlysession' => true,
     ],
-    'local_oksigeniaclasstools_remote_rotate' => [
-        'classname' => 'local_oksigeniaclasstools\external\remote',
+    'local_tekoclasstools_remote_rotate' => [
+        'classname' => 'local_tekoclasstools\external\remote',
         'methodname' => 'rotate',
         'description' => 'A new address for the teacher\'s fixed remote.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_remote_status' => [
-        'classname' => 'local_oksigeniaclasstools\external\remote',
+    'local_tekoclasstools_remote_status' => [
+        'classname' => 'local_tekoclasstools\external\remote',
         'methodname' => 'status',
         'description' => 'Whether the teacher\'s fixed remote is on, and its address.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_sala_join' => [
-        'classname' => 'local_oksigeniaclasstools\external\sala',
+    'local_tekoclasstools_sala_join' => [
+        'classname' => 'local_tekoclasstools\external\sala',
         'methodname' => 'join',
         'description' => 'The teacher comes into the teachers\' room or leaves it.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_sala_view' => [
-        'classname' => 'local_oksigeniaclasstools\external\sala',
+    'local_tekoclasstools_sala_view' => [
+        'classname' => 'local_tekoclasstools\external\sala',
         'methodname' => 'view',
         'description' => 'The teachers\' room as the teacher sees it.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_state_save' => [
-        'classname' => 'local_oksigeniaclasstools\external\state',
+    'local_tekoclasstools_state_save' => [
+        'classname' => 'local_tekoclasstools\external\state',
         'methodname' => 'save',
         'description' => 'Keeps what a tool has, for the teacher in the course.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_shared_delete' => [
-        'classname' => 'local_oksigeniaclasstools\external\shared',
+    'local_tekoclasstools_shared_delete' => [
+        'classname' => 'local_tekoclasstools\external\shared',
         'methodname' => 'delete',
         'description' => 'Stops sharing a class list, letter wheel or lock with the school (its author, or a manager).',
         'type' => 'write',
         'ajax' => true,
     ],
-    'local_oksigeniaclasstools_shared_list' => [
-        'classname' => 'local_oksigeniaclasstools\external\shared',
+    'local_tekoclasstools_shared_list' => [
+        'classname' => 'local_tekoclasstools\external\shared',
         'methodname' => 'items',
         'description' => 'The class lists, letter wheels or locks shared with the school.',
         'type' => 'read',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_shared_save' => [
-        'classname' => 'local_oksigeniaclasstools\external\shared',
+    'local_tekoclasstools_shared_save' => [
+        'classname' => 'local_tekoclasstools\external\shared',
         'methodname' => 'save',
         'description' => 'Shares a class list, letter wheel or lock with the school, or updates the one its author shared.',
         'type' => 'write',
         'ajax' => true,
-        'capabilities' => 'local/oksigeniaclasstools:use',
+        'capabilities' => 'local/tekoclasstools:use',
     ],
-    'local_oksigeniaclasstools_tally_add' => [
-        'classname' => 'local_oksigeniaclasstools\external\tally',
+    'local_tekoclasstools_tally_add' => [
+        'classname' => 'local_tekoclasstools\external\tally',
         'methodname' => 'add',
         'description' => 'What a board has been used for, for the report «Use of the boards».',
         'type' => 'write',
         'ajax' => true,
     ],
-    'local_oksigeniaclasstools_proposal_send' => [
-        'classname' => \local_oksigeniaclasstools\external\proposal_send::class,
+    'local_tekoclasstools_proposal_send' => [
+        'classname' => \local_tekoclasstools\external\proposal_send::class,
         'description' => 'A proposal of improvement of a tool, with the picture of its screen.',
         'type' => 'write',
-        'capabilities' => 'local/oksigeniaclasstools:propose',
+        'capabilities' => 'local/tekoclasstools:propose',
         'ajax' => true,
         'loginrequired' => true,
     ],
-    'local_oksigeniaclasstools_notes' => [
-        'classname' => \local_oksigeniaclasstools\external\notes::class,
+    'local_tekoclasstools_notes' => [
+        'classname' => \local_tekoclasstools\external\notes::class,
         'description' => '«No entiendo algo»: the notes on the pieces of a page, the help of a piece, and pinning notes.',
         'type' => 'write',
-        'capabilities' => 'local/oksigeniaclasstools:propose',
+        'capabilities' => 'local/tekoclasstools:propose',
         'ajax' => true,
         'loginrequired' => true,
     ],

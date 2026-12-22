@@ -14,18 +14,18 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaclasstools\local\shared as local_shared;
+use local_tekoclasstools\local\shared as local_shared;
 
 /**
  * Class lists, letter wheels and locks shared with the whole school: the ones there are, sharing one, and stopping.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -36,7 +36,7 @@ class shared extends api {
      * @return bool
      */
     private static function can_manage(): bool {
-        return has_capability('local/oksigeniaclasstools:manageshared', \context_system::instance());
+        return has_capability('local/tekoclasstools:manageshared', \context_system::instance());
     }
 
     /**
@@ -61,7 +61,7 @@ class shared extends api {
     public static function items(string $kind, int $courseid): array {
         global $USER;
         $params = self::validate_parameters(self::items_parameters(), ['kind' => $kind, 'courseid' => $courseid]);
-        self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        self::course($params['courseid'], 'local/tekoclasstools:use');
         if (!local_shared::on()) {
             return ['items' => []];
         }
@@ -117,9 +117,9 @@ class shared extends api {
             self::save_parameters(),
             ['kind' => $kind, 'courseid' => $courseid, 'name' => $name, 'data' => $data, 'id' => $id]
         );
-        self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        self::course($params['courseid'], 'local/tekoclasstools:use');
         if (!local_shared::on()) {
-            throw new \moodle_exception('sharedoff', 'local_oksigeniaclasstools');
+            throw new \moodle_exception('sharedoff', 'local_tekoclasstools');
         }
         return ['id' => local_shared::save($params['kind'], $params['name'], $params['data'], (int) $USER->id, $params['id'])];
     }

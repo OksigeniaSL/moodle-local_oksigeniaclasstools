@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * The courses a teacher hides from «Which class?» (a dining hall or a staff room with hundreds of students is not a
  * class): only from that page and only for them; the course stays theirs, and the board opens in it as before.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class hidden {
     /** The user preference with the ids of the hidden courses, separated by commas. */
-    const PREF = 'local_oksigeniaclasstools_hidden';
+    const PREF = 'local_tekoclasstools_hidden';
 
     /** Most courses kept hidden (the preference holds 1333 characters); the oldest go first. */
     const MAX = 150;

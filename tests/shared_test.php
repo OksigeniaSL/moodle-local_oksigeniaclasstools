@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools;
+namespace local_tekoclasstools;
 
 use core_external\external_api;
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\writer;
-use local_oksigeniaclasstools\external\shared as external_shared;
-use local_oksigeniaclasstools\local\shared;
-use local_oksigeniaclasstools\privacy\provider;
+use local_tekoclasstools\external\shared as external_shared;
+use local_tekoclasstools\local\shared;
+use local_tekoclasstools\privacy\provider;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -31,12 +31,12 @@ require_once(__DIR__ . '/generator_trait.php');
  * Tests for what teachers share with the school: a teacher shares, another one sees it with its author, only its author
  * changes it, its author or a manager removes it, nothing when the site turns it off, and the privacy of the author.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\external\shared
- * @covers     \local_oksigeniaclasstools\local\shared
+ * @covers     \local_tekoclasstools\external\shared
+ * @covers     \local_tekoclasstools\local\shared
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(external_shared::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(shared::class)]
@@ -128,7 +128,7 @@ final class shared_test extends \core_privacy\tests\provider_testcase {
         [$a, $ta] = $this->two_teachers();
         $this->setUser($ta);
         $this->call('save', 'lists', $a->id, 'Reading club', '{"alumnos":["Ana"]}');
-        set_config('shared', 0, 'local_oksigeniaclasstools');
+        set_config('shared', 0, 'local_tekoclasstools');
         $this->assertSame([], $this->call('items', 'lists', $a->id)['items']);
         try {
             $this->call('save', 'lists', $a->id, 'Another', '{"alumnos":["Bruno"]}');
@@ -136,7 +136,7 @@ final class shared_test extends \core_privacy\tests\provider_testcase {
         } catch (\moodle_exception $e) {
             $this->assertSame('sharedoff', $e->errorcode);
         }
-        set_config('shared', 1, 'local_oksigeniaclasstools');
+        set_config('shared', 1, 'local_tekoclasstools');
         // A student of the course cannot use the board as a teacher: no sharing, no list.
         $student = $this->getDataGenerator()->create_and_enrol($a, 'student');
         $this->setUser($student);
@@ -165,10 +165,10 @@ final class shared_test extends \core_privacy\tests\provider_testcase {
         shared::save('lists', 'Reading club', '{"alumnos":["Ana"]}', (int) $ta->id);
         $context = \context_user::instance($ta->id);
         $this->assertContainsEquals($context->id, provider::get_contexts_for_userid($ta->id)->get_contextids());
-        provider::export_user_data(new approved_contextlist($ta, 'local_oksigeniaclasstools', [$context->id]));
-        $data = writer::with_context($context)->get_data([get_string('privacy:shared', 'local_oksigeniaclasstools')]);
+        provider::export_user_data(new approved_contextlist($ta, 'local_tekoclasstools', [$context->id]));
+        $data = writer::with_context($context)->get_data([get_string('privacy:shared', 'local_tekoclasstools')]);
         $this->assertSame('Reading club', $data->items[0]->name);
-        provider::delete_data_for_user(new approved_contextlist($ta, 'local_oksigeniaclasstools', [$context->id]));
+        provider::delete_data_for_user(new approved_contextlist($ta, 'local_tekoclasstools', [$context->id]));
         $this->assertSame(0, $DB->count_records(shared::TABLE));
         // And with the user deleted.
         shared::save('locks', 'Lab door', '{"code":"1"}', (int) $ta->id);

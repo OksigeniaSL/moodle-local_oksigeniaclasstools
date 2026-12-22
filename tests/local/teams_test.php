@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -23,15 +23,15 @@ require_once(__DIR__ . '/../generator_trait.php');
 /**
  * Tests for saving the teams made on the board as course groups.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\teams
+ * @covers     \local_tekoclasstools\local\teams
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(teams::class)]
 final class teams_test extends \advanced_testcase {
-    use \local_oksigeniaclasstools\generator_trait;
+    use \local_tekoclasstools\generator_trait;
 
     public function test_teams_become_a_grouping_with_one_group_each(): void {
         global $CFG, $DB;

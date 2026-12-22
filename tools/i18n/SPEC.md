@@ -1,6 +1,6 @@
 # Moving the board's UI texts to language packs — rules for every helper
 
-Repository: /home/eraorahan/Downloads/Oksigenia/moodle-local_oksigeniaclasstools (Moodle plugin «Class tools»).
+Repository: moodle-local_tekoclasstools (Moodle plugin «Class tools»).
 The classroom board is plain JavaScript in `app/`. Today its UI texts are Spanish literals in the code. They must
 come from Moodle language packs instead, so a German or English site gets its own language.
 

@@ -58,7 +58,7 @@
     // Moodle's AJAX service without a session: the key of the remote is what the phone brings. Moodle's errors come
     // back as { error, errorcode }.
     const post = (action, extra = {}) => {
-        const methodname = 'local_oksigeniaclasstools_phone_' + action, args = { k: R.k, ...extra };
+        const methodname = 'local_tekoclasstools_phone_' + action, args = { k: R.k, ...extra };
         if ('course' in args) { args.course = Number(args.course) || 0; }
         return fetch(`${R.ajax}?info=${methodname}`, {
             method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' },

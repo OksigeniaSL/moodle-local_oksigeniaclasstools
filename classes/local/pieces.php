@@ -14,20 +14,20 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * The pieces of the board and of «Which class?» with a common name (data-sg-anchor="<screen>.<piece>"), for
  * «Sugerencias» and «No entiendo algo» of the common kit: what each one is called, where it is on the board and its
  * help. A name never changes once given: the suggestions and the helps of the site are kept under it.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pieces {
     /** @var string The plugin. */
-    private const COMPONENT = 'local_oksigeniaclasstools';
+    private const COMPONENT = 'local_tekoclasstools';
 
     /** @var string[] The tools of the board: their id there => their common name (tabs.<name>, tools.<name>). */
     public const TOOLS = [
@@ -105,7 +105,7 @@ class pieces {
     }
 
     /**
-     * The help of each named piece, as the kit reads it (local_oksigeniaclasstools_sg_ayudas()): the string of its
+     * The help of each named piece, as the kit reads it (local_tekoclasstools_sg_ayudas()): the string of its
      * help, which the kit reads in the language of whoever asks, and a title where what was rounded says other words (a
      * tool, a game, a material, a piece of «Which class?»). A button or a tab already says its name above the help.
      *
@@ -113,7 +113,7 @@ class pieces {
      */
     public static function helps(): array {
         global $CFG;
-        require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+        require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
         $out = [];
         $add = function (string $name, string $title, string $help) use (&$out): void {
             if (get_string_manager()->string_exists($help, self::COMPONENT)) {
@@ -126,13 +126,13 @@ class pieces {
         foreach (self::TOOLS as $id => $name) {
             $help = self::TOOL_HELP[$id] ?? 'app_gd_' . $id . '_what';
             $add('tabs.' . $name, '', $help);
-            $add('tools.' . $name, LOCAL_OKSIGENIACLASSTOOLS_TOOLS[$id], $help);
+            $add('tools.' . $name, LOCAL_TEKOCLASSTOOLS_TOOLS[$id], $help);
         }
         foreach (self::GAMES as $id => $name) {
-            $add('games.' . $name, LOCAL_OKSIGENIACLASSTOOLS_GAMES[$id], 'app_gd_' . $id . '_what');
+            $add('games.' . $name, LOCAL_TEKOCLASSTOOLS_GAMES[$id], 'app_gd_' . $id . '_what');
         }
         foreach (self::MATERIALS as $id => $name) {
-            $add('materials.' . $name, LOCAL_OKSIGENIACLASSTOOLS_MATERIALS[$id], 'app_gd_' . $id . '_what');
+            $add('materials.' . $name, LOCAL_TEKOCLASSTOOLS_MATERIALS[$id], 'app_gd_' . $id . '_what');
         }
         foreach (self::CHOOSE as $name => [$title, $help]) {
             $add($name, $title, $help);

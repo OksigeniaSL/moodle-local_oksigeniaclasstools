@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Tests for the questions of the Moodle question bank that a quiz on the board can use.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\bank
+ * @covers     \local_tekoclasstools\local\bank
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(bank::class)]
 final class bank_test extends \advanced_testcase {

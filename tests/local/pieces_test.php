@@ -14,33 +14,33 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
 
 /**
  * Tests for the named pieces of the board and of «Which class?», and their help.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\pieces
- * @covers     ::local_oksigeniaclasstools_sg_ayudas
+ * @covers     \local_tekoclasstools\local\pieces
+ * @covers     ::local_tekoclasstools_sg_ayudas
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(pieces::class)]
-#[\PHPUnit\Framework\Attributes\CoversFunction('local_oksigeniaclasstools_sg_ayudas')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('local_tekoclasstools_sg_ayudas')]
 final class pieces_test extends \advanced_testcase {
     /**
      * Every tool, game and material of the board has a common name, so a new one is not left without it.
      */
     public function test_every_tool_game_and_material_has_a_name(): void {
-        $this->assertSame(array_keys(LOCAL_OKSIGENIACLASSTOOLS_TOOLS), array_keys(pieces::TOOLS));
-        $this->assertEqualsCanonicalizing(array_keys(LOCAL_OKSIGENIACLASSTOOLS_GAMES), array_keys(pieces::GAMES));
-        $this->assertEqualsCanonicalizing(array_keys(LOCAL_OKSIGENIACLASSTOOLS_MATERIALS), array_keys(pieces::MATERIALS));
+        $this->assertSame(array_keys(LOCAL_TEKOCLASSTOOLS_TOOLS), array_keys(pieces::TOOLS));
+        $this->assertEqualsCanonicalizing(array_keys(LOCAL_TEKOCLASSTOOLS_GAMES), array_keys(pieces::GAMES));
+        $this->assertEqualsCanonicalizing(array_keys(LOCAL_TEKOCLASSTOOLS_MATERIALS), array_keys(pieces::MATERIALS));
     }
 
     /**
@@ -68,7 +68,7 @@ final class pieces_test extends \advanced_testcase {
                 $this->assertNotSame('', trim($helps[$name]['titulo']), $name);
             }
             foreach (['en', 'es'] as $lang) {
-                $text = get_string_manager()->get_string($helps[$name]['cadena'], 'local_oksigeniaclasstools', null, $lang);
+                $text = get_string_manager()->get_string($helps[$name]['cadena'], 'local_tekoclasstools', null, $lang);
                 $this->assertNotSame('', trim($text), $name . ' (' . $lang . ')');
             }
         }
@@ -79,12 +79,12 @@ final class pieces_test extends \advanced_testcase {
      */
     public function test_the_kit_reads_the_help(): void {
         $this->resetAfterTest();
-        $this->assertSame(pieces::helps(), local_oksigeniaclasstools_sg_ayudas());
-        $this->assertSame(pieces::helps(), notes::tool_helps('local_oksigeniaclasstools'));
-        $help = notes::help('local_oksigeniaclasstools', 'tools.picker');
-        $this->assertSame(get_string('app_tab_picker', 'local_oksigeniaclasstools'), $help['title']);
-        $this->assertSame(get_string('app_gd_quien_what', 'local_oksigeniaclasstools'), $help['text']);
-        $this->assertNull(notes::help('local_oksigeniaclasstools', 'tools.nothing'));
+        $this->assertSame(pieces::helps(), local_tekoclasstools_sg_ayudas());
+        $this->assertSame(pieces::helps(), notes::tool_helps('local_tekoclasstools'));
+        $help = notes::help('local_tekoclasstools', 'tools.picker');
+        $this->assertSame(get_string('app_tab_picker', 'local_tekoclasstools'), $help['title']);
+        $this->assertSame(get_string('app_gd_quien_what', 'local_tekoclasstools'), $help['text']);
+        $this->assertNull(notes::help('local_tekoclasstools', 'tools.nothing'));
     }
 
     /**
@@ -93,7 +93,7 @@ final class pieces_test extends \advanced_testcase {
      */
     public function test_the_named_pieces_are_on_the_pages(): void {
         global $CFG;
-        $dir = $CFG->dirroot . '/local/oksigeniaclasstools';
+        $dir = $CFG->dirroot . '/local/tekoclasstools';
         $board = file_get_contents($dir . '/app/index.html') . file_get_contents($dir . '/app/app.js');
         foreach (array_keys(pieces::BAR) as $id) {
             $this->assertMatchesRegularExpression('/id(="| = \')' . preg_quote($id, '/') . '["\']/', $board, $id);

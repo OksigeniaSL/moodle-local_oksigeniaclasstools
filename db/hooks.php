@@ -18,7 +18,7 @@
  * Hook callbacks: links in the course bar and in the main menu (only for teachers), and the notice of a live session
  * for students.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,14 +28,14 @@ defined('MOODLE_INTERNAL') || die();
 $callbacks = [
     [
         'hook' => \core\hook\navigation\secondary_extend::class,
-        'callback' => \local_oksigeniaclasstools\hook_callbacks::class . '::secondary_extend',
+        'callback' => \local_tekoclasstools\hook_callbacks::class . '::secondary_extend',
     ],
     [
         'hook' => \core\hook\navigation\primary_extend::class,
-        'callback' => \local_oksigeniaclasstools\hook_callbacks::class . '::primary_extend',
+        'callback' => \local_tekoclasstools\hook_callbacks::class . '::primary_extend',
     ],
     [
         'hook' => \core\hook\output\before_standard_top_of_body_html_generation::class,
-        'callback' => \local_oksigeniaclasstools\hook_callbacks::class . '::before_standard_top_of_body_html',
+        'callback' => \local_tekoclasstools\hook_callbacks::class . '::before_standard_top_of_body_html',
     ],
 ];

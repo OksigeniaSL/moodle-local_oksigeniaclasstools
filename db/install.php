@@ -17,17 +17,19 @@
 /**
  * After installing: the user tour that shows teachers where the classroom tools are.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /**
- * Adds the tour.
+ * Takes the data of the plugin under its old name (local_oksigeniaclasstools, until its version 1.6.1), if the site has
+ * it, and adds the tour if it is not there.
  *
  * @return bool
  */
-function xmldb_local_oksigeniaclasstools_install() {
-    \local_oksigeniaclasstools\local\tour::install();
+function xmldb_local_tekoclasstools_install() {
+    \local_tekoclasstools\local\from_old_name::run(__DIR__ . '/install.xml');
+    \local_tekoclasstools\local\tour::install();
     return true;
 }

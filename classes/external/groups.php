@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
@@ -24,7 +24,7 @@ use core_external\external_value;
 /**
  * The teams made on the board, saved as groups of the course (only when the teacher asks).
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -55,22 +55,22 @@ class groups extends api {
      */
     public static function save(int $courseid, string $listname, array $teams): array {
         global $CFG;
-        require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+        require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
         $params = self::validate_parameters(self::save_parameters(), [
             'courseid' => $courseid, 'listname' => $listname, 'teams' => $teams,
         ]);
         [$course, $context] = self::course(
             $params['courseid'],
-            'local/oksigeniaclasstools:use',
+            'local/tekoclasstools:use',
             'moodle/course:managegroups'
         );
         $teams = $params['teams'];
-        $visible = local_oksigeniaclasstools_visible_userids($course, $context);
+        $visible = local_tekoclasstools_visible_userids($course, $context);
         if ($visible !== null) {
             $teams = array_map(fn($team) => array_values(array_intersect(array_map('intval', $team), $visible)), $teams);
         }
         $listname = trim(clean_param($params['listname'], PARAM_TEXT));
-        $grouping = \local_oksigeniaclasstools\local\teams::save_as_groups($course, $listname, $teams);
+        $grouping = \local_tekoclasstools\local\teams::save_as_groups($course, $listname, $teams);
         return [
             'ok' => true,
             'grouping' => $grouping->name,

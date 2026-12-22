@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Spanish strings for local_oksigeniaclasstools.
+ * Spanish strings for local_tekoclasstools.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -3595,7 +3595,7 @@ $string['help_choose_hide'] = 'Quita este curso de tu lista, solo para ti. «Mos
 $string['help_choose_remote'] = 'Un código para el móvil: escanéalo una vez y manejas desde él la pizarra que abras, sin entrar en el aula virtual.';
 $string['help_choose_stages'] = 'Deja a la vista solo los cursos de una etapa.';
 $string['help_games'] = 'Juegos para toda la clase en la pizarra: elige uno en la fila de arriba y, en «Ajustes», cómo se juega y con qué palabras.';
-$string['help_guide_url'] = 'https://github.com/aguatacuperche/moodle-local_oksigeniaclasstools/blob/main/README.es.md';
+$string['help_guide_url'] = 'https://github.com/aguatacuperche/moodle-local_tekoclasstools/blob/main/README.es.md';
 $string['help_materials'] = 'Material manipulativo en la pizarra: regletas, tangram, recta numérica, balanza y más. Elige uno en la fila de arriba y muévelo con el dedo.';
 $string['help_qr'] = 'Escribe o pega un enlace y sale su código en grande, para que la clase lo abra con el móvil o la tableta. Puedes cambiarle el color y ponerle un logo.';
 $string['help_stopwatch'] = 'Cuenta el tiempo hacia arriba, para medir cuánto se tarda en algo.';
@@ -3691,11 +3691,7 @@ $string['notes:todev'] = 'Pasar a desarrollo';
 $string['notes:undo'] = 'Deshacer';
 $string['notes:you'] = 'tú';
 $string['notes:youranswer'] = 'Tu respuesta';
-$string['oksigeniaclasstools:generate'] = 'Pedir ejercicios a la IA del sitio para los juegos de las herramientas de clase';
-$string['oksigeniaclasstools:manageshared'] = 'Quitar lo que los profesores comparten con el centro';
-$string['oksigeniaclasstools:proposals'] = 'Leer y cerrar las propuestas de mejora';
-$string['oksigeniaclasstools:propose'] = 'Proponer una mejora de una herramienta';
-$string['oksigeniaclasstools:use'] = 'Usar las herramientas de clase con los alumnos del curso';
+$string['oldnametooold'] = 'Este sitio tiene el plugin con su nombre anterior ({$a}) en una versión anterior a la 1.5.0. Actualiza primero ese a su última versión y después instala este: se trae sus datos solo.';
 $string['pluginname'] = 'Herramientas de clase (Classtools)';
 $string['privacy:hidden'] = 'Cursos ocultos en «¿Con qué clase?» (sus números): {$a}';
 $string['privacy:learnt'] = 'Cromos aprendidos';
@@ -3980,7 +3976,7 @@ $string['sala_weeks_span'] = 'Cuentan los cromos ganados usando las herramientas
 $string['sala_you'] = 'tú';
 $string['shared'] = 'Compartir con el centro';
 $string['shared_change'] = 'cambiar o quitar lo que ha compartido otro profesor';
-$string['shared_desc'] = 'Los profesores pueden compartir sus listas de clase pegadas a mano, sus ruedas de letras y sus candados con todos los profesores del sitio, que los ven en las mismas listas que los suyos y pueden usarlos o copiarlos para cambiarlos. Cada autor puede dejar de compartir lo suyo, y los gestores pueden quitar cualquiera (capacidad local/oksigeniaclasstools:manageshared).';
+$string['shared_desc'] = 'Los profesores pueden compartir sus listas de clase pegadas a mano, sus ruedas de letras y sus candados con todos los profesores del sitio, que los ven en las mismas listas que los suyos y pueden usarlos o copiarlos para cambiarlos. Cada autor puede dejar de compartir lo suyo, y los gestores pueden quitar cualquiera (capacidad local/tekoclasstools:manageshared).';
 $string['sharedoff'] = 'En este sitio no se comparte con el centro.';
 $string['show_games'] = 'Juegos';
 $string['show_games_desc'] = 'Los juegos de la pestaña Juegos en este sitio.';
@@ -3996,6 +3992,11 @@ $string['students_desc'] = 'Los alumnos tienen en cada curso un enlace a la pant
 $string['task:proposalround'] = 'Sugerencias: lo que va a quienes hacen las herramientas y el resumen de las ideas del día';
 $string['taskpurgepicks'] = 'Borrar los turnos antiguos';
 $string['teamname'] = 'Equipo {$a->n} · {$a->list} · {$a->when}';
+$string['tekoclasstools:generate'] = 'Pedir ejercicios a la IA del sitio para los juegos de las herramientas de clase';
+$string['tekoclasstools:manageshared'] = 'Quitar lo que los profesores comparten con el centro';
+$string['tekoclasstools:proposals'] = 'Leer y cerrar las propuestas de mejora';
+$string['tekoclasstools:propose'] = 'Proponer una mejora de una herramienta';
+$string['tekoclasstools:use'] = 'Usar las herramientas de clase con los alumnos del curso';
 $string['tourdescription'] = 'Enseña a los profesores dónde están las herramientas de clase.';
 $string['tourname'] = 'Herramientas de clase';
 $string['tourstep1content'] = '<p>Para la pantalla de clase, con los alumnos de este curso y sus fotos: ¿a quién le toca?, grupos al azar, marcador, juegos para toda la clase, regletas y tangram, semáforo de ruido, temporizador y más.</p>';
@@ -4004,7 +4005,7 @@ $string['tourstep2content'] = '<p>Desde cualquier página, para abrirlas en cual
 $string['tourstep2title'] = 'También en el menú de arriba';
 $string['tourstep3content'] = '<p>Ábrelas a pantalla completa: todo funciona con el dedo. El marcador, tus ruedas de letras y tus candados te siguen a cualquier ordenador.</p>';
 $string['tourstep3title'] = 'En la pizarra digital';
-$string['tourstep4content'] = '<p><a href="../local/oksigeniaclasstools/help.php" target="_blank">Lee la guía</a> (o la de tu centro) para ver qué hace cada herramienta.</p>';
+$string['tourstep4content'] = '<p><a href="../local/tekoclasstools/help.php" target="_blank">Lee la guía</a> (o la de tu centro) para ver qué hace cada herramienta.</p>';
 $string['tourstep4title'] = 'Una guía para verlo todo';
 $string['usage'] = 'Uso de las pizarras';
 $string['usage_allcourses'] = 'Todos los cursos';

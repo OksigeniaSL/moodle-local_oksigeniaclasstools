@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Tests for the teacher's fixed remote: its key, turning it off, a new address, and the orders for the open boards.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\remote
+ * @covers     \local_tekoclasstools\local\remote
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(remote::class)]
 final class remote_test extends \advanced_testcase {
@@ -120,7 +120,7 @@ final class remote_test extends \advanced_testcase {
             $row = remote::get((int) $teacher->id);
             $state = json_decode($row->state, true);
             $state['last'] = 0;
-            $DB->set_field('local_oksigeniaclasstools_remote', 'state', json_encode($state), ['id' => $row->id]);
+            $DB->set_field('local_tekoclasstools_remote', 'state', json_encode($state), ['id' => $row->id]);
             return remote::command(remote::get((int) $teacher->id), $cmd, (int) $here->id);
         };
         foreach (['curtain', 'reveal', 'relay', 'live', 'course_' . $other->id] as $cmd) {
@@ -174,24 +174,24 @@ final class remote_test extends \advanced_testcase {
         global $DB;
         $this->resetAfterTest();
         $teacher = $this->getDataGenerator()->create_user();
-        set_config('remoteoff', 1, 'local_oksigeniaclasstools');
+        set_config('remoteoff', 1, 'local_tekoclasstools');
         $row = remote::set_enabled((int) $teacher->id, true);
         $this->assertTrue(remote::status((int) $teacher->id)['on']);
         // An order from the phone half an hour ago keeps it on; two hours without one turn it off.
         $state = json_decode($row->state, true);
         $state['since'] = time() - 2 * HOURSECS;
         $state['last'] = (time() - 1800) * 1000;
-        $DB->set_field('local_oksigeniaclasstools_remote', 'state', json_encode($state), ['id' => $row->id]);
+        $DB->set_field('local_tekoclasstools_remote', 'state', json_encode($state), ['id' => $row->id]);
         $this->assertNotNull(remote::by_token($row->token));
         $state['last'] = 0;
-        $DB->set_field('local_oksigeniaclasstools_remote', 'state', json_encode($state), ['id' => $row->id]);
+        $DB->set_field('local_tekoclasstools_remote', 'state', json_encode($state), ['id' => $row->id]);
         $this->assertNull(remote::by_token($row->token));
         $this->assertFalse(remote::status((int) $teacher->id)['on']);
         // Turned on again, it counts from then; with «never» it stays on.
         remote::set_enabled((int) $teacher->id, true);
         $this->assertTrue(remote::status((int) $teacher->id)['on']);
-        set_config('remoteoff', 0, 'local_oksigeniaclasstools');
-        $DB->set_field('local_oksigeniaclasstools_remote', 'state', json_encode(['since' => 1]), ['userid' => $teacher->id]);
+        set_config('remoteoff', 0, 'local_tekoclasstools');
+        $DB->set_field('local_tekoclasstools_remote', 'state', json_encode(['since' => 1]), ['userid' => $teacher->id]);
         $this->assertTrue(remote::status((int) $teacher->id)['on']);
     }
 
@@ -200,9 +200,9 @@ final class remote_test extends \advanced_testcase {
         $teacher = $this->getDataGenerator()->create_user();
         remote::set_enabled((int) $teacher->id, true);
         $context = \context_user::instance($teacher->id);
-        $contexts = \local_oksigeniaclasstools\privacy\provider::get_contexts_for_userid((int) $teacher->id)->get_contextids();
+        $contexts = \local_tekoclasstools\privacy\provider::get_contexts_for_userid((int) $teacher->id)->get_contextids();
         $this->assertContains((int) $context->id, array_map('intval', $contexts));
-        \local_oksigeniaclasstools\privacy\provider::delete_data_for_all_users_in_context($context);
+        \local_tekoclasstools\privacy\provider::delete_data_for_all_users_in_context($context);
         $this->assertNull(remote::get((int) $teacher->id));
     }
 }

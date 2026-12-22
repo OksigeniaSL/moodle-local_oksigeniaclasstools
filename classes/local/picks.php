@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Picks of the name picker: each time a student is picked, for fair picking and participation.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -39,7 +39,7 @@ class picks {
         if (!is_enrolled($context, $userid, 'moodle/course:isincompletionreports', true)) {
             throw new \moodle_exception('invaliduser');
         }
-        return $DB->insert_record('local_oksigeniaclasstools_picks', (object) [
+        return $DB->insert_record('local_tekoclasstools_picks', (object) [
             'courseid' => $courseid,
             'userid' => $userid,
             'teacherid' => $teacherid,
@@ -57,7 +57,7 @@ class picks {
     public static function counts(int $courseid, int $days): array {
         global $DB;
         return array_map('intval', $DB->get_records_sql_menu('SELECT userid, COUNT(1)
-                                                                FROM {local_oksigeniaclasstools_picks}
+                                                                FROM {local_tekoclasstools_picks}
                                                                WHERE courseid = ? AND timecreated > ?
                                                             GROUP BY userid', [$courseid, time() - $days * DAYSECS]));
     }

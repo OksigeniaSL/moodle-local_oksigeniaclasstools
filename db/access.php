@@ -18,7 +18,7 @@
  * Capabilities: whoever teaches a course can open the tools with its students (names and photos), and ask the AI
  * of the site for exercises.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,7 +26,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
-    'local/oksigeniaclasstools:use' => [
+    'local/tekoclasstools:use' => [
+        'clonepermissionsfrom' => 'local/oksigeniaclasstools:use',
         'riskbitmask' => RISK_PERSONAL,
         'captype' => 'write',
         'contextlevel' => CONTEXT_COURSE,
@@ -37,7 +38,8 @@ $capabilities = [
         ],
     ],
     // Deleting any class list, letter wheel or lock a teacher shared with the school (each author can delete theirs).
-    'local/oksigeniaclasstools:manageshared' => [
+    'local/tekoclasstools:manageshared' => [
+        'clonepermissionsfrom' => 'local/oksigeniaclasstools:manageshared',
         'riskbitmask' => RISK_DATALOSS,
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
@@ -46,7 +48,8 @@ $capabilities = [
         ],
     ],
     // Asking the AI of the site for exercises (Moodle 4.5 and later, when the site has a provider).
-    'local/oksigeniaclasstools:generate' => [
+    'local/tekoclasstools:generate' => [
+        'clonepermissionsfrom' => 'local/oksigeniaclasstools:generate',
         'captype' => 'write',
         'contextlevel' => CONTEXT_COURSE,
         'archetypes' => [
@@ -56,13 +59,15 @@ $capabilities = [
         ],
     ],
     // Propose an improvement of a tool, with a picture of its screen: where a tool shows the button, to every account.
-    'local/oksigeniaclasstools:propose' => [
+    'local/tekoclasstools:propose' => [
+        'clonepermissionsfrom' => 'local/oksigeniaclasstools:propose',
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => ['user' => CAP_ALLOW],
     ],
     // Read the proposals and close them, besides the people chosen to receive them.
-    'local/oksigeniaclasstools:proposals' => [
+    'local/tekoclasstools:proposals' => [
+        'clonepermissionsfrom' => 'local/oksigeniaclasstools:proposals',
         'riskbitmask' => RISK_PERSONAL,
         'captype' => 'read',
         'contextlevel' => CONTEXT_SYSTEM,

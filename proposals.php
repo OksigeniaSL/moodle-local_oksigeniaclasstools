@@ -21,19 +21,19 @@
  * work first, then the ideas, each with its picture and its marks, who, when and where; and three ways out, saved as
  * they are made: done in a version, not and why, or to the developers. «Deshacer» while the person has not heard it.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../config.php');
 
-use local_oksigeniaclasstools\local\notes;
-use local_oksigeniaclasstools\local\proposals;
+use local_tekoclasstools\local\notes;
+use local_tekoclasstools\local\proposals;
 
 require_login();
-$component = 'local_oksigeniaclasstools';
-$capability = 'local/oksigeniaclasstools:proposals';
+$component = 'local_tekoclasstools';
+$capability = 'local/tekoclasstools:proposals';
 // What this person reads: all of it, or the scopes they look after (a centre of a site that several share, say).
 $scopes = proposals::scopes((int)$USER->id);
 // A scope with nothing yet is not among them: the tool links here with ?scope= for its people.
@@ -59,7 +59,7 @@ $readable = function (array $ids) use ($DB, $only, $onlyparams): array {
 };
 $tab = optional_param('tab', 'new', PARAM_ALPHA);
 $tab = in_array($tab, ['new', 'doubts', 'away', 'done'], true) ? $tab : 'new';
-$baseurl = new moodle_url('/local/oksigeniaclasstools/proposals.php', $tab === 'new' ? [] : ['tab' => $tab]);
+$baseurl = new moodle_url('/local/tekoclasstools/proposals.php', $tab === 'new' ? [] : ['tab' => $tab]);
 
 // The doubts of a piece answered, passed to the developers, or notes without a place taken away: a whole form, then the tab.
 $action = optional_param('action', '', PARAM_ALPHA);
@@ -74,7 +74,7 @@ if (in_array($action, ['answer', 'undoanswer', 'forwarddoubts', 'removenotes'], 
         $text = optional_param('text', '', PARAM_TEXT);
         $noteid = notes::answer($ids, $text, $reach !== 'only', $reach === 'help', (int)$USER->id);
         $back = ['tab' => 'doubts', 'answered' => $noteid];
-        redirect(new moodle_url('/local/oksigeniaclasstools/proposals.php', $back, 'sello'));
+        redirect(new moodle_url('/local/tekoclasstools/proposals.php', $back, 'sello'));
     } else if ($action === 'undoanswer') {
         $noteid = required_param('noteid', PARAM_INT);
         $note = $DB->get_record(notes::TABLE, ['id' => $noteid]);
@@ -92,7 +92,7 @@ if (in_array($action, ['answer', 'undoanswer', 'forwarddoubts', 'removenotes'], 
         });
         notes::remove($mine);
     }
-    redirect(new moodle_url('/local/oksigeniaclasstools/proposals.php', ['tab' => 'doubts']));
+    redirect(new moodle_url('/local/tekoclasstools/proposals.php', ['tab' => 'doubts']));
 }
 
 // A gesture on a card: saved at once; by the page's script, the card comes back as it is now.
@@ -117,7 +117,7 @@ if ($action !== '' && confirm_sesskey()) {
         $record = $DB->get_record(proposals::TABLE, ['id' => $id], '*', MUST_EXIST);
         $PAGE->set_context(context_system::instance());
         header('Content-Type: application/json; charset=utf-8');
-        $html = $OUTPUT->render_from_template('local_oksigeniaclasstools/proposal_card', proposals::card($record, time()));
+        $html = $OUTPUT->render_from_template('local_tekoclasstools/proposal_card', proposals::card($record, time()));
         echo json_encode(['ok' => $ok, 'late' => !$ok && $action === 'undo' ? get_string('proposals:late', $component) : '',
             'html' => $html]);
         die();
@@ -143,7 +143,7 @@ $placeless = notes::placeless($now, $scopes);
 $counts['doubts'] += count($placeless);
 $tabs = [];
 // Without a receiver, nothing can be away: its tab only while something passed before is still there.
-$canforward = \local_oksigeniaclasstools\local\proposal_receiver::on();
+$canforward = \local_tekoclasstools\local\proposal_receiver::on();
 foreach (['new', 'doubts', 'away', 'done'] as $status) {
     if ($status === 'away' && !$canforward && !$counts['away']) {
         continue;
@@ -151,7 +151,7 @@ foreach (['new', 'doubts', 'away', 'done'] as $status) {
     $label = $status === 'away' ? proposals::away_text('proposals:tab:away') : get_string('proposals:tab:' . $status, $component);
     $tabs[] = ['label' => $label, 'count' => $counts[$status],
         'url' => (new moodle_url(
-            '/local/oksigeniaclasstools/proposals.php',
+            '/local/tekoclasstools/proposals.php',
             $status === 'new' ? [] : ['tab' => $status]
         ))->out(false),
         'current' => $status === $tab];
@@ -183,7 +183,7 @@ foreach (['issue' => 'fallo', 'idea' => 'idea'] as $kind => $class) {
 // The piece on this page too, and the script of the gestures.
 $PAGE->add_header_action(proposals::button($component, get_string('proposals:title', $component)));
 $version = ['v' => get_config($component, 'version')];
-$PAGE->requires->js(new moodle_url('/local/oksigeniaclasstools/proposal/recibe.js', $version));
+$PAGE->requires->js(new moodle_url('/local/tekoclasstools/proposal/recibe.js', $version));
 echo $OUTPUT->header();
 $doubts = [];
 $lost = [];
@@ -242,7 +242,7 @@ if ($tab === 'doubts') {
         ];
     }
 }
-echo $OUTPUT->render_from_template('local_oksigeniaclasstools/proposals', [
+echo $OUTPUT->render_from_template('local_tekoclasstools/proposals', [
     'lead' => get_string('proposals:lead', $component),
     'tabs' => $tabs,
     'groups' => $groups,

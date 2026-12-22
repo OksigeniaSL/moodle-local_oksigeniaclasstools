@@ -14,13 +14,13 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\task;
+namespace local_tekoclasstools\task;
 
 /**
  * Deletes the picks that no longer count (older than the days counted for fair picking) and the live sessions of the
  * day before.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -31,7 +31,7 @@ class purge_picks extends \core\task\scheduled_task {
      * @return string
      */
     public function get_name(): string {
-        return get_string('taskpurgepicks', 'local_oksigeniaclasstools');
+        return get_string('taskpurgepicks', 'local_tekoclasstools');
     }
 
     /**
@@ -39,9 +39,9 @@ class purge_picks extends \core\task\scheduled_task {
      */
     public function execute(): void {
         global $DB;
-        $days = max(1, (int) (get_config('local_oksigeniaclasstools', 'days') ?: 90));
-        $DB->delete_records_select('local_oksigeniaclasstools_picks', 'timecreated < ?', [time() - $days * DAYSECS]);
+        $days = max(1, (int) (get_config('local_tekoclasstools', 'days') ?: 90));
+        $DB->delete_records_select('local_tekoclasstools_picks', 'timecreated < ?', [time() - $days * DAYSECS]);
         // Live sessions are for the lesson: a day later they go, with their answers.
-        \local_oksigeniaclasstools\local\live::cleanup();
+        \local_tekoclasstools\local\live::cleanup();
     }
 }

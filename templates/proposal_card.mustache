@@ -16,7 +16,7 @@
 }}
 {{! Copied from Marandu by kit/proponer: do not edit it here. }}
 {{!
-    @template local_oksigeniaclasstools/proposal_card
+    @template local_tekoclasstools/proposal_card
     @copyright  2026 Eraorahan
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
@@ -39,7 +39,7 @@
         "when": "hoy a las 10:42", "where": "Meals, «Menú de la semana»", "url": "https://example.com/menu",
         "meta": "Luis Medina, hoy a las 10:42, en Meals, «Menú de la semana».",
         "extra": "Meals 0.116.2, Chrome 131 en Windows", "marked": "Marcó «Guardar cambios»", "image": "", "portrait": false,
-        "formurl": "https://example.com/local/oksigeniaclasstools/proposals.php", "sesskey": "abc",
+        "formurl": "https://example.com/local/tekoclasstools/proposals.php", "sesskey": "abc",
         "open": {"release": "0.116.2", "donelabel": "Arreglado, en la versión", "whyhint": "Se guarda al pulsar Intro.",
             "remote": "", "canforward": true, "forwardlabel": "Pasar a desarrollo"},
         "seal": false
@@ -48,15 +48,15 @@
 <article class="sg-tarjeta sg-t-{{kind}}" id="p{{id}}" data-sg-card="{{id}}">
     {{#image}}
     <div class="{{#portrait}}sg-marco-mini{{/portrait}}">
-        <button type="button" class="sg-ver-captura" data-sg-zoom="{{image}}" aria-label="{{#str}} proposals:bigger, local_oksigeniaclasstools {{/str}}"><img src="{{image}}" alt="" loading="lazy"></button>
+        <button type="button" class="sg-ver-captura" data-sg-zoom="{{image}}" aria-label="{{#str}} proposals:bigger, local_tekoclasstools {{/str}}"><img src="{{image}}" alt="" loading="lazy"></button>
     </div>
     {{/image}}
     {{^image}}
-    <div class="sg-sin-img">{{#str}} proposals:nopicture, local_oksigeniaclasstools {{/str}}</div>
+    <div class="sg-sin-img">{{#str}} proposals:nopicture, local_tekoclasstools {{/str}}</div>
     {{/image}}
     <div>
         <p class="sg-dice">{{text}}</p>
-        <p class="sg-meta">{{meta}}{{#url}} <a href="{{url}}">{{#str}} proposals:open, local_oksigeniaclasstools {{/str}}</a>{{/url}}</p>
+        <p class="sg-meta">{{meta}}{{#url}} <a href="{{url}}">{{#str}} proposals:open, local_tekoclasstools {{/str}}</a>{{/url}}</p>
         {{#marked}}<p class="sg-meta sg-marco">{{marked}}</p>{{/marked}}
         {{#extra}}<p class="sg-meta">{{extra}}</p>{{/extra}}
     </div>
@@ -68,9 +68,9 @@
                 <input type="hidden" name="id" value="{{id}}">
                 <input type="hidden" name="action" value="done">
                 <button type="submit" class="sg-enlace-salida"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5 9.5-10"/></svg>{{donelabel}}</button>
-                <input type="text" name="release" value="{{release}}" class="sg-version" maxlength="50" aria-label="{{#str}} proposals:version, local_oksigeniaclasstools {{/str}}">
+                <input type="text" name="release" value="{{release}}" class="sg-version" maxlength="50" aria-label="{{#str}} proposals:version, local_tekoclasstools {{/str}}">
             </form>
-            <button type="button" class="sg-salida" data-sg-why="{{id}}" aria-expanded="false" aria-controls="sg-porque-{{id}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>{{#str}} proposals:no, local_oksigeniaclasstools {{/str}}</button>
+            <button type="button" class="sg-salida" data-sg-why="{{id}}" aria-expanded="false" aria-controls="sg-porque-{{id}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/></svg>{{#str}} proposals:no, local_tekoclasstools {{/str}}</button>
             {{#canforward}}
             <form method="post" action="{{formurl}}" data-sg-form>
                 <input type="hidden" name="sesskey" value="{{sesskey}}">
@@ -84,10 +84,10 @@
             <input type="hidden" name="sesskey" value="{{sesskey}}">
             <input type="hidden" name="id" value="{{id}}">
             <input type="hidden" name="action" value="no">
-            <label for="sg-por-{{id}}">{{#str}} proposals:why, local_oksigeniaclasstools {{/str}}</label>
+            <label for="sg-por-{{id}}">{{#str}} proposals:why, local_tekoclasstools {{/str}}</label>
             <textarea id="sg-por-{{id}}" name="reason" rows="2" maxlength="4000" required data-sg-enter></textarea>
             <small>{{whyhint}}</small>
-            <button type="submit" class="sg-oculto">{{#str}} proposals:save, local_oksigeniaclasstools {{/str}}</button>
+            <button type="submit" class="sg-oculto">{{#str}} proposals:save, local_tekoclasstools {{/str}}</button>
         </form>
         {{/open}}
         {{#seal}}
@@ -99,7 +99,7 @@
                 <input type="hidden" name="sesskey" value="{{sesskey}}">
                 <input type="hidden" name="id" value="{{id}}">
                 <input type="hidden" name="action" value="undo">
-                <button type="submit" class="sg-enlace">{{#str}} proposals:undo, local_oksigeniaclasstools {{/str}}</button>
+                <button type="submit" class="sg-enlace">{{#str}} proposals:undo, local_tekoclasstools {{/str}}</button>
             </form>
             {{/undo}}
         </div>

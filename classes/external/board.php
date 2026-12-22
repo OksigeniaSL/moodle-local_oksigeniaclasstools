@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
@@ -23,7 +23,7 @@ use core_external\external_value;
 /**
  * A page of the drawing board, shared with a class: saved in the course and notified to its students.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -59,11 +59,11 @@ class board extends api {
         ]);
         [$course] = self::course(
             $params['courseid'],
-            'local/oksigeniaclasstools:use',
+            'local/tekoclasstools:use',
             'moodle/course:manageactivities'
         );
         $png = base64_decode(preg_replace('#^data:image/png;base64,#', '', $params['image']), true);
-        $result = \local_oksigeniaclasstools\local\boards::share(
+        $result = \local_tekoclasstools\local\boards::share(
             $course,
             $params['listid'],
             clean_param($params['name'], PARAM_TEXT),

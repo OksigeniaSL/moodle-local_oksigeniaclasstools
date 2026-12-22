@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
@@ -24,7 +24,7 @@ use core_external\external_value;
 /**
  * What a board in a course has been used for since it last sent it, for the report «Use of the boards».
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -54,18 +54,18 @@ class tally extends api {
      */
     public static function add(int $courseid, array $items): array {
         global $CFG;
-        require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+        require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
         $params = self::validate_parameters(self::add_parameters(), ['courseid' => $courseid, 'items' => $items]);
         [$course, $context] = self::course($params['courseid']);
-        $who = local_oksigeniaclasstools_mode($context);
+        $who = local_tekoclasstools_mode($context);
         if (!$who) {
-            require_capability('local/oksigeniaclasstools:use', $context);
+            require_capability('local/tekoclasstools:use', $context);
         }
         $counts = [];
         foreach ($params['items'] as $item) {
             $counts[$item['tool']] = [$item['opens'], $item['seconds']];
         }
-        return ['added' => \local_oksigeniaclasstools\local\tally::add($course->id, $who, $counts)];
+        return ['added' => \local_tekoclasstools\local\tally::add($course->id, $who, $counts)];
     }
 
     /**

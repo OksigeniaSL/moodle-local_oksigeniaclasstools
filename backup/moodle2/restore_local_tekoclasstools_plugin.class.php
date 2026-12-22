@@ -17,7 +17,7 @@
 /**
  * What the board kept of a course, back from the course backup.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,22 +28,22 @@
  * Restored into a course that already has data of the board, nothing is lost: the use of the boards adds up, a tool
  * the teacher already keeps there keeps the newer of the two, and a sticker use of the same day counts once.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class restore_local_oksigeniaclasstools_plugin extends restore_local_plugin {
+class restore_local_tekoclasstools_plugin extends restore_local_plugin {
     /**
      * The paths of the plugin's part of the course.
      *
      * @return restore_path_element[]
      */
     protected function define_course_plugin_structure() {
-        $paths = [new restore_path_element('local_oksigeniaclasstools_tally', $this->get_pathfor('/tallies/tally'))];
+        $paths = [new restore_path_element('local_tekoclasstools_tally', $this->get_pathfor('/tallies/tally'))];
         if ($this->get_setting_value('users')) {
-            $paths[] = new restore_path_element('local_oksigeniaclasstools_state', $this->get_pathfor('/kept/state'));
-            $paths[] = new restore_path_element('local_oksigeniaclasstools_pick', $this->get_pathfor('/picks/pick'));
-            $paths[] = new restore_path_element('local_oksigeniaclasstools_use', $this->get_pathfor('/uses/use'));
+            $paths[] = new restore_path_element('local_tekoclasstools_state', $this->get_pathfor('/kept/state'));
+            $paths[] = new restore_path_element('local_tekoclasstools_pick', $this->get_pathfor('/picks/pick'));
+            $paths[] = new restore_path_element('local_tekoclasstools_use', $this->get_pathfor('/uses/use'));
         }
         return $paths;
     }
@@ -53,9 +53,9 @@ class restore_local_oksigeniaclasstools_plugin extends restore_local_plugin {
      *
      * @param array $data
      */
-    public function process_local_oksigeniaclasstools_tally($data) {
+    public function process_local_tekoclasstools_tally($data) {
         $data = (object) $data;
-        \local_oksigeniaclasstools\local\tally::add_day(
+        \local_tekoclasstools\local\tally::add_day(
             (int) $this->task->get_courseid(),
             (int) $data->day,
             (string) $data->who,
@@ -70,7 +70,7 @@ class restore_local_oksigeniaclasstools_plugin extends restore_local_plugin {
      *
      * @param array $data
      */
-    public function process_local_oksigeniaclasstools_state($data) {
+    public function process_local_tekoclasstools_state($data) {
         global $DB;
         $data = (object) $data;
         $userid = $this->get_mappingid('user', $data->userid);
@@ -83,13 +83,13 @@ class restore_local_oksigeniaclasstools_plugin extends restore_local_plugin {
             $value = $this->cards_list($value, $courseid);
         }
         $where = ['courseid' => $courseid, 'userid' => $userid, 'tool' => $data->tool];
-        $row = $DB->get_record('local_oksigeniaclasstools_state', $where);
+        $row = $DB->get_record('local_tekoclasstools_state', $where);
         if (!$row) {
-            $DB->insert_record('local_oksigeniaclasstools_state', (object) ($where + [
+            $DB->insert_record('local_tekoclasstools_state', (object) ($where + [
                 'data' => $value, 'timemodified' => (int) $data->timemodified,
             ]));
         } else if ((int) $data->timemodified > (int) $row->timemodified) {
-            $DB->update_record('local_oksigeniaclasstools_state', (object) [
+            $DB->update_record('local_tekoclasstools_state', (object) [
                 'id' => $row->id, 'data' => $value, 'timemodified' => (int) $data->timemodified,
             ]);
         }
@@ -100,14 +100,14 @@ class restore_local_oksigeniaclasstools_plugin extends restore_local_plugin {
      *
      * @param array $data
      */
-    public function process_local_oksigeniaclasstools_pick($data) {
+    public function process_local_tekoclasstools_pick($data) {
         global $DB;
         $data = (object) $data;
         $userid = $this->get_mappingid('user', $data->userid);
         if (!$userid) {
             return;
         }
-        $DB->insert_record('local_oksigeniaclasstools_picks', (object) [
+        $DB->insert_record('local_tekoclasstools_picks', (object) [
             'courseid' => (int) $this->task->get_courseid(),
             'userid' => $userid,
             'teacherid' => $data->teacherid ? (int) $this->get_mappingid('user', $data->teacherid, 0) : 0,
@@ -120,7 +120,7 @@ class restore_local_oksigeniaclasstools_plugin extends restore_local_plugin {
      *
      * @param array $data
      */
-    public function process_local_oksigeniaclasstools_use($data) {
+    public function process_local_tekoclasstools_use($data) {
         global $DB;
         $data = (object) $data;
         $userid = $this->get_mappingid('user', $data->userid);
@@ -129,8 +129,8 @@ class restore_local_oksigeniaclasstools_plugin extends restore_local_plugin {
         }
         $record = ['userid' => $userid, 'cromo' => $data->cromo, 'courseid' => (int) $this->task->get_courseid(),
             'day' => (int) $data->day];
-        if (!$DB->record_exists('local_oksigeniaclasstools_uses', $record)) {
-            $DB->insert_record('local_oksigeniaclasstools_uses', (object) ($record + [
+        if (!$DB->record_exists('local_tekoclasstools_uses', $record)) {
+            $DB->insert_record('local_tekoclasstools_uses', (object) ($record + [
                 'week' => (int) $data->week, 'timecreated' => (int) $data->timecreated,
             ]));
         }
@@ -146,7 +146,7 @@ class restore_local_oksigeniaclasstools_plugin extends restore_local_plugin {
         $results = restore_dbops::send_files_to_pool(
             $this->task->get_basepath(),
             $this->get_restoreid(),
-            'local_oksigeniaclasstools',
+            'local_tekoclasstools',
             'quizimg',
             $this->task->get_old_contextid(),
             $this->task->get_userid(),

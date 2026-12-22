@@ -14,13 +14,13 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools;
+namespace local_tekoclasstools;
 
 /**
  * The board's texts outside Moodle (app/strings.js) must match the English language pack: tools/strings.py writes
  * the file (build.sh runs it), and this test catches a pack changed without running it.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -30,11 +30,11 @@ namespace local_oksigeniaclasstools;
 final class strings_test extends \advanced_testcase {
     public function test_strings_js_matches_the_english_pack(): void {
         global $CFG;
-        $js = file_get_contents($CFG->dirroot . '/local/oksigeniaclasstools/app/strings.js');
+        $js = file_get_contents($CFG->dirroot . '/local/tekoclasstools/app/strings.js');
         $this->assertSame(1, preg_match('/window\.CLASSTOOLS_STR = (\{.*\});\s*$/s', $js, $m));
         $file = json_decode($m[1], true);
         $pack = [];
-        foreach (get_string_manager()->load_component_strings('local_oksigeniaclasstools', 'en') as $key => $text) {
+        foreach (get_string_manager()->load_component_strings('local_tekoclasstools', 'en') as $key => $text) {
             if (strpos($key, 'app_') === 0) {
                 $pack[substr($key, 4)] = $text;
             }

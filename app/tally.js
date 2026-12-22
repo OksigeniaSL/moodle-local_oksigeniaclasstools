@@ -55,7 +55,7 @@
         Object.keys(pending).forEach((k) => { delete pending[k]; });
         if (!items.length) { return; }
         // The web service tally_add, through Moodle's AJAX service, as a beacon (it also goes when the page closes).
-        const methodname = 'local_oksigeniaclasstools_tally_add';
+        const methodname = 'local_tekoclasstools_tally_add';
         const url = `${AULA.ajax}?sesskey=${encodeURIComponent(AULA.sesskey || '')}&info=${methodname}`;
         const args = { courseid: AULA.courseid, items: items.map(([tool, [opens, seconds]]) => ({ tool, opens, seconds })) };
         const body = JSON.stringify([{ index: 0, methodname, args }]);

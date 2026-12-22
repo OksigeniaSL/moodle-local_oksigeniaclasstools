@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Tests for the exercises asked from the AI of the site: when it is offered, the prompt, and the answer.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\ai
+ * @covers     \local_tekoclasstools\local\ai
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(ai::class)]
 final class ai_test extends \advanced_testcase {
@@ -81,7 +81,7 @@ final class ai_test extends \advanced_testcase {
         $this->setUser($teacher);
         $this->assertFalse(ai::available($context));
         $this->setUser($student);
-        $this->assertFalse(has_capability('local/oksigeniaclasstools:generate', $context));
+        $this->assertFalse(has_capability('local/tekoclasstools:generate', $context));
         $this->assertFalse(ai::available($context));
     }
 

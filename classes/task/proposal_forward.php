@@ -16,15 +16,15 @@
 
 // Copied from Marandu by kit/proponer: do not edit it here.
 
-namespace local_oksigeniaclasstools\task;
+namespace local_tekoclasstools\task;
 
-use local_oksigeniaclasstools\local\proposals;
+use local_tekoclasstools\local\proposals;
 
 /**
  * A suggestion passed to the developers goes to the receiver, a few seconds after it was passed: the time to undo. If the
  * receiver does not take it now, the hourly round tries again.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

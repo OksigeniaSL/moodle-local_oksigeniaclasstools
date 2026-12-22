@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Content written by the AI of the site: exercises for the games of the shared format (Order, Sort, Spot the mistakes,
@@ -24,7 +24,7 @@ namespace local_oksigeniaclasstools\local;
  * and how many, so the board is not an open door to the AI. Moodle shows its AI policy before the first use and keeps
  * a record of each request.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -67,8 +67,8 @@ class ai {
      */
     public static function available(\context $context): bool {
         $action = self::action();
-        $off = get_config('local_oksigeniaclasstools', 'ai') === '0';
-        if (!$action || $off || !has_capability('local/oksigeniaclasstools:generate', $context)) {
+        $off = get_config('local_tekoclasstools', 'ai') === '0';
+        if (!$action || $off || !has_capability('local/tekoclasstools:generate', $context)) {
             return false;
         }
         // A static method in Moodle 4.5 and one of the instance from 5.0: called on the instance, both work.
@@ -122,7 +122,7 @@ class ai {
      * @return string
      */
     public static function prompt(string $type, string $topic, string $level, int $count, string $letters = ''): string {
-        $component = 'local_oksigeniaclasstools';
+        $component = 'local_tekoclasstools';
         if ($type === 'song') {
             $title = $topic !== '' ? $topic : get_string('app_sc_prompt_any', $component);
             return get_string('app_sc_prompt_text', $component, $title);

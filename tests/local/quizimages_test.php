@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Tests for the pictures of the quiz questions.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\quizimages
+ * @covers     \local_tekoclasstools\local\quizimages
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(quizimages::class)]
 final class quizimages_test extends \advanced_testcase {
@@ -50,7 +50,7 @@ final class quizimages_test extends \advanced_testcase {
      */
     private function names(\context_course $context, int $userid): array {
         $fs = get_file_storage();
-        $files = $fs->get_area_files($context->id, 'local_oksigeniaclasstools', quizimages::AREA, $userid, 'filename', false);
+        $files = $fs->get_area_files($context->id, 'local_tekoclasstools', quizimages::AREA, $userid, 'filename', false);
         return array_values(array_map(fn($f) => $f->get_filename(), $files));
     }
 
@@ -64,7 +64,7 @@ final class quizimages_test extends \advanced_testcase {
         $this->assertSame([$name], $this->names($context, 7));
         $this->assertSame([], $this->names($context, 8));
         $base = quizimages::base($context, 7);
-        $this->assertStringContainsString("/{$context->id}/local_oksigeniaclasstools/quizimg/7/", $base);
+        $this->assertStringContainsString("/{$context->id}/local_tekoclasstools/quizimg/7/", $base);
     }
 
     public function test_what_is_not_a_picture_is_refused(): void {

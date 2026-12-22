@@ -1,4 +1,4 @@
-@local @local_oksigeniaclasstools
+@local @local_tekoclasstools
 Feature: Teachers open the class tools from their course
   In order to use the classroom board with my students
   As a teacher
@@ -39,7 +39,7 @@ Feature: Teachers open the class tools from their course
       | user     | course | role           |
       | teacher1 | C2     | editingteacher |
     When I log in as "teacher1"
-    And I visit "/local/oksigeniaclasstools/index.php"
+    And I visit "/local/tekoclasstools/index.php"
     Then I should see "Course 1" in the ".ct-ch-rejilla" "css_element"
     And I should see "Maths 5" in the ".ct-ch-rejilla" "css_element"
     # Hiding a course from here goes through the page's AMD module and the plugin's web service.

@@ -14,24 +14,24 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * The signature of the product, «Classtools»: small and at the foot of what the board hands over (the
  * pages of the teacher, the report, the mail of a shared board, the sheet of a score, the picture of a wall of ideas).
  * The plugin leads nowhere by itself: the signature is text, and a link only to the address the site's settings give.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class signature {
     /** @var string The plugin. */
-    private const COMPONENT = 'local_oksigeniaclasstools';
+    private const COMPONENT = 'local_tekoclasstools';
 
     /**
      * Whether the site goes without the signature. Only the server sets it, in config.php
-     * ($CFG->forced_plugin_settings['local_oksigeniaclasstools']['unsigned'] = 1), for an owner who wants it so: there
+     * ($CFG->forced_plugin_settings['local_tekoclasstools']['unsigned'] = 1), for an owner who wants it so: there
      * is no setting on screen, and every other site keeps the signature.
      *
      * @return bool

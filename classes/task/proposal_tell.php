@@ -16,14 +16,14 @@
 
 // Copied from Marandu by kit/proponer: do not edit it here.
 
-namespace local_oksigeniaclasstools\task;
+namespace local_tekoclasstools\task;
 
-use local_oksigeniaclasstools\local\proposals;
+use local_tekoclasstools\local\proposals;
 
 /**
  * Whoever proposed a suggestion hears how it ended, a few seconds after it was closed: the time to undo.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

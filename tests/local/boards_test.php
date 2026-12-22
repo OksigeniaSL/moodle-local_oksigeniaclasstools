@@ -14,25 +14,25 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/local/oksigeniaclasstools/tests/generator_trait.php');
+require_once($CFG->dirroot . '/local/tekoclasstools/tests/generator_trait.php');
 
 /**
  * Tests for sharing a drawing board with a class: saved in the course and notified to its students.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\boards
+ * @covers     \local_tekoclasstools\local\boards
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(boards::class)]
 final class boards_test extends \advanced_testcase {
-    use \local_oksigeniaclasstools\generator_trait;
+    use \local_tekoclasstools\generator_trait;
 
     /** A 1×1 PNG. */
     const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
@@ -64,7 +64,7 @@ final class boards_test extends \advanced_testcase {
         $this->assertSame(2, $result->notified);
         $this->assertCount(2, $sink->get_messages());
         $this->assertSame('boardshared', $sink->get_messages()[0]->eventtype);
-        $section = get_string('boardsection', 'local_oksigeniaclasstools');
+        $section = get_string('boardsection', 'local_tekoclasstools');
         $this->assertTrue($DB->record_exists('course_sections', ['course' => $course->id, 'name' => $section]));
         $files = $this->files($course, 'c' . $course->id);
         $this->assertSame(['Fractions.png'], array_values(array_map(fn($f) => $f->get_filename(), $files)));
@@ -219,7 +219,7 @@ final class boards_test extends \advanced_testcase {
         $this->assertStringContainsString('New board: Fractions', $html);
         $this->assertStringContainsString('See the board', $html);
         $this->assertStringContainsString('«' . s($result->folder) . '»', $html);
-        $this->assertStringContainsString('«' . get_string('boardsection', 'local_oksigeniaclasstools') . '»', $html);
+        $this->assertStringContainsString('«' . get_string('boardsection', 'local_tekoclasstools') . '»', $html);
     }
 
     public function test_a_bad_image_or_another_course_s_group_is_refused(): void {

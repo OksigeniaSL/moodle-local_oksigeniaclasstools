@@ -231,7 +231,7 @@
     // The fixed remote: this board and two more classes of the same teacher, an address that changes with «Change the
     // address», and the orders the practice phone (practicephone.js) leaves for the board.
     const rm = { on: false, n: 0, seq: 0, cmds: [], phone: false, tool: '', tools: [] };
-    const rmUrl = () => `https://campus.example/local/oksigeniaclasstools/mando.php?k=${['Q7f2Lm9xTa4Rk8Vb3Nc6Wd1Ye5Hj0Pu2', 'Z3pK8sV1nM6qT4rB9wX2cY7fL5hJ0dG3'][rm.n % 2]}`;
+    const rmUrl = () => `https://campus.example/local/tekoclasstools/mando.php?k=${['Q7f2Lm9xTa4Rk8Vb3Nc6Wd1Ye5Hj0Pu2', 'Z3pK8sV1nM6qT4rB9wX2cY7fL5hJ0dG3'][rm.n % 2]}`;
     const CLASSES = () => [{ id: 1, name: STR.hp_practice_course || 'Practice class' }, { id: 2, name: STR.hp_practice_other1 || 'Class 3A' },
         { id: 3, name: STR.hp_practice_other2 || 'Class 2C' }];
     const remote = (body) => {
@@ -308,7 +308,7 @@
     window.fetch = (url, opts) => {
         if (!String(url).startsWith('practice://service')) { return real(url, opts); }
         const [call] = parse(String(opts && opts.body), [{}]);
-        const name = String(call.methodname || '').replace(/^local_oksigeniaclasstools_/, ''), data = answer(name, call.args || {});
+        const name = String(call.methodname || '').replace(/^local_tekoclasstools_/, ''), data = answer(name, call.args || {});
         if ('json' in data) { data.json = JSON.stringify(data.json); }
         return json([{ error: false, data }]);
     };

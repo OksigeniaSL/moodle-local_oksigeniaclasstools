@@ -14,18 +14,18 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Teams made on the board, saved as course groups when the teacher asks.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class teams {
     /** Prefix of the idnumber of groupings saved from the board (their groups are not offered as lists). */
-    const GROUPING_PREFIX = 'oksigeniaclasstools-';
+    const GROUPING_PREFIX = 'tekoclasstools-';
 
     /**
      * Saves teams as course groups: a grouping with the date and one group per team. Users who are not active
@@ -60,7 +60,7 @@ class teams {
         $transaction = $DB->start_delegated_transaction();
         $groupingname = self::free_name('groupings', $course->id, get_string(
             'groupingname',
-            'local_oksigeniaclasstools',
+            'local_tekoclasstools',
             (object) ['list' => $listname, 'when' => $when]
         ));
         // An ID number not used yet in the course: two lists saved in the same second must not share one.
@@ -76,7 +76,7 @@ class teams {
             $groupid = groups_create_group((object) ['courseid' => $course->id,
                 'name' => self::free_name('groups', $course->id, get_string(
                     'teamname',
-                    'local_oksigeniaclasstools',
+                    'local_tekoclasstools',
                     (object) ['n' => $i + 1, 'list' => $listname, 'when' => $when]
                 ))]);
             groups_assign_grouping($groupingid, $groupid);

@@ -98,7 +98,7 @@
     // live_member (with the account): what the device does, and the session as it sees it, a JSON document. Moodle's
     // errors come back as { error, errorcode }, the way apply() takes them.
     const post = (action, extra = {}) => {
-        const anon = J.identity === 'anon', methodname = 'local_oksigeniaclasstools_' + (anon ? 'live_device' : 'live_member');
+        const anon = J.identity === 'anon', methodname = 'local_tekoclasstools_' + (anon ? 'live_device' : 'live_member');
         const args = { code: J.code, action, ...extra };
         if (anon) { args.device = device; }
         ['team', 'slot'].forEach((k) => { if (k in args) { args[k] = Number(args[k]) || 0; } });

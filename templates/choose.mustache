@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaclasstools/choose
+    @template local_tekoclasstools/choose
 
     «Which class?»: the look of the board, not of Moodle, and everything on one screen. A greeting with the date, the
     courses in one compact grid (picture, category, name and some faces of the class), filters by category and stage
@@ -46,7 +46,7 @@
         "stages": [{"mode": "primary", "name": "Primary"}, {"mode": "secondary", "name": "Secondary"}],
         "courses": [
             {
-                "url": "https://example.org/local/oksigeniaclasstools/index.php?id=2",
+                "url": "https://example.org/local/tekoclasstools/index.php?id=2",
                 "name": "Science, Year 5",
                 "category": "Primary",
                 "categoryid": 1,
@@ -57,16 +57,16 @@
                 "faces": [{"src": "https://example.org/user/pix.php/3/f2.jpg"}, {"initials": "LM"}]
             }
         ],
-        "continue": {"url": "https://example.org/local/oksigeniaclasstools/index.php?id=2", "name": "Science, Year 5",
+        "continue": {"url": "https://example.org/local/tekoclasstools/index.php?id=2", "name": "Science, Year 5",
             "image": "https://example.org/pluginfile.php/1/course/overviewfiles/science.jpg"},
-        "standalone": "https://example.org/local/oksigeniaclasstools/index.php?standalone=1",
-        "remote": {"on": true, "url": "https://example.org/local/oksigeniaclasstools/mando.php?k=abc"},
+        "standalone": "https://example.org/local/tekoclasstools/index.php?standalone=1",
+        "remote": {"on": true, "url": "https://example.org/local/tekoclasstools/mando.php?k=abc"},
         "album": {"got": "2 of 18 stickers", "json": "{}"},
         "sala": {"joined": false, "count": "3 in the room", "span": "It counts the last 12 weeks.",
             "others": "And 9 more colleagues play with their classes.", "json": "{}",
             "ajax": "https://example.org/lib/ajax/service.php", "sesskey": "abc"},
-        "proposal": {"component": "local_oksigeniaclasstools", "label": "Suggestions", "screen": "Which class?", "tool": "Classroom tools",
-            "release": "1.5.0", "service": "local_oksigeniaclasstools_proposal_send", "notes": "local_oksigeniaclasstools_notes",
+        "proposal": {"component": "local_tekoclasstools", "label": "Suggestions", "screen": "Which class?", "tool": "Classroom tools",
+            "release": "1.5.0", "service": "local_tekoclasstools_proposal_send", "notes": "local_tekoclasstools_notes",
             "count": 0, "keeper": "0"}
     }
 }}
@@ -75,30 +75,30 @@
     <header class="ct-ch-cab">
         <div>
             <p class="ct-ch-hola">{{hello}}</p>
-            <h2 class="ct-ch-titulo">{{#str}} choose, local_oksigeniaclasstools {{/str}}</h2>
-            <p class="ct-ch-fecha">{{date}} · {{#str}} choose_desc, local_oksigeniaclasstools {{/str}}</p>
+            <h2 class="ct-ch-titulo">{{#str}} choose, local_tekoclasstools {{/str}}</h2>
+            <p class="ct-ch-fecha">{{date}} · {{#str}} choose_desc, local_tekoclasstools {{/str}}</p>
         </div>
         <div class="ct-ch-herr">
             {{#categories.0}}
             <label class="ct-ch-categoria">
-                <span class="sr-only visually-hidden">{{#str}} choose_category, local_oksigeniaclasstools {{/str}}</span>
+                <span class="sr-only visually-hidden">{{#str}} choose_category, local_tekoclasstools {{/str}}</span>
                 <select id="ct-ch-categoria">
-                    <option value="">{{#str}} choose_all_categories, local_oksigeniaclasstools {{/str}}</option>
+                    <option value="">{{#str}} choose_all_categories, local_tekoclasstools {{/str}}</option>
                     {{#categories}}<option value="{{id}}">{{name}}</option>{{/categories}}
                 </select>
             </label>
             {{/categories.0}}
             {{#search}}
             <label class="ct-ch-buscar">
-                <span class="sr-only visually-hidden">{{#str}} choose_search, local_oksigeniaclasstools {{/str}}</span>
-                <input type="search" id="ct-ch-buscar" placeholder="{{#str}} choose_search, local_oksigeniaclasstools {{/str}}" autocomplete="off">
+                <span class="sr-only visually-hidden">{{#str}} choose_search, local_tekoclasstools {{/str}}</span>
+                <input type="search" id="ct-ch-buscar" placeholder="{{#str}} choose_search, local_tekoclasstools {{/str}}" autocomplete="off">
             </label>
             {{/search}}
         </div>
     </header>
     {{#stages.0}}
-    <div class="ct-ch-filtros" data-sg-anchor="choose.stages" role="group" aria-label="{{#str}} choose_filter, local_oksigeniaclasstools {{/str}}">
-        <button type="button" aria-pressed="true" data-mode="">{{#str}} choose_all, local_oksigeniaclasstools {{/str}}</button>
+    <div class="ct-ch-filtros" data-sg-anchor="choose.stages" role="group" aria-label="{{#str}} choose_filter, local_tekoclasstools {{/str}}">
+        <button type="button" aria-pressed="true" data-mode="">{{#str}} choose_all, local_tekoclasstools {{/str}}</button>
         {{#stages}}<button type="button" aria-pressed="false" data-mode="{{mode}}" class="ct-mode-{{mode}}">{{name}}</button>{{/stages}}
     </div>
     {{/stages.0}}
@@ -117,49 +117,49 @@
                     </span>
                 </span>
             </a>
-            <button type="button" class="ct-ch-ocultar" data-sg-anchor="choose.hide" aria-label="{{#str}} choose_hide, local_oksigeniaclasstools {{/str}}: {{name}}" title="{{#str}} choose_hide, local_oksigeniaclasstools {{/str}}" data-hide="{{#str}} choose_hide, local_oksigeniaclasstools {{/str}}" data-show="{{#str}} choose_unhide, local_oksigeniaclasstools {{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path class="ct-ch-tachado" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+            <button type="button" class="ct-ch-ocultar" data-sg-anchor="choose.hide" aria-label="{{#str}} choose_hide, local_tekoclasstools {{/str}}: {{name}}" title="{{#str}} choose_hide, local_tekoclasstools {{/str}}" data-hide="{{#str}} choose_hide, local_tekoclasstools {{/str}}" data-show="{{#str}} choose_unhide, local_tekoclasstools {{/str}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path class="ct-ch-tachado" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
             </div>
             {{/courses}}
-            <p class="ct-ch-nada" id="ct-ch-nada" hidden>{{#str}} choose_none_found, local_oksigeniaclasstools {{/str}}</p>
-            <button type="button" class="ct-ch-verocultos" id="ct-ch-verocultos" aria-pressed="false" data-show="{{#str}} choose_showhidden, local_oksigeniaclasstools {{/str}}" data-hide="{{#str}} choose_hidehidden, local_oksigeniaclasstools {{/str}}"{{^hiddencount}} hidden{{/hiddencount}}>{{#str}} choose_showhidden, local_oksigeniaclasstools {{/str}} ({{hiddencount}})</button>
+            <p class="ct-ch-nada" id="ct-ch-nada" hidden>{{#str}} choose_none_found, local_tekoclasstools {{/str}}</p>
+            <button type="button" class="ct-ch-verocultos" id="ct-ch-verocultos" aria-pressed="false" data-show="{{#str}} choose_showhidden, local_tekoclasstools {{/str}}" data-hide="{{#str}} choose_hidehidden, local_tekoclasstools {{/str}}"{{^hiddencount}} hidden{{/hiddencount}}>{{#str}} choose_showhidden, local_tekoclasstools {{/str}} ({{hiddencount}})</button>
         </div>
         <aside class="ct-ch-panel">
             {{#continue}}
             <a class="ct-ch-seguir" data-sg-anchor="choose.continue" href="{{url}}">
                 <img src="{{image}}" alt="" loading="lazy">
-                <span><span class="ct-ch-ante">{{#str}} choose_continue, local_oksigeniaclasstools {{/str}}</span><strong>{{name}}</strong></span>
+                <span><span class="ct-ch-ante">{{#str}} choose_continue, local_tekoclasstools {{/str}}</span><strong>{{name}}</strong></span>
             </a>
             {{/continue}}
             {{#album}}
             <div class="ct-ch-logros" data-sg-anchor="choose.album" id="ct-ch-logros" data-album="{{json}}">
-                <span class="ct-ch-ante">{{#str}} app_cr_album, local_oksigeniaclasstools {{/str}}</span>
+                <span class="ct-ch-ante">{{#str}} app_cr_album, local_tekoclasstools {{/str}}</span>
                 <strong class="ct-ch-logros-n">{{got}}</strong>
                 {{#split}}<span class="ct-ch-nota ct-ch-logros-reparto">{{split}}</span>{{/split}}
                 <div class="ct-ch-tira" id="ct-ch-tira"></div>
-                <button type="button" class="ct-ch-boton" id="ct-ch-abrir">{{#str}} app_cr_open, local_oksigeniaclasstools {{/str}}</button>
+                <button type="button" class="ct-ch-boton" id="ct-ch-abrir">{{#str}} app_cr_open, local_tekoclasstools {{/str}}</button>
             </div>
             {{/album}}
             {{#sala}}
             <div class="ct-ch-sala" data-sg-anchor="choose.room" id="ct-ch-sala" data-sala="{{json}}" data-ajax="{{ajax}}" data-sesskey="{{sesskey}}">
-                <span class="ct-ch-ante">{{#str}} sala, local_oksigeniaclasstools {{/str}}</span>
+                <span class="ct-ch-ante">{{#str}} sala, local_tekoclasstools {{/str}}</span>
                 <strong class="ct-ch-logros-n">{{count}}</strong>
                 <div class="ct-ch-sala-caras" id="ct-ch-sala-caras" aria-hidden="true"></div>
-                <button type="button" class="ct-ch-boton" id="ct-ch-sala-abrir">{{#str}} sala_open, local_oksigeniaclasstools {{/str}}</button>
+                <button type="button" class="ct-ch-boton" id="ct-ch-sala-abrir">{{#str}} sala_open, local_tekoclasstools {{/str}}</button>
                 <label class="ct-ch-sala-yo"><input type="checkbox" id="ct-ch-sala-yo"{{#joined}} checked{{/joined}}>
-                    <span>{{#str}} sala_join, local_oksigeniaclasstools {{/str}}</span></label>
-                <p class="ct-ch-nota">{{#str}} sala_join_note, local_oksigeniaclasstools {{/str}}</p>
+                    <span>{{#str}} sala_join, local_tekoclasstools {{/str}}</span></label>
+                <p class="ct-ch-nota">{{#str}} sala_join_note, local_tekoclasstools {{/str}}</p>
             </div>
             {{/sala}}
             <a class="ct-ch-sin" data-sg-anchor="choose.standalone" href="{{standalone}}">
                 <span class="ct-ch-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-                <span><strong>{{#str}} standalone, local_oksigeniaclasstools {{/str}}</strong><span class="ct-ch-nota">{{#str}} choose_standalone_desc, local_oksigeniaclasstools {{/str}}</span></span>
+                <span><strong>{{#str}} standalone, local_tekoclasstools {{/str}}</strong><span class="ct-ch-nota">{{#str}} choose_standalone_desc, local_tekoclasstools {{/str}}</span></span>
             </a>
             {{#remote}}
             <div class="ct-ch-mando" data-sg-anchor="choose.remote">
-                <span class="ct-ch-ante">{{#str}} choose_remote, local_oksigeniaclasstools {{/str}}</span>
+                <span class="ct-ch-ante">{{#str}} choose_remote, local_tekoclasstools {{/str}}</span>
                 {{#on}}<div class="ct-ch-qr" id="ct-ch-qr" data-url="{{url}}"></div>
-                <p class="ct-ch-nota">{{#str}} choose_remote_on, local_oksigeniaclasstools {{/str}}</p>{{/on}}
-                {{^on}}<p class="ct-ch-nota">{{#str}} choose_remote_off, local_oksigeniaclasstools {{/str}}</p>{{/on}}
+                <p class="ct-ch-nota">{{#str}} choose_remote_on, local_tekoclasstools {{/str}}</p>{{/on}}
+                {{^on}}<p class="ct-ch-nota">{{#str}} choose_remote_off, local_tekoclasstools {{/str}}</p>{{/on}}
             </div>
             {{/remote}}
             {{#proposal}}
@@ -176,11 +176,11 @@
     <dialog class="ct-ch-album" id="ct-ch-album" aria-labelledby="ct-ch-album-titulo">
         <div class="ct-ch-album-cab">
             <div>
-                <h3 id="ct-ch-album-titulo">{{#str}} app_cr_album, local_oksigeniaclasstools {{/str}}</h3>
-                <p class="ct-ch-nota">{{#str}} app_cr_intro, local_oksigeniaclasstools {{/str}}</p>
+                <h3 id="ct-ch-album-titulo">{{#str}} app_cr_album, local_tekoclasstools {{/str}}</h3>
+                <p class="ct-ch-nota">{{#str}} app_cr_intro, local_tekoclasstools {{/str}}</p>
                 <p class="ct-ch-semanas" id="ct-ch-semanas"></p>
             </div>
-            <button type="button" class="ct-ch-cerrar" id="ct-ch-cerrar" aria-label="{{#str}} app_cr_close, local_oksigeniaclasstools {{/str}}">×</button>
+            <button type="button" class="ct-ch-cerrar" id="ct-ch-cerrar" aria-label="{{#str}} app_cr_close, local_tekoclasstools {{/str}}">×</button>
         </div>
         <div class="ct-ch-album-rejilla" id="ct-ch-album-rejilla"></div>
     </dialog>
@@ -189,11 +189,11 @@
     <dialog class="ct-ch-album ct-ch-sala-dialogo" id="ct-ch-sala-dialogo" aria-labelledby="ct-ch-sala-titulo">
         <div class="ct-ch-album-cab">
             <div>
-                <h3 id="ct-ch-sala-titulo">{{#str}} sala, local_oksigeniaclasstools {{/str}}</h3>
-                <p class="ct-ch-nota">{{#str}} sala_intro, local_oksigeniaclasstools {{/str}}</p>
+                <h3 id="ct-ch-sala-titulo">{{#str}} sala, local_tekoclasstools {{/str}}</h3>
+                <p class="ct-ch-nota">{{#str}} sala_intro, local_tekoclasstools {{/str}}</p>
                 <p class="ct-ch-semanas">{{span}}</p>
             </div>
-            <button type="button" class="ct-ch-cerrar" id="ct-ch-sala-cerrar" aria-label="{{#str}} sala_close, local_oksigeniaclasstools {{/str}}">×</button>
+            <button type="button" class="ct-ch-cerrar" id="ct-ch-sala-cerrar" aria-label="{{#str}} sala_close, local_tekoclasstools {{/str}}">×</button>
         </div>
         <ul class="ct-ch-sala-lista" id="ct-ch-sala-lista"></ul>
         {{#others}}<p class="ct-ch-sala-otros">{{others}}</p>{{/others}}

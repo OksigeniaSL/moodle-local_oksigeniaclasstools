@@ -14,10 +14,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools;
+namespace local_tekoclasstools;
 
 use core_external\external_api;
-use local_oksigeniaclasstools\external;
+use local_tekoclasstools\external;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -28,11 +28,11 @@ require_once(__DIR__ . '/generator_trait.php');
  * Tests for the web services of the board (db/services.php): each one does what its page needed, answers as its
  * description says, and refuses who may not use it.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\external\api
+ * @covers     \local_tekoclasstools\external\api
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(external\api::class)]
 final class external_test extends \advanced_testcase {
@@ -50,7 +50,7 @@ final class external_test extends \advanced_testcase {
      * @return mixed
      */
     private function call(string $class, string $method, ...$args) {
-        $class = '\\local_oksigeniaclasstools\\external\\' . $class;
+        $class = '\\local_tekoclasstools\\external\\' . $class;
         return external_api::clean_returnvalue($class::{$method . '_returns'}(), $class::$method(...$args));
     }
 
@@ -83,10 +83,10 @@ final class external_test extends \advanced_testcase {
     public function test_every_web_service_of_the_services_file_exists(): void {
         global $CFG;
         $functions = [];
-        require($CFG->dirroot . '/local/oksigeniaclasstools/db/services.php');
+        require($CFG->dirroot . '/local/tekoclasstools/db/services.php');
         $this->assertCount(35, $functions);
         foreach ($functions as $name => $f) {
-            $this->assertStringStartsWith('local_oksigeniaclasstools_', $name);
+            $this->assertStringStartsWith('local_tekoclasstools_', $name);
             $this->assertTrue($f['ajax']);
             // Without a method named, Moodle calls execute().
             $method = $f['methodname'] ?? 'execute';
@@ -96,8 +96,8 @@ final class external_test extends \advanced_testcase {
         }
         // Only the devices with the code and the phone of the fixed remote come without a session.
         $nologin = array_keys(array_filter($functions, fn($f) => isset($f['loginrequired']) && !$f['loginrequired']));
-        $this->assertEqualsCanonicalizing(['local_oksigeniaclasstools_live_device', 'local_oksigeniaclasstools_phone_command',
-            'local_oksigeniaclasstools_phone_courses', 'local_oksigeniaclasstools_phone_state'], $nologin);
+        $this->assertEqualsCanonicalizing(['local_tekoclasstools_live_device', 'local_tekoclasstools_phone_command',
+            'local_tekoclasstools_phone_courses', 'local_tekoclasstools_phone_state'], $nologin);
     }
 
     public function test_through_the_ajax_service_as_the_board_calls_them(): void {
@@ -106,14 +106,14 @@ final class external_test extends \advanced_testcase {
         $this->setUser($teacher);
         $_POST['sesskey'] = sesskey();
         $saved = external_api::call_external_function(
-            'local_oksigeniaclasstools_state_save',
+            'local_tekoclasstools_state_save',
             ['courseid' => (int) $course->id, 'tool' => 'scoreboard', 'data' => '{}'],
             true
         );
         $this->assertSame(['error' => false, 'data' => ['ok' => true]], $saved);
         // A wrong parameter comes back as an error, as the board expects it.
         $wrong = external_api::call_external_function(
-            'local_oksigeniaclasstools_state_save',
+            'local_tekoclasstools_state_save',
             ['courseid' => (int) $course->id, 'tool' => 'scoreboard', 'data' => '{}', 'other' => 1],
             true
         );
@@ -122,7 +122,7 @@ final class external_test extends \advanced_testcase {
         $this->setUser(0);
         unset($_POST['sesskey']);
         $device = external_api::call_external_function(
-            'local_oksigeniaclasstools_live_device',
+            'local_tekoclasstools_live_device',
             ['code' => 'NOCODE', 'device' => str_repeat('d', 32)],
             true
         );
@@ -137,7 +137,7 @@ final class external_test extends \advanced_testcase {
         $this->assertSame(['ok' => true], $this->call('state', 'save', (int) $course->id, 'scoreboard', '{"teams":[]}'));
         $this->assertSame(['teams' => []], local\kept::all((int) $course->id, (int) $teacher->id)['scoreboard']);
         $this->assertSame(['ok' => true], $this->call('pick', 'record', (int) $course->id, (int) $students[0]->id));
-        $this->assertSame(1, $DB->count_records('local_oksigeniaclasstools_picks', ['courseid' => $course->id]));
+        $this->assertSame(1, $DB->count_records('local_tekoclasstools_picks', ['courseid' => $course->id]));
         $saved = $this->call('groups', 'save', (int) $course->id, 'Year 5', [[(int) $students[0]->id], [(int) $students[1]->id]]);
         $this->assertTrue($saved['ok']);
         $this->assertSame(2, $DB->count_records('groups', ['courseid' => $course->id]));
@@ -198,7 +198,7 @@ final class external_test extends \advanced_testcase {
         $added = $this->call('tally', 'add', (int) $course->id, [['tool' => 'juegos/rosco', 'opens' => 2, 'seconds' => 60],
             ['tool' => 'nothing', 'opens' => 1, 'seconds' => 1]]);
         $this->assertSame(['added' => 1], $added);
-        $this->assertSame('teacher', $DB->get_field('local_oksigeniaclasstools_tally', 'who', ['courseid' => $course->id]));
+        $this->assertSame('teacher', $DB->get_field('local_tekoclasstools_tally', 'who', ['courseid' => $course->id]));
         // Someone who is not in the course.
         $this->setUser($this->getDataGenerator()->create_user());
         $items = [['tool' => 'pizarra', 'opens' => 1, 'seconds' => 1]];
@@ -265,10 +265,10 @@ final class external_test extends \advanced_testcase {
         );
         $this->assertTrue($this->json('sala', 'join', true)['joined']);
         $this->assertTrue($this->json('sala', 'view')['joined']);
-        set_config('logros', 0, 'local_oksigeniaclasstools');
+        set_config('logros', 0, 'local_tekoclasstools');
         $this->assertSame(['off' => true], $this->call('logros', 'record', (int) $course->id, 'tiradados'));
         $this->assertSame(['off' => true], $this->json('sala', 'view'));
-        set_config('logros', 1, 'local_oksigeniaclasstools');
+        set_config('logros', 1, 'local_tekoclasstools');
 
         // Students have no stickers, and do not see the room or come into it.
         $this->setUser($students[0]);
@@ -301,7 +301,7 @@ final class external_test extends \advanced_testcase {
 
         // Live sessions off: no remote either.
         $this->setUser($teacher);
-        set_config('live', '0', 'local_oksigeniaclasstools');
+        set_config('live', '0', 'local_tekoclasstools');
         try {
             $this->call('remote', 'status', (int) $course->id);
             $this->fail('The remote answered with live sessions off');
@@ -309,7 +309,7 @@ final class external_test extends \advanced_testcase {
             $this->assertSame('livedisabled', $e->errorcode);
         }
         $this->assertSame(['off' => true], $this->json('phone', 'state', $key));
-        set_config('live', '1', 'local_oksigeniaclasstools');
+        set_config('live', '1', 'local_tekoclasstools');
         $this->setUser($students[0]);
         $this->refused(fn() => $this->call('remote', 'enable', (int) $course->id, true));
     }

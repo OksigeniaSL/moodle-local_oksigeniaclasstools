@@ -16,7 +16,7 @@
 
 // Copied from Marandu by kit/proponer: do not edit it here.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Proposals of improvement: a person, on a screen of a tool, marks with a picture of it what they would change and says
@@ -25,13 +25,13 @@ namespace local_oksigeniaclasstools\local;
  * each by Telegram with the picture; and whoever looks after them reads them and closes them, here or from the command
  * line (cli/proposals.php).
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposals {
     /** @var string The table. */
-    public const TABLE = 'local_oksigeniaclasstools_proposal';
+    public const TABLE = 'local_tekoclasstools_proposal';
 
     /** @var string The area of the files of the pictures. */
     public const AREA = 'proposal';
@@ -61,7 +61,7 @@ class proposals {
     public const REMOTE_BYTES = 1000000;
 
     /** @var string The plugin. */
-    private const COMPONENT = 'local_oksigeniaclasstools';
+    private const COMPONENT = 'local_tekoclasstools';
 
     /** @var string Marandu, written so that a copy in another plugin keeps it. */
     private const MARANDU = '\\local_teko' . 'marandu';
@@ -218,7 +218,7 @@ class proposals {
                 'userid' => $userid,
             ], $bytes);
         }
-        $task = new \local_oksigeniaclasstools\task\proposal_received();
+        $task = new \local_tekoclasstools\task\proposal_received();
         $task->set_custom_data(['id' => $id]);
         \core\task\manager::queue_adhoc_task($task);
         return $id;
@@ -588,7 +588,7 @@ class proposals {
                 return true;
             }
         }
-        return has_capability('local/oksigeniaclasstools:proposals', \context_system::instance(), $userid);
+        return has_capability('local/tekoclasstools:proposals', \context_system::instance(), $userid);
     }
 
     /**
@@ -809,7 +809,7 @@ class proposals {
             $count += self::telegram(
                 [$tool . ': ' . $line],
                 new \moodle_url(
-                    '/local/oksigeniaclasstools/proposals.php',
+                    '/local/tekoclasstools/proposals.php',
                     $record->kind === 'doubt' ? ['tab' => 'doubts'] : [],
                     'p' . $record->id
                 ),
@@ -940,7 +940,7 @@ class proposals {
                 $byperson[(int)$person->id]['lines'][] = $line;
             }
         }
-        $url = new \moodle_url('/local/oksigeniaclasstools/proposals.php');
+        $url = new \moodle_url('/local/tekoclasstools/proposals.php');
         foreach ($byperson as $one) {
             $lines = $one['lines'];
             $key = count($lines) === 1 ? 'proposal:digest:one' : 'proposal:digest:many';
@@ -984,7 +984,7 @@ class proposals {
             'note' => \core_text::substr(trim($note), 0, self::MAX_TEXT),
             'outcomerelease' => \core_text::substr(trim(clean_param($release, PARAM_TEXT)), 0, 50) ?: null,
             'doneby' => $userid ?: null, 'timedone' => $now, 'timetold' => null, 'timemodified' => $now]);
-        $task = new \local_oksigeniaclasstools\task\proposal_tell();
+        $task = new \local_tekoclasstools\task\proposal_tell();
         $task->set_custom_data(['id' => $id, 'time' => $now]);
         $task->set_next_run_time($now + ($userid ? self::UNDO : 0));
         \core\task\manager::queue_adhoc_task($task);
@@ -1034,7 +1034,7 @@ class proposals {
         }
         $DB->update_record(self::TABLE, (object)['id' => $id, 'status' => 'away', 'remotestate' => 'sending',
             'remoteby' => $userid ?: null, 'timeremote' => $now, 'timeasked' => null, 'timemodified' => $now]);
-        $task = new \local_oksigeniaclasstools\task\proposal_forward();
+        $task = new \local_tekoclasstools\task\proposal_forward();
         $task->set_custom_data(['id' => $id]);
         $task->set_next_run_time($now + self::UNDO);
         \core\task\manager::queue_adhoc_task($task);
@@ -1319,7 +1319,7 @@ class proposals {
     public static function assets(): ?array {
         global $CFG;
         $system = \context_system::instance();
-        if (!isloggedin() || isguestuser() || !has_capability('local/oksigeniaclasstools:propose', $system)) {
+        if (!isloggedin() || isguestuser() || !has_capability('local/tekoclasstools:propose', $system)) {
             return null;
         }
         $strings = [];
@@ -1338,8 +1338,8 @@ class proposals {
         $version = ['v' => (string)get_config(self::COMPONENT, 'version')];
         $config = ['wwwroot' => $CFG->wwwroot, 'sesskey' => sesskey()];
         return [
-            'js' => (new \moodle_url('/local/oksigeniaclasstools/proposal/proposal.js', $version))->out(false),
-            'css' => (new \moodle_url('/local/oksigeniaclasstools/proposal/proposal.css', $version))->out(false),
+            'js' => (new \moodle_url('/local/tekoclasstools/proposal/proposal.js', $version))->out(false),
+            'css' => (new \moodle_url('/local/tekoclasstools/proposal/proposal.css', $version))->out(false),
             'strings' => $strings,
             'config' => $config,
             'data' => json_encode(['strings' => $strings, 'config' => $config, 'version' => $version['v'],
@@ -1499,7 +1499,7 @@ class proposals {
     }
 
     /**
-     * A suggestion as the page of whoever receives them shows it (local_oksigeniaclasstools/proposal_card).
+     * A suggestion as the page of whoever receives them shows it (local_tekoclasstools/proposal_card).
      *
      * @param \stdClass $record
      * @param int $now
@@ -1542,7 +1542,7 @@ class proposals {
             'marked' => self::marked($record),
             'image' => $image ? $image->out(false) : '',
             'portrait' => $portrait,
-            'formurl' => (new \moodle_url('/local/oksigeniaclasstools/proposals.php'))->out(false),
+            'formurl' => (new \moodle_url('/local/tekoclasstools/proposals.php'))->out(false),
             'sesskey' => sesskey(),
             'open' => false,
             'seal' => false,
@@ -1590,7 +1590,7 @@ class proposals {
         $line = $record->summary ?: \core_text::substr(preg_replace('/\s+/u', ' ', $record->body), 0, 150);
         $doubt = $record->kind === 'doubt';
         $url = new \moodle_url(
-            '/local/oksigeniaclasstools/proposals.php',
+            '/local/tekoclasstools/proposals.php',
             $doubt ? ['tab' => 'doubts'] : [],
             'p' . $record->id
         );

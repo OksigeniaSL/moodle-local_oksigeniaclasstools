@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.7.0 (2026-12-22)
+
+- **The plugin has a new component name, `local_tekoclasstools`** (before, `local_oksigeniaclasstools`), and its pages
+  are at `/local/tekoclasstools/`. It is the same plugin: on a site that has the old one (1.5.0 or later, better
+  1.6.1), installing this one brings everything by itself: the tables with their ids, the settings, the permissions of
+  each role, the preferences of each teacher, the pictures, the scheduled tasks, the teachers' tour, and the folders of
+  shared boards and the groupings that the board left in the courses. Then the old plugin is uninstalled. The links of
+  the menu of the site are changed by the install; a permanent redirect in the web server from the old folder keeps
+  the other links working. Backups of courses made with the old plugin do not carry its data into this one.
+- The names that follow the component change with it: the capabilities (`local/tekoclasstools:use` and the rest), the
+  web service functions (`local_tekoclasstools_…`), the tables and the preferences.
+
 ## 1.6.1 (2026-12-22)
 
 - The plugin is called **Class tools (Classtools)** and its signature says **Classtools**. The copyright holder of the
@@ -12,7 +24,7 @@
 - With Marandu on the site, the mail of a shared board finds it by its new name (`local_tekomarandu`) and by the one
   it had before; the notices of the suggestions stay out of its channel under both names.
 - For other plugins: the pieces of the board are named with `data-sg-anchor` and their help is given by
-  `local_oksigeniaclasstools_sg_ayudas()` (before, `data-oks-anchor` and `_oks_ayudas()`).
+  `local_tekoclasstools_sg_ayudas()` (before, `data-oks-anchor` and `_oks_ayudas()`).
 
 ## 1.6.0 (2026-12-21)
 
@@ -35,7 +47,7 @@
   guide, the report of use, the page of a live session on a phone while it waits, the mail of a shared board, the sheet
   of a score and the picture of a wall of ideas. Plain text: it is a link only to the address of the new site setting
   **Where the signature leads**. A site can go without it from `config.php`
-  (`$CFG->forced_plugin_settings['local_oksigeniaclasstools']['unsigned'] = 1`).
+  (`$CFG->forced_plugin_settings['local_tekoclasstools']['unsigned'] = 1`).
 - **Suggestions**: the mail of a suggestion no longer fails on a site with a Marandu older than 0.70; at most
   10 suggestions an hour and 30 a day from one person; and on a site that goes without the signature, or with another
   receiver, its texts name nobody.
@@ -57,7 +69,7 @@
   material, a button of the top bar) or of «Which class?», and its help comes up at once (for the tools, games and
   materials, what the teacher's guide says they are for). If it does not make it clear, they ask; the answer can stay
   pinned on that piece for every teacher, and become its help.
-- New capabilities: `local/oksigeniaclasstools:propose` (every account) and `local/oksigeniaclasstools:proposals`
+- New capabilities: `local/tekoclasstools:propose` (every account) and `local/tekoclasstools:proposals`
   (managers). The button on the board is now called «Suggestions».
 - «Which class?» in dark mode: the course cards are no longer underlined where the theme underlines every link of the
   page.
@@ -137,7 +149,7 @@
 
 - Class lists pasted by hand, letter wheels and locks can be shared with the whole school: every teacher finds them in
   the same pickers, marked «From the school» with their author, and uses them as they are or copies them to change
-  them. Their author updates or stops sharing them; managers can remove any (local/oksigeniaclasstools:manageshared).
+  them. Their author updates or stops sharing them; managers can remove any (local/tekoclasstools:manageshared).
   The setting «Share with the school» turns it off. A wheel or lock of the school chosen before is chosen again after
   reloading.
 - «Which class?» and the notice of a live session follow the colours of Moodle's theme, also in its dark mode (Moodle
@@ -749,7 +761,7 @@
   The plugin builds the prompt from the game, the topic, the level and how many, Moodle shows its AI policy before the
   first use and keeps a record of each request, and the exercises are added to the box to check before saving.
   Administrators can turn it off in the plugin settings, and from Moodle 5.1 each course can turn its AI tools off.
-  New capability `local/oksigeniaclasstools:generate`, for teachers.
+  New capability `local/tekoclasstools:generate`, for teachers.
 
 ## 0.27.0 (2026-10-11)
 
@@ -1215,7 +1227,7 @@
 - Board browsers without container queries (Android WebView before 105) get sizes from the screen instead of zero.
   Better contrast for small grey text and for the letters that are not in the word. 44 px touch areas for the small
   round buttons.
-- Capability `local/oksigeniaclasstools:use` is now of type write (its endpoints save picks and state).
+- Capability `local/tekoclasstools:use` is now of type write (its endpoints save picks and state).
 
 
 ## 0.6.0 (2026-10-07)
@@ -1289,7 +1301,7 @@
   example rosco and an editor for the teacher's own) and **Simon** (4 or 6 pads with notes, normal or fast; with a
   class list, a different student repeats the sequence each round, shown with their face, and the record is kept).
 - **Kept in Moodle**: what each teacher keeps of each tool in each course (scoreboard, roscos) is saved in the new
-  table `local_oksigeniaclasstools_state`, so it goes on from any computer. Covered by the privacy provider and
+  table `local_tekoclasstools_state`, so it goes on from any computer. Covered by the privacy provider and
   removed with its course or user.
 - Shorter tab labels so that all tabs fit at 1280 px.
 
@@ -1306,7 +1318,7 @@
 
 ## 0.2.0 (2026-10-07)
 
-- First release under the final component name `local_oksigeniaclasstools` (prototype: `local_miclase`).
+- First release under the final component name `local_tekoclasstools` (prototype: `local_miclase`).
 - Lists per group and per enrolled cohort; whole course last.
 - Fair picking with recorded picks, «Participation», «Save as course groups» (opt-in).
 - Course bar and main menu links; full privacy provider.

@@ -14,36 +14,36 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\task;
+namespace local_tekoclasstools\task;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/local/oksigeniaclasstools/tests/generator_trait.php');
+require_once($CFG->dirroot . '/local/tekoclasstools/tests/generator_trait.php');
 
 /**
  * Tests for the task that deletes old picks.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\task\purge_picks
+ * @covers     \local_tekoclasstools\task\purge_picks
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(purge_picks::class)]
 final class purge_picks_test extends \advanced_testcase {
-    use \local_oksigeniaclasstools\generator_trait;
+    use \local_tekoclasstools\generator_trait;
 
     public function test_picks_older_than_the_counted_days_are_deleted(): void {
         global $DB;
         $this->resetAfterTest();
         [$course, $teacher, $students] = $this->make_class(1);
-        set_config('days', 30, 'local_oksigeniaclasstools');
-        $old = \local_oksigeniaclasstools\local\picks::record($course->id, $students[0]->id, $teacher->id);
-        $DB->set_field('local_oksigeniaclasstools_picks', 'timecreated', time() - 31 * DAYSECS, ['id' => $old]);
-        $recent = \local_oksigeniaclasstools\local\picks::record($course->id, $students[0]->id, $teacher->id);
+        set_config('days', 30, 'local_tekoclasstools');
+        $old = \local_tekoclasstools\local\picks::record($course->id, $students[0]->id, $teacher->id);
+        $DB->set_field('local_tekoclasstools_picks', 'timecreated', time() - 31 * DAYSECS, ['id' => $old]);
+        $recent = \local_tekoclasstools\local\picks::record($course->id, $students[0]->id, $teacher->id);
         (new purge_picks())->execute();
-        $this->assertFalse($DB->record_exists('local_oksigeniaclasstools_picks', ['id' => $old]));
-        $this->assertTrue($DB->record_exists('local_oksigeniaclasstools_picks', ['id' => $recent]));
+        $this->assertFalse($DB->record_exists('local_tekoclasstools_picks', ['id' => $old]));
+        $this->assertTrue($DB->record_exists('local_tekoclasstools_picks', ['id' => $recent]));
     }
 }

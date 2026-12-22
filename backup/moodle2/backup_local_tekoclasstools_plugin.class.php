@@ -17,7 +17,7 @@
 /**
  * What the board keeps of a course, in the course backup.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,11 +30,11 @@
  * they are not course content: live sessions (gone after a day), the fixed remote and the guided helps a teacher did
  * (both belong to the teacher, not to a course).
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class backup_local_oksigeniaclasstools_plugin extends backup_local_plugin {
+class backup_local_tekoclasstools_plugin extends backup_local_plugin {
     /**
      * The plugin's part of the course.
      *
@@ -49,7 +49,7 @@ class backup_local_oksigeniaclasstools_plugin extends backup_local_plugin {
         $tally = new backup_nested_element('tally', ['id'], ['day', 'who', 'tool', 'opens', 'seconds']);
         $board->add_child($tallies);
         $tallies->add_child($tally);
-        $tally->set_source_table('local_oksigeniaclasstools_tally', ['courseid' => backup::VAR_COURSEID]);
+        $tally->set_source_table('local_tekoclasstools_tally', ['courseid' => backup::VAR_COURSEID]);
 
         if (!$this->get_setting_value('users')) {
             return $plugin;
@@ -58,14 +58,14 @@ class backup_local_oksigeniaclasstools_plugin extends backup_local_plugin {
         $state = new backup_nested_element('state', ['id'], ['userid', 'tool', 'data', 'timemodified']);
         $board->add_child($kept);
         $kept->add_child($state);
-        $state->set_source_table('local_oksigeniaclasstools_state', ['courseid' => backup::VAR_COURSEID]);
+        $state->set_source_table('local_tekoclasstools_state', ['courseid' => backup::VAR_COURSEID]);
         $state->annotate_ids('user', 'userid');
 
         $picks = new backup_nested_element('picks');
         $pick = new backup_nested_element('pick', ['id'], ['userid', 'teacherid', 'timecreated']);
         $board->add_child($picks);
         $picks->add_child($pick);
-        $pick->set_source_table('local_oksigeniaclasstools_picks', ['courseid' => backup::VAR_COURSEID]);
+        $pick->set_source_table('local_tekoclasstools_picks', ['courseid' => backup::VAR_COURSEID]);
         $pick->annotate_ids('user', 'userid');
         $pick->annotate_ids('user', 'teacherid');
 
@@ -73,11 +73,11 @@ class backup_local_oksigeniaclasstools_plugin extends backup_local_plugin {
         $use = new backup_nested_element('use', ['id'], ['userid', 'cromo', 'day', 'week', 'timecreated']);
         $board->add_child($uses);
         $uses->add_child($use);
-        $use->set_source_table('local_oksigeniaclasstools_uses', ['courseid' => backup::VAR_COURSEID]);
+        $use->set_source_table('local_tekoclasstools_uses', ['courseid' => backup::VAR_COURSEID]);
         $use->annotate_ids('user', 'userid');
 
         // The pictures of the quiz questions: in the course, one item per teacher (their user id).
-        $board->annotate_files('local_oksigeniaclasstools', 'quizimg', null);
+        $board->annotate_files('local_tekoclasstools', 'quizimg', null);
         return $plugin;
     }
 }

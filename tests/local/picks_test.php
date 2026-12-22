@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -23,15 +23,15 @@ require_once(__DIR__ . '/../generator_trait.php');
 /**
  * Tests for the picks of the name picker.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\picks
+ * @covers     \local_tekoclasstools\local\picks
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(picks::class)]
 final class picks_test extends \advanced_testcase {
-    use \local_oksigeniaclasstools\generator_trait;
+    use \local_tekoclasstools\generator_trait;
 
     public function test_a_student_pick_is_recorded_and_counted(): void {
         $this->resetAfterTest();
@@ -54,7 +54,7 @@ final class picks_test extends \advanced_testcase {
         $this->resetAfterTest();
         [$course, $teacher, $students] = $this->make_class(1);
         $id = picks::record($course->id, $students[0]->id, $teacher->id);
-        $DB->set_field('local_oksigeniaclasstools_picks', 'timecreated', time() - 100 * DAYSECS, ['id' => $id]);
+        $DB->set_field('local_tekoclasstools_picks', 'timecreated', time() - 100 * DAYSECS, ['id' => $id]);
         $this->assertSame([], picks::counts($course->id, 90));
         $this->assertSame([$students[0]->id => 1], picks::counts($course->id, 120));
     }

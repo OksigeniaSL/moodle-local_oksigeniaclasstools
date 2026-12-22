@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaclasstools\local\live as local_live;
+use local_tekoclasstools\local\live as local_live;
 
 /**
  * Live sessions: the board that opens and runs one (vote, buzzers, brainstorm, quiz, exit ticket, the phone as a
  * remote), and the devices of the class that join it, with the code only or with their Moodle account.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -95,7 +95,7 @@ class live extends api {
             'show' => $show, 'max' => $max, 'members' => $members, 'pick' => $pick, 'mode' => $mode, 'top' => $top,
             'devtext' => $devtext,
         ]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
         self::require_live();
         $live = local_live::start($course, $USER->id, $params['kind'], $params['identity'], [
             'vote' => $params['vote'],
@@ -186,7 +186,7 @@ class live extends api {
             'secs' => $secs, 'q' => $q, 'max' => $max, 'options' => $options, 'correct' => $correct, 'feel' => $feel,
             'prompts' => $prompts, 'since' => $since,
         ]);
-        self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        self::course($params['courseid'], 'local/tekoclasstools:use');
         self::require_live();
         $live = local_live::control(local_live::mine($params['id'], $USER->id), $params['action'], [
             'device' => $params['device'],
@@ -236,7 +236,7 @@ class live extends api {
     public static function state(int $courseid, int $id, int $since = 0): array {
         global $USER;
         $params = self::validate_parameters(self::state_parameters(), ['courseid' => $courseid, 'id' => $id, 'since' => $since]);
-        self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        self::course($params['courseid'], 'local/tekoclasstools:use');
         self::require_live();
         return self::json(local_live::board_view(local_live::mine($params['id'], $USER->id), $params['since']));
     }

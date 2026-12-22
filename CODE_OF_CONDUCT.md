@@ -52,7 +52,7 @@ an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behaviour may
 be reported in private to the maintainer, with the form at
-<https://github.com/aguatacuperche/moodle-local_oksigeniaclasstools/security/advisories/new>. All complaints will be reviewed and
+<https://github.com/aguatacuperche/moodle-local_tekoclasstools/security/advisories/new>. All complaints will be reviewed and
 investigated promptly and fairly. Maintainers are obligated to respect the
 privacy and security of the reporter of any incident.
 

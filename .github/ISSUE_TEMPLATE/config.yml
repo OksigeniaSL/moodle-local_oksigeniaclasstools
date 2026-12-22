@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: General question or discussion
-    url: https://github.com/aguatacuperche/moodle-local_oksigeniaclasstools/discussions
+    url: https://github.com/aguatacuperche/moodle-local_tekoclasstools/discussions
     about: For how-to questions or general feedback. Keep issues for actionable bugs or feature requests.
   - name: Security vulnerability
-    url: https://github.com/aguatacuperche/moodle-local_oksigeniaclasstools/security/advisories/new
+    url: https://github.com/aguatacuperche/moodle-local_tekoclasstools/security/advisories/new
     about: Report security issues privately — please do not open a public issue. See SECURITY.md for details.

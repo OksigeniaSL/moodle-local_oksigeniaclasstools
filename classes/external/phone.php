@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaclasstools\local\remote as local_remote;
+use local_tekoclasstools\local\remote as local_remote;
 
 /**
  * The teacher's fixed remote, on the phone: it comes with the key of its address and no Moodle session, so the key is
  * what says whose it is.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -40,7 +40,7 @@ class phone extends api {
     private static function remote(string $key): ?\stdClass {
         self::without_session();
         $row = local_remote::by_token(clean_param($key, PARAM_ALPHANUM));
-        return $row && get_config('local_oksigeniaclasstools', 'live') !== '0' ? $row : null;
+        return $row && get_config('local_tekoclasstools', 'live') !== '0' ? $row : null;
     }
 
     /**

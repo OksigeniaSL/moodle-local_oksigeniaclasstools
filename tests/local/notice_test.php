@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Tests for the notice of a live session that students see in Moodle.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\notice
+ * @covers     \local_tekoclasstools\local\notice
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(notice::class)]
 final class notice_test extends \advanced_testcase {
@@ -52,9 +52,9 @@ final class notice_test extends \advanced_testcase {
         $this->setUser($outsider);
         $this->assertSame('', notice::html());
         $this->setUser($student);
-        set_config('livenotice', 0, 'local_oksigeniaclasstools');
+        set_config('livenotice', 0, 'local_tekoclasstools');
         $this->assertSame('', notice::html());
-        set_config('livenotice', 1, 'local_oksigeniaclasstools');
+        set_config('livenotice', 1, 'local_tekoclasstools');
         live::control($live, 'end');
         $this->assertSame('', notice::html());
     }

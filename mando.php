@@ -17,7 +17,7 @@
 /**
  * The fixed remote on the teacher's phone: the address with its key, without logging in.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,8 +26,8 @@ define('NO_MOODLE_COOKIES', true);
 require(__DIR__ . '/../../config.php');
 require_once(__DIR__ . '/lib.php');
 
-use local_oksigeniaclasstools\local\remote;
+use local_tekoclasstools\local\remote;
 
 $token = optional_param('k', '', PARAM_ALPHANUM);
-$on = get_config('local_oksigeniaclasstools', 'live') !== '0' && remote::by_token($token);
-local_oksigeniaclasstools_remote_output($on ? $token : '');
+$on = get_config('local_tekoclasstools', 'live') !== '0' && remote::by_token($token);
+local_tekoclasstools_remote_output($on ? $token : '');

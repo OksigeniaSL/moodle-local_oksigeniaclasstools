@@ -2,9 +2,9 @@
 
 ## Reporting a vulnerability
 
-If you find a security issue in `local_oksigeniaclasstools`, **do not open a public GitHub issue**. Use
+If you find a security issue in `local_tekoclasstools`, **do not open a public GitHub issue**. Use
 GitHub's private vulnerability reporting instead:
-<https://github.com/aguatacuperche/moodle-local_oksigeniaclasstools/security/advisories/new>
+<https://github.com/aguatacuperche/moodle-local_tekoclasstools/security/advisories/new>
 
 Please include the affected plugin version, Moodle and PHP versions, a minimal proof of concept or reproduction
 steps, and your assessment of impact.
@@ -32,7 +32,7 @@ This policy covers the code in this repository: the plugin (PHP) and the board s
 cover Moodle core; for Moodle core issues follow the
 [official Moodle security process](https://docs.moodle.org/en/Reporting_security_issues).
 
-The plugin shows student names and profile photos to users with `local/oksigeniaclasstools:use` in a course, and
+The plugin shows student names and profile photos to users with `local/tekoclasstools:use` in a course, and
 stores picks and teachers' kept tools. Reports about data reaching users who should not see it are in scope.
 
 ## Out of scope

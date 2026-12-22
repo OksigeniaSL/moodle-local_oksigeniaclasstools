@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Questions of the Moodle question bank for a quiz on the board: the multiple choice ones with a single right answer
@@ -23,7 +23,7 @@ namespace local_oksigeniaclasstools\local;
  * are written) and the first picture in it, copied for the teacher (see quizimages); questions that would not fit are
  * left out and counted.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -14,22 +14,22 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
 
 /**
  * Tests for the teacher's stickers: one real use per sticker, course and day, the levels by days, the album and the
  * thresholds, and forgetting them.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\logros
+ * @covers     \local_tekoclasstools\local\logros
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(logros::class)]
 final class logros_test extends \advanced_testcase {
@@ -73,12 +73,12 @@ final class logros_test extends \advanced_testcase {
         );
         $this->assertSame(1, $album['weeks']);
         $this->assertSame(['devices' => 5, 'picks' => 5, 'students' => 8], logros::thresholds());
-        set_config('logros_devices', 12, 'local_oksigeniaclasstools');
+        set_config('logros_devices', 12, 'local_tekoclasstools');
         $this->assertSame(12, logros::thresholds()['devices']);
         $this->assertTrue(logros::on());
-        set_config('logros', 0, 'local_oksigeniaclasstools');
+        set_config('logros', 0, 'local_tekoclasstools');
         $this->assertFalse(logros::on());
-        $this->assertNull(\local_oksigeniaclasstools_album((int) $teacher->id));
+        $this->assertNull(\local_tekoclasstools_album((int) $teacher->id));
     }
 
     public function test_a_sticker_learned_in_its_guided_help(): void {
@@ -101,7 +101,7 @@ final class logros_test extends \advanced_testcase {
         $this->assertSame(0, $tamer['level']);
         $this->assertTrue($tamer['learned']);
         // And privacy forgets it with the course.
-        \local_oksigeniaclasstools\privacy\provider::delete_data_for_all_users_in_context(\context_course::instance($course->id));
+        \local_tekoclasstools\privacy\provider::delete_data_for_all_users_in_context(\context_course::instance($course->id));
         $this->assertSame([], logros::learned((int) $teacher->id));
     }
 
@@ -111,9 +111,9 @@ final class logros_test extends \advanced_testcase {
         $course = $this->getDataGenerator()->create_course();
         logros::record((int) $teacher->id, (int) $course->id, 'cumplemetas');
         $context = \context_course::instance($course->id);
-        $contexts = \local_oksigeniaclasstools\privacy\provider::get_contexts_for_userid((int) $teacher->id)->get_contextids();
+        $contexts = \local_tekoclasstools\privacy\provider::get_contexts_for_userid((int) $teacher->id)->get_contextids();
         $this->assertContains((int) $context->id, array_map('intval', $contexts));
-        \local_oksigeniaclasstools\privacy\provider::delete_data_for_all_users_in_context($context);
+        \local_tekoclasstools\privacy\provider::delete_data_for_all_users_in_context($context);
         $this->assertSame([], logros::days((int) $teacher->id));
     }
 }

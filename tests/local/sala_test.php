@@ -14,23 +14,23 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
 
 /**
  * Tests for the teachers' room: the span it counts (the last weeks or the season on now), who is in it (who wants, also
  * before their first sticker; only teachers can come in), their stickers in the span, the order by name and how many
  * more play.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\sala
+ * @covers     \local_tekoclasstools\local\sala
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(sala::class)]
 final class sala_test extends \advanced_testcase {
@@ -41,9 +41,9 @@ final class sala_test extends \advanced_testcase {
         $this->assertFalse($span['inseason']);
         $this->assertSame(12, $span['weeks']);
         $this->assertSame($now - 12 * WEEKSECS, $span['from']);
-        set_config('sala_weeks', 4, 'local_oksigeniaclasstools');
+        set_config('sala_weeks', 4, 'local_tekoclasstools');
         $this->assertSame(4, sala::span($now)['weeks']);
-        set_config('sala_seasons', "2027-01-07 | Second term\nnot a date\n2026-09-08 | First term", 'local_oksigeniaclasstools');
+        set_config('sala_seasons', "2027-01-07 | Second term\nnot a date\n2026-09-08 | First term", 'local_tekoclasstools');
         $span = sala::span($now);
         $this->assertTrue($span['inseason']);
         $this->assertSame('First term', $span['season']);
@@ -103,8 +103,8 @@ final class sala_test extends \advanced_testcase {
         sala::join((int) $other->id, true);
         $this->assertSame(['learned' => 1, 'before' => 1], sala::room((int) $me->id, $now)['mine']);
         // Said on the row of who looks, and on no other.
-        $notes = array_column(\local_oksigeniaclasstools_sala_view((int) $me->id)['teachers'], 'note', 'id');
-        $component = 'local_oksigeniaclasstools';
+        $notes = array_column(\local_tekoclasstools_sala_view((int) $me->id)['teachers'], 'note', 'id');
+        $component = 'local_tekoclasstools';
         $this->assertSame(
             get_string('sala_mine_learned_one', $component) . ' ' . get_string('sala_mine_before_one', $component),
             $notes[(int) $me->id]
@@ -112,8 +112,8 @@ final class sala_test extends \advanced_testcase {
         $this->assertSame('', $notes[(int) $other->id]);
         // The album says it too, in «My stickers»: 3 of 25, 2 with the classes and 1 in the helps.
         $split = get_string('app_cr_got_split', $component, (object) ['real' => 2, 'learned' => 1]);
-        $this->assertSame($split, \local_oksigeniaclasstools_album((int) $me->id)['split']);
-        $this->assertSame('', \local_oksigeniaclasstools_album((int) $other->id)['split']);
+        $this->assertSame($split, \local_tekoclasstools_album((int) $me->id)['split']);
+        $this->assertSame('', \local_tekoclasstools_album((int) $other->id)['split']);
     }
 
     public function test_only_teachers_can_come_in(): void {
@@ -129,11 +129,11 @@ final class sala_test extends \advanced_testcase {
     public function test_the_room_can_be_turned_off(): void {
         $this->resetAfterTest();
         $this->assertTrue(sala::on());
-        set_config('sala', 0, 'local_oksigeniaclasstools');
+        set_config('sala', 0, 'local_tekoclasstools');
         $this->assertFalse(sala::on());
-        set_config('sala', 1, 'local_oksigeniaclasstools');
-        set_config('logros', 0, 'local_oksigeniaclasstools');
+        set_config('sala', 1, 'local_tekoclasstools');
+        set_config('logros', 0, 'local_tekoclasstools');
         $this->assertFalse(sala::on());
-        $this->assertNull(\local_oksigeniaclasstools_sala(2));
+        $this->assertNull(\local_tekoclasstools_sala(2));
     }
 }

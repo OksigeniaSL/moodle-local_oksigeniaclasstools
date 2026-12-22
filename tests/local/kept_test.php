@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Tests for what teachers keep of each tool in each course.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\kept
+ * @covers     \local_tekoclasstools\local\kept
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(kept::class)]
 final class kept_test extends \advanced_testcase {
@@ -35,7 +35,7 @@ final class kept_test extends \advanced_testcase {
         kept::save($course->id, $user->id, 'scoreboard', '{"teams":[{"score":1}]}');
         kept::save($course->id, $user->id, 'scoreboard', '{"teams":[{"score":5}]}');
         kept::save($course->id, $user->id, 'roscos', '{"sets":[]}');
-        $this->assertSame(2, $DB->count_records('local_oksigeniaclasstools_state', ['courseid' => $course->id]));
+        $this->assertSame(2, $DB->count_records('local_tekoclasstools_state', ['courseid' => $course->id]));
         $this->assertSame(['teams' => [['score' => 5]]], kept::all($course->id, $user->id)['scoreboard']);
         $this->assertSame([], kept::all($course->id, $user->id + 1));
     }

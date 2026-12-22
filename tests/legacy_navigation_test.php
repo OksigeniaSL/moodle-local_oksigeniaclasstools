@@ -14,24 +14,24 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools;
+namespace local_tekoclasstools;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
 require_once(__DIR__ . '/generator_trait.php');
 
 /**
  * Tests for the course link in Moodle 4.3 (no navigation hooks), and that it steps aside when the hooks exist.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     ::local_oksigeniaclasstools_extend_navigation_course
+ * @covers     ::local_tekoclasstools_extend_navigation_course
  */
-#[\PHPUnit\Framework\Attributes\CoversFunction('local_oksigeniaclasstools_extend_navigation_course')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('local_tekoclasstools_extend_navigation_course')]
 final class legacy_navigation_test extends \advanced_testcase {
     use generator_trait;
 
@@ -43,8 +43,8 @@ final class legacy_navigation_test extends \advanced_testcase {
      */
     private function adds_link(\stdClass $course): bool {
         $node = \navigation_node::create('Course');
-        local_oksigeniaclasstools_extend_navigation_course($node, $course, \context_course::instance($course->id));
-        return (bool) $node->get('local_oksigeniaclasstools');
+        local_tekoclasstools_extend_navigation_course($node, $course, \context_course::instance($course->id));
+        return (bool) $node->get('local_tekoclasstools');
     }
 
     public function test_link_only_before_the_hooks_and_only_for_who_can_open_the_board(): void {
@@ -55,7 +55,7 @@ final class legacy_navigation_test extends \advanced_testcase {
         $this->assertSame(!$hooks, $this->adds_link($course));
         $this->setUser($students[0]);
         $this->assertFalse($this->adds_link($course));
-        set_config('students', 1, 'local_oksigeniaclasstools');
+        set_config('students', 1, 'local_tekoclasstools');
         $this->assertSame(!$hooks, $this->adds_link($course));
     }
 }

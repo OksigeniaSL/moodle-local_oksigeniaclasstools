@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * The notice that tells students, in Moodle, that their teacher has opened a live session: a small card at the bottom
  * of the page with «Join», so they need not type a code or scan anything. Shown on the pages of that course (and on
  * pages outside any course) to those enrolled in it who are not teachers there; it can be closed.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -39,12 +39,12 @@ class notice {
         if (during_initial_install() || !isloggedin() || isguestuser() || in_array($PAGE->pagelayout, self::SKIP_LAYOUTS, true)) {
             return '';
         }
-        $off = fn($name) => get_config('local_oksigeniaclasstools', $name) === '0';
+        $off = fn($name) => get_config('local_tekoclasstools', $name) === '0';
         if ($off('live') || $off('livenotice')) {
             return '';
         }
         $sessions = $DB->get_records_select(
-            'local_oksigeniaclasstools_live',
+            'local_tekoclasstools_live',
             "timeend = 0 AND timemodified > ? AND kind <> 'remote' AND userid <> ?",
             [time() - live::IDLE, $USER->id],
             'timecreated DESC',
@@ -58,7 +58,7 @@ class notice {
                 continue;
             }
             $context = \context_course::instance($session->courseid, IGNORE_MISSING);
-            if (!$context || !is_enrolled($context, $USER, '', true) || has_capability('local/oksigeniaclasstools:use', $context)) {
+            if (!$context || !is_enrolled($context, $USER, '', true) || has_capability('local/tekoclasstools:use', $context)) {
                 continue;
             }
             return self::card($session, $context);
@@ -76,10 +76,10 @@ class notice {
     private static function card(\stdClass $session, \context_course $context): string {
         global $PAGE;
         $course = get_course($session->courseid);
-        $kind = get_string('app_lv_kind_' . $session->kind, 'local_oksigeniaclasstools');
-        $url = new \moodle_url('/local/oksigeniaclasstools/join.php', ['c' => $session->code]);
-        $id = 'local-oksigeniaclasstools-live';
-        $join = get_string('livenotice_join', 'local_oksigeniaclasstools');
+        $kind = get_string('app_lv_kind_' . $session->kind, 'local_tekoclasstools');
+        $url = new \moodle_url('/local/tekoclasstools/join.php', ['c' => $session->code]);
+        $id = 'local-tekoclasstools-live';
+        $join = get_string('livenotice_join', 'local_tekoclasstools');
         // Closed once, it does not come back for this session (in this browser tab).
         $PAGE->requires->js_init_code("(function () {
             var card = document.getElementById('$id'); if (!card) { return; }
@@ -95,15 +95,15 @@ class notice {
         return \html_writer::div(
             \html_writer::span('', 'live-dot', ['aria-hidden' => 'true'])
                 . \html_writer::div(
-                    \html_writer::tag('strong', s(get_string('livenotice_title', 'local_oksigeniaclasstools', $kind)))
+                    \html_writer::tag('strong', s(get_string('livenotice_title', 'local_tekoclasstools', $kind)))
                         . \html_writer::span(format_string($course->shortname, true, ['context' => $context])),
                     'live-text'
                 )
                 . \html_writer::link($url, $join, ['class' => 'btn btn-primary'])
                 . \html_writer::tag('button', '&times;', ['type' => 'button', 'class' => 'live-close',
-                    'aria-label' => get_string('livenotice_close', 'local_oksigeniaclasstools'),
-                    'title' => get_string('livenotice_close', 'local_oksigeniaclasstools')]),
-            'local-oksigeniaclasstools-live',
+                    'aria-label' => get_string('livenotice_close', 'local_tekoclasstools'),
+                    'title' => get_string('livenotice_close', 'local_tekoclasstools')]),
+            'local-tekoclasstools-live',
             ['id' => $id, 'role' => 'status', 'data-code' => $session->code]
         );
     }

@@ -17,12 +17,12 @@
 /**
  * Hook callbacks: navigation, and the notice of a live session.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_oksigeniaclasstools;
+namespace local_tekoclasstools;
 
 use core\hook\navigation\primary_extend;
 use core\hook\navigation\secondary_extend;
@@ -42,7 +42,7 @@ class hook_callbacks {
     public static function before_standard_top_of_body_html(
         \core\hook\output\before_standard_top_of_body_html_generation $hook
     ): void {
-        $hook->add_html(\local_oksigeniaclasstools\local\notice::html());
+        $hook->add_html(\local_tekoclasstools\local\notice::html());
     }
 
     /**
@@ -57,17 +57,17 @@ class hook_callbacks {
         if (!$course || $course->id == SITEID) {
             return;
         }
-        require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
-        if (!local_oksigeniaclasstools_mode(\context_course::instance($course->id))) {
+        require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
+        if (!local_tekoclasstools_mode(\context_course::instance($course->id))) {
             return;
         }
         $view = $hook->get_secondaryview();
         $node = navigation_node::create(
-            get_string('navlabel', 'local_oksigeniaclasstools'),
-            new moodle_url('/local/oksigeniaclasstools/index.php', ['id' => $course->id]),
+            get_string('navlabel', 'local_tekoclasstools'),
+            new moodle_url('/local/tekoclasstools/index.php', ['id' => $course->id]),
             navigation_node::TYPE_CUSTOM,
             null,
-            'local_oksigeniaclasstools',
+            'local_tekoclasstools',
             new pix_icon('i/group', '')
         );
         $view->add_node($node, $view->get_children_key_list()[1] ?? null);
@@ -80,32 +80,32 @@ class hook_callbacks {
      */
     public static function primary_extend(primary_extend $hook): void {
         global $PAGE, $SESSION, $USER;
-        if (!get_config('local_oksigeniaclasstools', 'menu') || !isloggedin() || isguestuser()) {
+        if (!get_config('local_tekoclasstools', 'menu') || !isloggedin() || isguestuser()) {
             return;
         }
         $course = $PAGE->course;
         if (
             $course && $course->id != SITEID
-                && has_capability('local/oksigeniaclasstools:use', \context_course::instance($course->id))
+                && has_capability('local/tekoclasstools:use', \context_course::instance($course->id))
         ) {
-            $url = new moodle_url('/local/oksigeniaclasstools/index.php', ['id' => $course->id]);
+            $url = new moodle_url('/local/tekoclasstools/index.php', ['id' => $course->id]);
         } else {
             // Checked once per session.
-            if (!isset($SESSION->local_oksigeniaclasstools_teaches)) {
-                $SESSION->local_oksigeniaclasstools_teaches =
-                    (bool) get_user_capability_course('local/oksigeniaclasstools:use', $USER->id, true, '', '', 1);
+            if (!isset($SESSION->local_tekoclasstools_teaches)) {
+                $SESSION->local_tekoclasstools_teaches =
+                    (bool) get_user_capability_course('local/tekoclasstools:use', $USER->id, true, '', '', 1);
             }
-            if (!$SESSION->local_oksigeniaclasstools_teaches) {
+            if (!$SESSION->local_tekoclasstools_teaches) {
                 return;
             }
-            $url = new moodle_url('/local/oksigeniaclasstools/index.php');
+            $url = new moodle_url('/local/tekoclasstools/index.php');
         }
         $hook->get_primaryview()->add(
-            get_string('navlabel', 'local_oksigeniaclasstools'),
+            get_string('navlabel', 'local_tekoclasstools'),
             $url,
             navigation_node::TYPE_ROOTNODE,
             null,
-            'local_oksigeniaclasstools',
+            'local_tekoclasstools',
             new pix_icon('i/group', '')
         );
     }

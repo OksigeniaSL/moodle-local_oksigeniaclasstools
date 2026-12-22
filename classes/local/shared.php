@@ -14,20 +14,20 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * What teachers share with the whole site (the school): class lists pasted by hand, letter wheels and locks. Every
  * teacher sees them in the same pickers as their own, with the name of whoever shared them; only that teacher can
  * change or remove one, and a manager can remove any. The administrator can turn it all off.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class shared {
     /** The table. */
-    const TABLE = 'local_oksigeniaclasstools_shared';
+    const TABLE = 'local_tekoclasstools_shared';
     /** What can be shared: «Whose turn?» lists, letter wheels and secret-code locks. */
     const KINDS = ['lists', 'roscos', 'locks'];
     /** The longest name. */
@@ -39,7 +39,7 @@ class shared {
      * @return bool
      */
     public static function on(): bool {
-        return get_config('local_oksigeniaclasstools', 'shared') !== '0';
+        return get_config('local_tekoclasstools', 'shared') !== '0';
     }
 
     /**
@@ -93,7 +93,7 @@ class shared {
         if ($id) {
             $row = $DB->get_record(self::TABLE, ['id' => $id, 'kind' => $kind], '*', MUST_EXIST);
             if ((int) $row->userid !== $userid) {
-                throw new \moodle_exception('nopermissions', 'error', '', get_string('shared_change', 'local_oksigeniaclasstools'));
+                throw new \moodle_exception('nopermissions', 'error', '', get_string('shared_change', 'local_tekoclasstools'));
             }
             $DB->update_record(self::TABLE, (object) ['id' => $id, 'name' => $name, 'data' => $data, 'timemodified' => $now]);
             return $id;
@@ -113,7 +113,7 @@ class shared {
         global $DB;
         $row = $DB->get_record(self::TABLE, ['id' => $id], 'id, userid', MUST_EXIST);
         if ((int) $row->userid !== $userid && !$canmanage) {
-            throw new \moodle_exception('nopermissions', 'error', '', get_string('shared_change', 'local_oksigeniaclasstools'));
+            throw new \moodle_exception('nopermissions', 'error', '', get_string('shared_change', 'local_tekoclasstools'));
         }
         $DB->delete_records(self::TABLE, ['id' => $id]);
     }

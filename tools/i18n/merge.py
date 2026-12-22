@@ -16,7 +16,7 @@ for path in sorted(glob.glob(os.path.join(HERE, '*.json'))):
             problems.append(f'{name}: {key} also in {origin[key]} with other text: {merged[key]} vs {val}')
         merged[key], origin[key] = val, name
 def write(lang):
-    p = os.path.join(REPO, 'lang', lang, 'local_oksigeniaclasstools.php')
+    p = os.path.join(REPO, 'lang', lang, 'local_tekoclasstools.php')
     s = open(p, encoding='utf-8').read()
     pre = s[:s.index("$string['")]
     entries = dict((k, e) for e, k in re.findall(r"(\$string\['([^']+)'\] = .*?;\n)", s[s.index("$string['"):], re.S))

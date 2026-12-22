@@ -1,5 +1,5 @@
 /* The notice of a live session for students, at the bottom right of Moodle pages (classes/local/notice.php). */
-.local-oksigeniaclasstools-live {
+.local-tekoclasstools-live {
     position: fixed;
     right: 1rem;
     bottom: 1rem;
@@ -14,25 +14,25 @@
     color: var(--bs-body-color, #1c1a19);
     box-shadow: 0 12px 32px rgba(15, 47, 94, .28);
 }
-.local-oksigeniaclasstools-live .live-dot {
+.local-tekoclasstools-live .live-dot {
     flex: none;
     width: .8rem;
     height: .8rem;
     border-radius: 50%;
     background: #ce1423;
-    animation: local-oksigeniaclasstools-pulse 1.4s ease-in-out infinite;
+    animation: local-tekoclasstools-pulse 1.4s ease-in-out infinite;
 }
-.local-oksigeniaclasstools-live .live-text {
+.local-tekoclasstools-live .live-text {
     display: flex;
     flex-direction: column;
     min-width: 0;
     line-height: 1.25;
 }
-.local-oksigeniaclasstools-live .live-text span {
+.local-tekoclasstools-live .live-text span {
     color: var(--bs-secondary-color, #55514d);
     font-size: .85rem;
 }
-.local-oksigeniaclasstools-live .live-close {
+.local-tekoclasstools-live .live-close {
     border: 0;
     background: none;
     color: var(--bs-secondary-color, #55514d);
@@ -40,14 +40,14 @@
     line-height: 1;
 }
 
-@keyframes local-oksigeniaclasstools-pulse {
+@keyframes local-tekoclasstools-pulse {
     50% {
         opacity: .35;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .local-oksigeniaclasstools-live .live-dot {
+    .local-tekoclasstools-live .live-dot {
         animation: none;
     }
 }

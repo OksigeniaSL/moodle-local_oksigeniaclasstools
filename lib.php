@@ -17,19 +17,19 @@
 /**
  * Library functions: the data the classroom screen needs for a course.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /** Screen modes, from the youngest: one at a time, chosen per course (they change the look and the games' defaults). */
-const LOCAL_OKSIGENIACLASSTOOLS_MODES = ['early', 'primary', 'secondary', 'advanced'];
+const LOCAL_TEKOCLASSTOOLS_MODES = ['early', 'primary', 'secondary', 'advanced'];
 
 /** School levels with built-in sets in the games, from the youngest. */
-const LOCAL_OKSIGENIACLASSTOOLS_LEVELS = ['early', 'primary', 'secondary', 'upper', 'higher'];
+const LOCAL_TEKOCLASSTOOLS_LEVELS = ['early', 'primary', 'secondary', 'upper', 'higher'];
 
 /** The tabs of the board, with the string of their name; the administrator chooses which ones the site shows. */
-const LOCAL_OKSIGENIACLASSTOOLS_TOOLS = [
+const LOCAL_TEKOCLASSTOOLS_TOOLS = [
     'temporizador' => 'app_tab_timer', 'cronometro' => 'app_tab_stopwatch', 'quien' => 'app_tab_picker',
     'grupos' => 'app_tab_groups', 'semaforo' => 'app_tab_noise', 'azar' => 'app_tab_chance', 'juegos' => 'app_tab_games',
     'material' => 'app_tab_materials', 'pizarra' => 'app_tab_board', 'marcador' => 'app_tab_scoreboard',
@@ -37,21 +37,21 @@ const LOCAL_OKSIGENIACLASSTOOLS_TOOLS = [
 ];
 
 /** The games, with the string of their name. */
-const LOCAL_OKSIGENIACLASSTOOLS_GAMES = [
+const LOCAL_TEKOCLASSTOOLS_GAMES = [
     'rosco' => 'app_ro_name', 'simon' => 'app_si_name', 'ahorcado' => 'app_ah_name', 'palabra' => 'app_wo_name',
     'parejas' => 'app_me_pairs', 'codigo' => 'app_lock_name', 'ordenar' => 'app_ord_name', 'clasificar' => 'app_so_name',
     'errores' => 'app_er_name', 'quiensoy' => 'app_wa_name', 'eco' => 'app_ec_name',
 ];
 
 /** The materials, with the string of their name. */
-const LOCAL_OKSIGENIACLASSTOOLS_MATERIALS = [
+const LOCAL_TEKOCLASSTOOLS_MATERIALS = [
     'rods' => 'app_mt_rods', 'tangram' => 'app_mt_tangram', 'line' => 'app_mt_line', 'fractions' => 'app_mt_fractions',
     'geoboard' => 'app_mt_geoboard', 'base10' => 'app_mt_base10', 'balanza' => 'app_mt_balance', 'plano' => 'app_mt_plane',
     'calc' => 'app_mt_calc', 'score' => 'app_mt_score', 'tiempo' => 'app_mt_timeline', 'cuerpos' => 'app_mt_solids',
 ];
 
 /** Tools a student sees when the site opens the board to students (none uses data of the class). */
-const LOCAL_OKSIGENIACLASSTOOLS_STUDENT_TOOLS = [
+const LOCAL_TEKOCLASSTOOLS_STUDENT_TOOLS = [
     'temporizador', 'cronometro', 'azar', 'juegos', 'material', 'pizarra', 'reloj', 'qr',
 ];
 
@@ -62,12 +62,12 @@ const LOCAL_OKSIGENIACLASSTOOLS_STUDENT_TOOLS = [
  * @param context_course $context
  * @return string|null 'teacher', 'student' or null.
  */
-function local_oksigeniaclasstools_mode(context_course $context): ?string {
-    if (has_capability('local/oksigeniaclasstools:use', $context)) {
+function local_tekoclasstools_mode(context_course $context): ?string {
+    if (has_capability('local/tekoclasstools:use', $context)) {
         return 'teacher';
     }
     if (
-        get_config('local_oksigeniaclasstools', 'students') && isloggedin() && !isguestuser()
+        get_config('local_tekoclasstools', 'students') && isloggedin() && !isguestuser()
             && (is_enrolled($context, null, '', true) || is_viewing($context))
     ) {
         return 'student';
@@ -82,14 +82,14 @@ function local_oksigeniaclasstools_mode(context_course $context): ?string {
  * @param context_course $context
  * @return array
  */
-function local_oksigeniaclasstools_student_data(stdClass $course, context_course $context): array {
+function local_tekoclasstools_student_data(stdClass $course, context_course $context): array {
     return [
         'course' => format_string($course->fullname, true, ['context' => $context, 'escape' => false]),
         'back' => (new moodle_url('/course/view.php', ['id' => $course->id]))->out(false),
         'lists' => [],
         'courseid' => (int) $course->id,
         'mode' => 'student',
-        'tools' => LOCAL_OKSIGENIACLASSTOOLS_STUDENT_TOOLS,
+        'tools' => LOCAL_TEKOCLASSTOOLS_STUDENT_TOOLS,
         // Moodle's AJAX service, for the board to send what it has been used for, as on a teacher's board.
         'sesskey' => sesskey(),
         'ajax' => (new moodle_url('/lib/ajax/service.php'))->out(false),
@@ -105,7 +105,7 @@ function local_oksigeniaclasstools_student_data(stdClass $course, context_course
  * @param context_course $context
  * @return int[]|null User ids, or null for everyone.
  */
-function local_oksigeniaclasstools_visible_userids(stdClass $course, context_course $context): ?array {
+function local_tekoclasstools_visible_userids(stdClass $course, context_course $context): ?array {
     global $USER;
     if (has_capability('moodle/site:accessallgroups', $context) || groups_get_course_groupmode($course) != SEPARATEGROUPS) {
         return null;
@@ -125,20 +125,20 @@ function local_oksigeniaclasstools_visible_userids(stdClass $course, context_cou
  * @param stdClass $course
  * @param context_course $context
  */
-function local_oksigeniaclasstools_extend_navigation_course(
+function local_tekoclasstools_extend_navigation_course(
     navigation_node $parentnode,
     stdClass $course,
     context_course $context
 ): void {
-    if (class_exists('\\core\\hook\\navigation\\secondary_extend') || !local_oksigeniaclasstools_mode($context)) {
+    if (class_exists('\\core\\hook\\navigation\\secondary_extend') || !local_tekoclasstools_mode($context)) {
         return;
     }
     $parentnode->add(
-        get_string('navlabel', 'local_oksigeniaclasstools'),
-        new moodle_url('/local/oksigeniaclasstools/index.php', ['id' => $course->id]),
+        get_string('navlabel', 'local_tekoclasstools'),
+        new moodle_url('/local/tekoclasstools/index.php', ['id' => $course->id]),
         navigation_node::TYPE_CUSTOM,
         null,
-        'local_oksigeniaclasstools',
+        'local_tekoclasstools',
         new pix_icon('i/group', '')
     );
 }
@@ -149,11 +149,11 @@ function local_oksigeniaclasstools_extend_navigation_course(
  *
  * @return string
  */
-function local_oksigeniaclasstools_before_standard_top_of_body_html(): string {
+function local_tekoclasstools_before_standard_top_of_body_html(): string {
     if (class_exists('\\core\\hook\\output\\before_standard_top_of_body_html_generation')) {
         return '';
     }
-    return \local_oksigeniaclasstools\local\notice::html();
+    return \local_tekoclasstools\local\notice::html();
 }
 
 /**
@@ -165,7 +165,7 @@ function local_oksigeniaclasstools_before_standard_top_of_body_html(): string {
  * @param string $lastname
  * @return array[] Each one with name and initial.
  */
-function local_oksigeniaclasstools_surnames(string $lastname): array {
+function local_tekoclasstools_surnames(string $lastname): array {
     $particles = ['de', 'del', 'la', 'las', 'los', 'lo', 'el', 'da', 'das', 'do', 'dos', 'di', 'du', 'van', 'von', 'der',
         'den', 'ter', 'le', 'les', 'della', 'dei', 'degli', 'dalla', 'al', 'bin', 'ben', 'mac', 'san', 'santa', 'st'];
     $separators = ['y', 'i', 'e'];
@@ -205,10 +205,10 @@ function local_oksigeniaclasstools_surnames(string $lastname): array {
  * @param context_course $context
  * @return array
  */
-function local_oksigeniaclasstools_data(stdClass $course, context_course $context): array {
+function local_tekoclasstools_data(stdClass $course, context_course $context): array {
     global $DB, $USER, $PAGE;
 
-    $namestyle = get_config('local_oksigeniaclasstools', 'namestyle') ?: 'firstsurname';
+    $namestyle = get_config('local_tekoclasstools', 'namestyle') ?: 'firstsurname';
     $displayname = function (stdClass $user) use ($namestyle): string {
         if ($namestyle === 'full') {
             return fullname($user);
@@ -216,7 +216,7 @@ function local_oksigeniaclasstools_data(stdClass $course, context_course $contex
         if ($namestyle === 'first') {
             return trim($user->firstname);
         }
-        $surnames = local_oksigeniaclasstools_surnames($user->lastname);
+        $surnames = local_tekoclasstools_surnames($user->lastname);
         if ($namestyle === 'initials') {
             return trim($user->firstname . ' ' . implode('', array_column($surnames, 'initial')));
         }
@@ -224,8 +224,8 @@ function local_oksigeniaclasstools_data(stdClass $course, context_course $contex
     };
 
     // Picks in this course during the last days (fair picking and participation).
-    $days = max(1, (int) (get_config('local_oksigeniaclasstools', 'days') ?: 90));
-    $picks = \local_oksigeniaclasstools\local\picks::counts($course->id, $days);
+    $days = max(1, (int) (get_config('local_tekoclasstools', 'days') ?: 90));
+    $picks = \local_tekoclasstools\local\picks::counts($course->id, $days);
 
     // Students: users shown in completion reports (the student role), active enrolments only.
     $students = [];
@@ -269,7 +269,7 @@ function local_oksigeniaclasstools_data(stdClass $course, context_course $contex
                                       FROM {groupings_groups} gg
                                       JOIN {groupings} g ON g.id = gg.groupingid
                                      WHERE g.courseid = ? AND ' . $DB->sql_like('g.idnumber', '?'),
-        [$course->id, \local_oksigeniaclasstools\local\teams::GROUPING_PREFIX . '%']
+        [$course->id, \local_tekoclasstools\local\teams::GROUPING_PREFIX . '%']
     );
     foreach (array_diff_key($groups, array_flip($saved)) as $group) {
         $add(
@@ -300,7 +300,7 @@ function local_oksigeniaclasstools_data(stdClass $course, context_course $contex
     // With separate groups, only the teacher's own groups (like the participants page); never the whole course.
     if (!$separate) {
         $lists[] = ['id' => 'c' . $course->id,
-            'name' => get_string($classes ? 'wholecourse' : 'wholeclass', 'local_oksigeniaclasstools'),
+            'name' => get_string($classes ? 'wholecourse' : 'wholeclass', 'local_tekoclasstools'),
             'students' => array_values($students)];
     }
 
@@ -313,8 +313,8 @@ function local_oksigeniaclasstools_data(stdClass $course, context_course $contex
     }
 
     // What this teacher keeps of each tool in this course.
-    $state = \local_oksigeniaclasstools\local\kept::all($course->id, $USER->id);
-    $live = get_config('local_oksigeniaclasstools', 'live') !== '0';
+    $state = \local_tekoclasstools\local\kept::all($course->id, $USER->id);
+    $live = get_config('local_tekoclasstools', 'live') !== '0';
 
     return [
         'course' => format_string($course->fullname, true, ['context' => $context, 'escape' => false]),
@@ -341,33 +341,33 @@ function local_oksigeniaclasstools_data(stdClass $course, context_course $contex
             'live' => $live,
             'remote' => $live,
             // The teacher's stickers, and the teachers' room, a tap away from the board.
-            'logros' => \local_oksigeniaclasstools\local\logros::on(),
-            'sala' => \local_oksigeniaclasstools\local\sala::on(),
+            'logros' => \local_tekoclasstools\local\logros::on(),
+            'sala' => \local_tekoclasstools\local\sala::on(),
             // Class lists, letter wheels and locks shared with the whole school.
-            'shared' => \local_oksigeniaclasstools\local\shared::on(),
+            'shared' => \local_tekoclasstools\local\shared::on(),
             // Questions of the question bank, the pictures of quiz questions, and words from the glossaries of the
             // course.
             'bank' => true,
             'quizimage' => true,
             'glossary' => true,
             // The AI of the site writing exercises, when there is one and the teacher can use it.
-            'ai' => \local_oksigeniaclasstools\local\ai::available($context),
+            'ai' => \local_tekoclasstools\local\ai::available($context),
             // What the board has been used for (tools, games and materials, and for how long).
             'tally' => true,
         ],
         // Whether the teacher's fixed remote is on, and its address.
-        'remote' => \local_oksigeniaclasstools\local\remote::status((int) $USER->id),
+        'remote' => \local_tekoclasstools\local\remote::status((int) $USER->id),
         // What makes a use real, and the level of each sticker now.
-        'logros' => \local_oksigeniaclasstools\local\logros::on() ? [
-            'thr' => \local_oksigeniaclasstools\local\logros::thresholds(),
-            'learned' => \local_oksigeniaclasstools\local\logros::learned((int) $USER->id),
+        'logros' => \local_tekoclasstools\local\logros::on() ? [
+            'thr' => \local_tekoclasstools\local\logros::thresholds(),
+            'learned' => \local_tekoclasstools\local\logros::learned((int) $USER->id),
             'levels' => (object) array_map(
-                fn($days) => \local_oksigeniaclasstools\local\logros::level($days),
-                \local_oksigeniaclasstools\local\logros::days((int) $USER->id)
+                fn($days) => \local_tekoclasstools\local\logros::level($days),
+                \local_tekoclasstools\local\logros::days((int) $USER->id)
             ),
         ] : null,
         // Where the teacher's pictures of quiz questions are served from.
-        'quizimg' => \local_oksigeniaclasstools\local\quizimages::base($context, (int) $USER->id),
+        'quizimg' => \local_tekoclasstools\local\quizimages::base($context, (int) $USER->id),
     ];
 }
 
@@ -378,21 +378,21 @@ function local_oksigeniaclasstools_data(stdClass $course, context_course $contex
  *
  * @return array
  */
-function local_oksigeniaclasstools_site(): array {
+function local_tekoclasstools_site(): array {
     global $OUTPUT;
     $logo = $OUTPUT->favicon()->out(false);
     if (preg_match('/\.ico(\?|$)/i', $logo) && ($compact = $OUTPUT->get_compact_logo_url(300, 300))) {
         $logo = $compact->out(false);
     }
     // Not saved yet (before the settings page is first stored): all levels.
-    $levels = get_config('local_oksigeniaclasstools', 'levels');
-    $levels = $levels === false ? LOCAL_OKSIGENIACLASSTOOLS_LEVELS : array_values(array_filter(explode(',', $levels)));
+    $levels = get_config('local_tekoclasstools', 'levels');
+    $levels = $levels === false ? LOCAL_TEKOCLASSTOOLS_LEVELS : array_values(array_filter(explode(',', $levels)));
     // The screen mode a course starts in, until the teacher chooses another (the course's own, by its category, is
     // set when the board opens in a course).
-    $mode = local_oksigeniaclasstools_default_mode();
+    $mode = local_tekoclasstools_default_mode();
     // The tools, games and materials the site shows (all of them, until the administrator chooses).
     $chosen = function (string $name, array $all): array {
-        $value = get_config('local_oksigeniaclasstools', $name);
+        $value = get_config('local_tekoclasstools', $name);
         if ($value === false) {
             return array_keys($all);
         }
@@ -400,7 +400,7 @@ function local_oksigeniaclasstools_site(): array {
     };
     // The board's texts («app_» strings), in the user's language with English for anything missing.
     $str = [];
-    foreach (get_string_manager()->load_component_strings('local_oksigeniaclasstools', current_language()) as $key => $text) {
+    foreach (get_string_manager()->load_component_strings('local_tekoclasstools', current_language()) as $key => $text) {
         if (strpos($key, 'app_') === 0) {
             $str[substr($key, 4)] = $text;
         }
@@ -412,13 +412,13 @@ function local_oksigeniaclasstools_site(): array {
         'logo' => $logo,
         'levels' => $levels,
         'mode' => $mode,
-        'tools' => $chosen('tools', LOCAL_OKSIGENIACLASSTOOLS_TOOLS),
-        'games' => $chosen('games', LOCAL_OKSIGENIACLASSTOOLS_GAMES),
-        'materials' => $chosen('materials', LOCAL_OKSIGENIACLASSTOOLS_MATERIALS),
+        'tools' => $chosen('tools', LOCAL_TEKOCLASSTOOLS_TOOLS),
+        'games' => $chosen('games', LOCAL_TEKOCLASSTOOLS_GAMES),
+        'materials' => $chosen('materials', LOCAL_TEKOCLASSTOOLS_MATERIALS),
         'tz' => core_date::get_user_timezone(),
         'lang' => current_language(),
         // The signature of the product: its words and where it leads (null on a site that goes without it).
-        'sign' => \local_oksigeniaclasstools\local\signature::pieces(),
+        'sign' => \local_tekoclasstools\local\signature::pieces(),
         'str' => (object) $str,
     ];
 }
@@ -430,15 +430,15 @@ function local_oksigeniaclasstools_site(): array {
  * @param array|null $data The screen data of the course, or null without a course.
  * @return bool
  */
-function local_oksigeniaclasstools_teaches(?array $data): bool {
+function local_tekoclasstools_teaches(?array $data): bool {
     if ($data !== null) {
         return ($data['mode'] ?? '') === 'teacher';
     }
-    if (has_capability('local/oksigeniaclasstools:use', context_system::instance())) {
+    if (has_capability('local/tekoclasstools:use', context_system::instance())) {
         return true;
     }
     foreach (enrol_get_my_courses(['id']) as $course) {
-        if (has_capability('local/oksigeniaclasstools:use', context_course::instance($course->id))) {
+        if (has_capability('local/tekoclasstools:use', context_course::instance($course->id))) {
             return true;
         }
     }
@@ -455,14 +455,14 @@ function local_oksigeniaclasstools_teaches(?array $data): bool {
  *                    page without the header of Moodle links (js, css and data, the JSON to print); null for whoever may
  *                    not propose.
  */
-function local_oksigeniaclasstools_proposal(string $url = ''): ?array {
+function local_tekoclasstools_proposal(string $url = ''): ?array {
     global $PAGE, $USER;
-    $proposals = \local_oksigeniaclasstools\local\proposals::class;
+    $proposals = \local_tekoclasstools\local\proposals::class;
     $assets = $proposals::assets();
     if (!$assets) {
         return null;
     }
-    $component = 'local_oksigeniaclasstools';
+    $component = 'local_tekoclasstools';
     if ($url === '') {
         $url = $PAGE->has_set_url() ? $PAGE->url->out(false) : qualified_me();
     }
@@ -474,7 +474,7 @@ function local_oksigeniaclasstools_proposal(string $url = ''): ?array {
         'release' => $proposals::release($component),
         'service' => $component . '_proposal_send',
         'notes' => $component . '_notes',
-        'count' => \local_oksigeniaclasstools\local\notes::count($component),
+        'count' => \local_tekoclasstools\local\notes::count($component),
         'keeper' => $proposals::can_read((int) $USER->id, $scope, $component),
     ] + $assets;
 }
@@ -485,8 +485,8 @@ function local_oksigeniaclasstools_proposal(string $url = ''): ?array {
  * @param string $ambito The part of the site of the page (the board does not split the site: unused).
  * @return array Name of the piece => titulo and cadena.
  */
-function local_oksigeniaclasstools_sg_ayudas(string $ambito = ''): array {
-    return \local_oksigeniaclasstools\local\pieces::helps();
+function local_tekoclasstools_sg_ayudas(string $ambito = ''): array {
+    return \local_tekoclasstools\local\pieces::helps();
 }
 
 /**
@@ -496,7 +496,7 @@ function local_oksigeniaclasstools_sg_ayudas(string $ambito = ''): array {
  * @param string $lang Moodle language code.
  * @return string File name in app/content.
  */
-function local_oksigeniaclasstools_content_file(string $lang): string {
+function local_tekoclasstools_content_file(string $lang): string {
     if (!preg_match('/^[a-z]+(_[a-z]+)*$/', $lang)) {
         return 'en.js';
     }
@@ -522,11 +522,11 @@ function local_oksigeniaclasstools_content_file(string $lang): string {
  * category and stage; the last class used; and the fixed remote.
  *
  * @param stdClass[] $courses The courses where the teacher can use the tools (with id, fullname and category).
- * @return array The context of the template local_oksigeniaclasstools/choose.
+ * @return array The context of the template local_tekoclasstools/choose.
  */
-function local_oksigeniaclasstools_choose(array $courses): array {
+function local_tekoclasstools_choose(array $courses): array {
     global $DB, $USER, $OUTPUT, $PAGE;
-    $component = 'local_oksigeniaclasstools';
+    $component = 'local_tekoclasstools';
     $chosen = [];
     $used = [];
     if ($courses) {
@@ -534,7 +534,7 @@ function local_oksigeniaclasstools_choose(array $courses): array {
         $params += ['userid' => $USER->id];
         // What the teacher keeps of the board in each course: the mode chosen, and when it was last used.
         $rows = $DB->get_records_select(
-            'local_oksigeniaclasstools_state',
+            'local_tekoclasstools_state',
             "courseid $in AND userid = :userid",
             $params,
             '',
@@ -543,14 +543,14 @@ function local_oksigeniaclasstools_choose(array $courses): array {
         foreach ($rows as $row) {
             $used[$row->courseid] = max($used[$row->courseid] ?? 0, (int) $row->timemodified);
             $data = $row->tool === 'settings' ? json_decode((string) $row->data, true) : null;
-            if (is_array($data) && in_array($data['mode'] ?? '', LOCAL_OKSIGENIACLASSTOOLS_MODES, true)) {
+            if (is_array($data) && in_array($data['mode'] ?? '', LOCAL_TEKOCLASSTOOLS_MODES, true)) {
                 $chosen[$row->courseid] = $data['mode'];
             }
         }
     }
-    $site = local_oksigeniaclasstools_default_mode();
+    $site = local_tekoclasstools_default_mode();
     // The courses the teacher hid from here (a dining hall, a staff room…): at the end of the page, folded away.
-    $hiddenids = \local_oksigeniaclasstools\local\hidden::ids((int) $USER->id);
+    $hiddenids = \local_tekoclasstools\local\hidden::ids((int) $USER->id);
     $categories = [];
     $cards = [];
     foreach ($courses as $course) {
@@ -561,7 +561,7 @@ function local_oksigeniaclasstools_choose(array $courses): array {
             $categories[$catid] = ['id' => $catid, 'name' => $category ? $category->get_formatted_name() : '',
                 'sort' => $category ? (int) $category->sortorder : 0];
         }
-        $bycategory = local_oksigeniaclasstools_default_mode((int) $course->category);
+        $bycategory = local_tekoclasstools_default_mode((int) $course->category);
         $mode = $chosen[$course->id] ?? $bycategory;
         // Some faces of the class: those with a picture first; without one, their initials.
         $faces = [];
@@ -593,7 +593,7 @@ function local_oksigeniaclasstools_choose(array $courses): array {
         $cards[] = [
             'id' => (int) $course->id,
             'hidden' => in_array((int) $course->id, $hiddenids, true),
-            'url' => (new moodle_url('/local/oksigeniaclasstools/index.php', ['id' => $course->id]))->out(false),
+            'url' => (new moodle_url('/local/tekoclasstools/index.php', ['id' => $course->id]))->out(false),
             'name' => format_string($course->fullname, true, ['context' => $context]),
             'category' => $categories[$catid]['name'],
             'categoryid' => $catid,
@@ -613,7 +613,7 @@ function local_oksigeniaclasstools_choose(array $courses): array {
     // button per stage to see only its courses.
     $modes = array_unique(array_column($cards, 'mode'));
     $stages = [];
-    foreach (LOCAL_OKSIGENIACLASSTOOLS_MODES as $mode) {
+    foreach (LOCAL_TEKOCLASSTOOLS_MODES as $mode) {
         if (in_array($mode, $modes, true)) {
             $stages[] = ['mode' => $mode, 'name' => get_string('mode_' . $mode, $component)];
         }
@@ -625,10 +625,10 @@ function local_oksigeniaclasstools_choose(array $courses): array {
         }
     }
     $filters = array_values(array_map(fn($c) => ['id' => $c['id'], 'name' => $c['name']], $categories));
-    $album = local_oksigeniaclasstools_album((int) $USER->id);
+    $album = local_tekoclasstools_album((int) $USER->id);
     $hour = (int) userdate(time(), '%H');
     $hello = $hour < 14 ? 'choose_hello_morning' : ($hour < 21 ? 'choose_hello_afternoon' : 'choose_hello_evening');
-    $remote = get_config($component, 'live') !== '0' ? \local_oksigeniaclasstools\local\remote::status((int) $USER->id) : null;
+    $remote = get_config($component, 'live') !== '0' ? \local_tekoclasstools\local\remote::status((int) $USER->id) : null;
     return [
         'hello' => get_string($hello, $component, format_string($USER->firstname)),
         'date' => userdate(time(), get_string('strftimedaydate', 'langconfig')),
@@ -644,12 +644,12 @@ function local_oksigeniaclasstools_choose(array $courses): array {
         'ajax' => (new moodle_url('/lib/ajax/service.php'))->out(false),
         'sesskey' => sesskey(),
         'hiddencount' => count(array_filter(array_column($cards, 'hidden'))),
-        'standalone' => (new moodle_url('/local/oksigeniaclasstools/index.php', ['standalone' => 1]))->out(false),
+        'standalone' => (new moodle_url('/local/tekoclasstools/index.php', ['standalone' => 1]))->out(false),
         'remote' => $remote ? ['on' => $remote['on'], 'url' => $remote['url'] ?? ''] : null,
         'album' => $album,
-        'sala' => $album ? local_oksigeniaclasstools_sala((int) $USER->id) : null,
+        'sala' => $album ? local_tekoclasstools_sala((int) $USER->id) : null,
         // The signature of the product, at the foot of the page (null on a site that goes without it).
-        'sign' => \local_oksigeniaclasstools\local\signature::pieces(),
+        'sign' => \local_tekoclasstools\local\signature::pieces(),
     ];
 }
 
@@ -660,11 +660,11 @@ function local_oksigeniaclasstools_choose(array $courses): array {
  * @param int $userid
  * @return array|null joined, count, span, others, json, ajax, sesskey; null when the room is off.
  */
-function local_oksigeniaclasstools_sala(int $userid): ?array {
-    if (!\local_oksigeniaclasstools\local\sala::on()) {
+function local_tekoclasstools_sala(int $userid): ?array {
+    if (!\local_tekoclasstools\local\sala::on()) {
         return null;
     }
-    $view = local_oksigeniaclasstools_sala_view($userid);
+    $view = local_tekoclasstools_sala_view($userid);
     return [
         'joined' => $view['joined'],
         'count' => $view['count'],
@@ -683,9 +683,9 @@ function local_oksigeniaclasstools_sala(int $userid): ?array {
  * @return array joined, count, span, others (texts), teachers (id, name, me, stickers, note: on the row of who looks,
  *     what their «My stickers» has and the room leaves out) and str (the texts of the room)
  */
-function local_oksigeniaclasstools_sala_view(int $userid): array {
-    $component = 'local_oksigeniaclasstools';
-    $room = \local_oksigeniaclasstools\local\sala::room($userid);
+function local_tekoclasstools_sala_view(int $userid): array {
+    $component = 'local_tekoclasstools';
+    $room = \local_tekoclasstools\local\sala::room($userid);
     $span = $room['span'];
     if (!$span['inseason']) {
         $when = get_string('sala_weeks_span', $component, $span['weeks']);
@@ -730,13 +730,13 @@ function local_oksigeniaclasstools_sala_view(int $userid): array {
  * @return array|null got, split (with the classes and in the helps, when some are only learned), json; null when the
  *     stickers are off.
  */
-function local_oksigeniaclasstools_album(int $userid): ?array {
-    if (!\local_oksigeniaclasstools\local\logros::on()) {
+function local_tekoclasstools_album(int $userid): ?array {
+    if (!\local_tekoclasstools\local\logros::on()) {
         return null;
     }
-    $component = 'local_oksigeniaclasstools';
-    $data = \local_oksigeniaclasstools\local\logros::album($userid);
-    $thr = \local_oksigeniaclasstools\local\logros::thresholds();
+    $component = 'local_tekoclasstools';
+    $data = \local_tekoclasstools\local\logros::album($userid);
+    $thr = \local_tekoclasstools\local\logros::thresholds();
     $measure = ['sacanombres' => $thr['picks'], 'repartequipos' => $thr['students'], 'picabilletes' => $thr['devices'],
         'alzatarjetas' => $thr['devices']];
     $items = [];
@@ -779,10 +779,10 @@ function local_oksigeniaclasstools_album(int $userid): ?array {
  * @param int $categoryid The course's category (0 for none).
  * @return string
  */
-function local_oksigeniaclasstools_default_mode(int $categoryid = 0): string {
-    $site = get_config('local_oksigeniaclasstools', 'defaultmode');
-    $site = in_array($site, LOCAL_OKSIGENIACLASSTOOLS_MODES, true) ? $site : 'primary';
-    $map = json_decode((string) get_config('local_oksigeniaclasstools', 'categorymodes'), true);
+function local_tekoclasstools_default_mode(int $categoryid = 0): string {
+    $site = get_config('local_tekoclasstools', 'defaultmode');
+    $site = in_array($site, LOCAL_TEKOCLASSTOOLS_MODES, true) ? $site : 'primary';
+    $map = json_decode((string) get_config('local_tekoclasstools', 'categorymodes'), true);
     if (!$categoryid || !is_array($map) || !$map) {
         return $site;
     }
@@ -792,7 +792,7 @@ function local_oksigeniaclasstools_default_mode(int $categoryid = 0): string {
     }
     // The path is «/top/…/this»: from this one up.
     foreach (array_reverse(array_filter(explode('/', $category->path))) as $id) {
-        if (isset($map[$id]) && in_array($map[$id], LOCAL_OKSIGENIACLASSTOOLS_MODES, true)) {
+        if (isset($map[$id]) && in_array($map[$id], LOCAL_TEKOCLASSTOOLS_MODES, true)) {
             return $map[$id];
         }
     }
@@ -804,34 +804,34 @@ function local_oksigeniaclasstools_default_mode(int $categoryid = 0): string {
  *
  * @param array|null $data
  */
-function local_oksigeniaclasstools_output(?array $data): void {
+function local_tekoclasstools_output(?array $data): void {
     global $OUTPUT;
     $html = file_get_contents(__DIR__ . '/app/index.html');
     // The content of the games and materials (words, alphabet, keyboard, the time in words…) in the user's language.
-    $html = str_replace('content/es.js', 'content/' . local_oksigeniaclasstools_content_file(current_language()), $html);
-    $base = (new moodle_url('/local/oksigeniaclasstools/app/'))->out(false);
+    $html = str_replace('content/es.js', 'content/' . local_tekoclasstools_content_file(current_language()), $html);
+    $base = (new moodle_url('/local/tekoclasstools/app/'))->out(false);
     // The site's icon in the browser tab, as on any other page of the site (the one of the theme or of Appearance).
     $icon = $OUTPUT->favicon()->out(false);
     $html = str_replace('<head>', "<head>\n<base href=\"" . s($base) . "\">\n<link rel=\"icon\" href=\"" . s($icon) . '">', $html);
     // The plugin version in the address of scripts and styles: after each upgrade the browser fetches them again
     // instead of mixing old and new files from its cache.
-    $version = (int) get_config('local_oksigeniaclasstools', 'version');
+    $version = (int) get_config('local_tekoclasstools', 'version');
     $assets = '/(<script src="[a-z0-9\/_-]+\.js|<link rel="stylesheet" href="[a-z0-9\/_-]+\.css)"/i';
     $html = preg_replace($assets, '$1?v=' . $version . '"', $html);
     $flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
-    $site = local_oksigeniaclasstools_site();
+    $site = local_tekoclasstools_site();
     if ($data && !empty($data['courseid'])) {
-        $site['mode'] = local_oksigeniaclasstools_default_mode((int) get_course($data['courseid'])->category);
+        $site['mode'] = local_tekoclasstools_default_mode((int) get_course($data['courseid'])->category);
     }
     // Whether the one who opens it teaches: what is only for teachers (the teacher's guide) shows only to them.
-    $site['teacher'] = local_oksigeniaclasstools_teaches($data);
+    $site['teacher'] = local_tekoclasstools_teaches($data);
     // «Sugerencias», for whoever teaches, from the teacher's guide (the screen is the tool on the board); its pieces
     // with their common names, for the help of each one.
-    $proposal = $site['teacher'] ? local_oksigeniaclasstools_proposal() : null;
+    $proposal = $site['teacher'] ? local_tekoclasstools_proposal() : null;
     if ($proposal) {
         $keys = ['component', 'label', 'tool', 'release', 'service', 'notes', 'count', 'keeper'];
         $site['proposal'] = array_intersect_key($proposal, array_flip($keys));
-        $site['pieces'] = \local_oksigeniaclasstools\local\pieces::board();
+        $site['pieces'] = \local_tekoclasstools\local\pieces::board();
         // The notes of the centre pinned on the pieces of the board show from the start: the piece looks for a button
         // of the tool on the page, and the board draws its own inside the guide.
         $carrier = html_writer::span('', '', [
@@ -867,20 +867,20 @@ function local_oksigeniaclasstools_output(?array $data): void {
  * @param stdClass|null $live
  * @param string $code What came in the address.
  */
-function local_oksigeniaclasstools_join_output(?stdClass $live, string $code): void {
+function local_tekoclasstools_join_output(?stdClass $live, string $code): void {
     global $OUTPUT, $SITE;
     $html = file_get_contents(__DIR__ . '/app/join.html');
-    $base = (new moodle_url('/local/oksigeniaclasstools/app/'))->out(false);
+    $base = (new moodle_url('/local/tekoclasstools/app/'))->out(false);
     $icon = $OUTPUT->favicon()->out(false);
     $html = str_replace('<head>', "<head>\n<base href=\"" . s($base) . "\">\n<link rel=\"icon\" href=\"" . s($icon) . '">', $html);
     $html = str_replace('<html lang="en">', '<html lang="' . s(str_replace('_', '-', current_language())) . '">', $html);
-    $title = s(get_string('jointitle', 'local_oksigeniaclasstools'));
+    $title = s(get_string('jointitle', 'local_tekoclasstools'));
     $html = str_replace('<title>Class tools</title>', '<title>' . $title . '</title>', $html);
-    $version = (int) get_config('local_oksigeniaclasstools', 'version');
+    $version = (int) get_config('local_tekoclasstools', 'version');
     $assets = '/(<script src="[a-z0-9\/_-]+\.js|<link rel="stylesheet" href="[a-z0-9\/_-]+\.css)"/i';
     $html = preg_replace($assets, '$1?v=' . $version . '"', $html);
     $str = [];
-    foreach (get_string_manager()->load_component_strings('local_oksigeniaclasstools', current_language()) as $key => $text) {
+    foreach (get_string_manager()->load_component_strings('local_tekoclasstools', current_language()) as $key => $text) {
         if (strpos($key, 'app_lv_') === 0) {
             $str[substr($key, 4)] = $text;
         }
@@ -889,7 +889,7 @@ function local_oksigeniaclasstools_join_output(?stdClass $live, string $code): v
     // Without their name on the board, a critter and its name, from the content pack of the teacher's language.
     if ($live && $live->identity !== 'moodle') {
         $state = json_decode($live->state, true);
-        $content = local_oksigeniaclasstools_content_file((string) ($state['lang'] ?? 'en'));
+        $content = local_tekoclasstools_content_file((string) ($state['lang'] ?? 'en'));
         $html = str_replace('<script src="join.js', '<script src="critter.js?v=' . $version . '"></script>' . "\n"
             . '<script src="content/' . $content . '?v=' . $version . '"></script>' . "\n" . '<script src="join.js', $html);
     }
@@ -901,10 +901,10 @@ function local_oksigeniaclasstools_join_output(?stdClass $live, string $code): v
         // Moodle's AJAX service: with their account, with the session; with the code only, without any.
         'ajax' => (new moodle_url('/lib/ajax/' . ($moodle ? 'service.php' : 'service-nologin.php')))->out(false),
         'sesskey' => $moodle ? sesskey() : '',
-        'page' => (new moodle_url('/local/oksigeniaclasstools/join.php'))->out(false),
+        'page' => (new moodle_url('/local/tekoclasstools/join.php'))->out(false),
         'site' => format_string($SITE->shortname, true, ['context' => context_system::instance(), 'escape' => false]),
         // The signature of the product, at the foot of the screens that wait (null on a site that goes without it).
-        'sign' => \local_oksigeniaclasstools\local\signature::pieces(),
+        'sign' => \local_tekoclasstools\local\signature::pieces(),
         'str' => (object) $str,
     ];
     $flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES;
@@ -922,20 +922,20 @@ function local_oksigeniaclasstools_join_output(?stdClass $live, string $code): v
  *
  * @param string $token
  */
-function local_oksigeniaclasstools_remote_output(string $token): void {
+function local_tekoclasstools_remote_output(string $token): void {
     global $OUTPUT, $SITE;
     $html = file_get_contents(__DIR__ . '/app/mando.html');
-    $base = (new moodle_url('/local/oksigeniaclasstools/app/'))->out(false);
+    $base = (new moodle_url('/local/tekoclasstools/app/'))->out(false);
     $icon = $OUTPUT->favicon()->out(false);
     $html = str_replace('<head>', "<head>\n<base href=\"" . s($base) . "\">\n<link rel=\"icon\" href=\"" . s($icon) . '">', $html);
     $html = str_replace('<html lang="en">', '<html lang="' . s(str_replace('_', '-', current_language())) . '">', $html);
-    $title = s(get_string('app_rm_title', 'local_oksigeniaclasstools'));
+    $title = s(get_string('app_rm_title', 'local_tekoclasstools'));
     $html = str_replace('<title>Class tools</title>', '<title>' . $title . '</title>', $html);
-    $version = (int) get_config('local_oksigeniaclasstools', 'version');
+    $version = (int) get_config('local_tekoclasstools', 'version');
     $assets = '/(<script src="[a-z0-9\/_-]+\.js|<link rel="stylesheet" href="[a-z0-9\/_-]+\.css)"/i';
     $html = preg_replace($assets, '$1?v=' . $version . '"', $html);
     $str = [];
-    foreach (get_string_manager()->load_component_strings('local_oksigeniaclasstools', current_language()) as $key => $text) {
+    foreach (get_string_manager()->load_component_strings('local_tekoclasstools', current_language()) as $key => $text) {
         if (strpos($key, 'app_lv_') === 0 || strpos($key, 'app_rm_') === 0) {
             $str[substr($key, 4)] = $text;
         }
@@ -970,9 +970,9 @@ function local_oksigeniaclasstools_remote_output(string $token): void {
  * @param array $options
  * @return bool False if there is no such file.
  */
-function local_oksigeniaclasstools_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+function local_tekoclasstools_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
     global $USER;
-    $proposals = \local_oksigeniaclasstools\local\proposals::class;
+    $proposals = \local_tekoclasstools\local\proposals::class;
     if ($context->contextlevel == CONTEXT_SYSTEM && $filearea === $proposals::AREA && count($args) >= 2) {
         require_login();
         if (!$proposals::can_read_id((int) $USER->id, (int) $args[0])) {
@@ -981,7 +981,7 @@ function local_oksigeniaclasstools_pluginfile($course, $cm, $context, $filearea,
         $itemid = (int) array_shift($args);
         $file = get_file_storage()->get_file(
             $context->id,
-            'local_oksigeniaclasstools',
+            'local_tekoclasstools',
             $filearea,
             $itemid,
             '/',
@@ -992,15 +992,15 @@ function local_oksigeniaclasstools_pluginfile($course, $cm, $context, $filearea,
         }
         send_stored_file($file, 0, 0, $forcedownload, ['cacheability' => 'private'] + $options);
     }
-    $area = \local_oksigeniaclasstools\local\quizimages::AREA;
+    $area = \local_tekoclasstools\local\quizimages::AREA;
     if ($context->contextlevel != CONTEXT_COURSE || $filearea !== $area || count($args) < 2) {
         return false;
     }
     require_login($course, false);
-    require_capability('local/oksigeniaclasstools:use', $context);
+    require_capability('local/tekoclasstools:use', $context);
     $itemid = (int) array_shift($args);
     $name = array_pop($args);
-    $file = get_file_storage()->get_file($context->id, 'local_oksigeniaclasstools', $filearea, $itemid, '/', $name);
+    $file = get_file_storage()->get_file($context->id, 'local_tekoclasstools', $filearea, $itemid, '/', $name);
     if (!$file || $file->is_directory()) {
         return false;
     }
@@ -1015,11 +1015,11 @@ function local_oksigeniaclasstools_pluginfile($course, $cm, $context, $filearea,
  * @param string $name tools, games or materials
  * @param string[] $keys The new ones.
  */
-function local_oksigeniaclasstools_show_new(string $name, array $keys): void {
-    $value = get_config('local_oksigeniaclasstools', $name);
+function local_tekoclasstools_show_new(string $name, array $keys): void {
+    $value = get_config('local_tekoclasstools', $name);
     if ($value === false) {
         return;
     }
     $list = array_values(array_filter(explode(',', (string) $value), 'strlen'));
-    set_config($name, implode(',', array_values(array_unique(array_merge($list, $keys)))), 'local_oksigeniaclasstools');
+    set_config($name, implode(',', array_values(array_unique(array_merge($list, $keys)))), 'local_tekoclasstools');
 }

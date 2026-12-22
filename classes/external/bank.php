@@ -14,18 +14,18 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaclasstools\local\bank as local_bank;
+use local_tekoclasstools\local\bank as local_bank;
 
 /**
  * Questions of the Moodle question bank of the course, for the quiz and for the pairs game.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -51,7 +51,7 @@ class bank extends api {
      */
     public static function categories(int $courseid, string $kind = 'quiz'): array {
         $params = self::validate_parameters(self::categories_parameters(), ['courseid' => $courseid, 'kind' => $kind]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
         return ['categories' => local_bank::categories($course, $params['kind'] === 'pairs' ? 'pairs' : 'quiz')];
     }
 
@@ -91,7 +91,7 @@ class bank extends api {
      */
     public static function pairs(int $courseid, int $categoryid): array {
         $params = self::validate_parameters(self::pairs_parameters(), ['courseid' => $courseid, 'categoryid' => $categoryid]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
         return self::json(local_bank::pairs($course, $params['categoryid']));
     }
 
@@ -123,7 +123,7 @@ class bank extends api {
     public static function questions(int $courseid, int $categoryid): array {
         global $USER;
         $params = self::validate_parameters(self::questions_parameters(), ['courseid' => $courseid, 'categoryid' => $categoryid]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
         return self::json(local_bank::questions($course, $params['categoryid'], (int) $USER->id));
     }
 

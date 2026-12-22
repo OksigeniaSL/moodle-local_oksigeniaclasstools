@@ -42,7 +42,7 @@
     // <script type="application/json" id="marandu-proposal"> (or id="proponer"; api::proposal_assets() in Marandu).
     // strings: the texts. send: function (fields) returning a promise; or endpoint: the address of a receiver of the makers
     // of the tool (fields as it takes them, plus producto); or service: the external function of Moodle that keeps it
-    // (local_oksigeniaclasstools_proposal_send by default). css and drawer: the addresses of the sheet and of html2canvas
+    // (local_tekoclasstools_proposal_send by default). css and drawer: the addresses of the sheet and of html2canvas
     // (by default, next to Marandu's in the site). producto, sitio: for a receiver outside Moodle.
     var printed = null;
     function data() {
@@ -74,7 +74,7 @@
         if (name === 'drawer' && d.drawer) {
             return d.drawer;
         }
-        return cfg().wwwroot + '/local/oksigeniaclasstools/proposal/' + (name === 'css' ? 'proposal.css' : 'html2canvas.min.js');
+        return cfg().wwwroot + '/local/tekoclasstools/proposal/' + (name === 'css' ? 'proposal.css' : 'html2canvas.min.js');
     }
     function el(tag, cls, text) {
         var e = document.createElement(tag);
@@ -494,7 +494,7 @@
                 return r.json();
             });
         }
-        return ajax(service || d.service || 'local_oksigeniaclasstools_proposal_send', args);
+        return ajax(service || d.service || 'local_tekoclasstools_proposal_send', args);
     }
 
     // A service of Moodle, as the pages of the site call them.

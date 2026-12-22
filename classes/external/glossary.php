@@ -14,18 +14,18 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaclasstools\local\glossary as local_glossary;
+use local_tekoclasstools\local\glossary as local_glossary;
 
 /**
  * Words from the glossaries of the course, for the word games.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -47,7 +47,7 @@ class glossary extends api {
      */
     public static function glossaries(int $courseid): array {
         $params = self::validate_parameters(self::glossaries_parameters(), ['courseid' => $courseid]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
         return ['ok' => true, 'glossaries' => local_glossary::glossaries($course)];
     }
 
@@ -88,7 +88,7 @@ class glossary extends api {
      */
     public static function words(int $courseid, int $glossaryid): array {
         $params = self::validate_parameters(self::words_parameters(), ['courseid' => $courseid, 'glossaryid' => $glossaryid]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
         return ['ok' => true, 'words' => local_glossary::words($course, $params['glossaryid'])];
     }
 

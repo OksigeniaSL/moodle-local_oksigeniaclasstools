@@ -80,7 +80,7 @@ body:
     id: php-errors
     attributes:
       label: PHP debug output (if any)
-      description: Enable *Site admin → Development → Debugging → DEVELOPER + Display debug messages*, reload, and paste any messages related to `local_oksigeniaclasstools`.
+      description: Enable *Site admin → Development → Debugging → DEVELOPER + Display debug messages*, reload, and paste any messages related to `local_tekoclasstools`.
       render: shell
   - type: textarea
     id: screenshot

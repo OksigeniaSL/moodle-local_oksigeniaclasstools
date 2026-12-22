@@ -14,20 +14,20 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * How much each tool, game and material of the board is used: per course and day, by teachers and by students, how
  * many times it is chosen and how many seconds it is on screen while someone works with it (the board sends it every
  * couple of minutes). For the administrator to see what classes like most and what they leave aside.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tally {
     /** The table. */
-    const TABLE = 'local_oksigeniaclasstools_tally';
+    const TABLE = 'local_tekoclasstools_tally';
     /** The most one sending can add to an item: the board sends every couple of minutes, and when it is closed. */
     const MAXSECONDS = 3600;
     /** The most times chosen one sending can add to an item. */
@@ -46,12 +46,12 @@ class tally {
      */
     public static function known(string $key): bool {
         global $CFG;
-        require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+        require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
         $parts = explode('/', $key);
         if (count($parts) === 1) {
-            return isset(LOCAL_OKSIGENIACLASSTOOLS_TOOLS[$key]);
+            return isset(LOCAL_TEKOCLASSTOOLS_TOOLS[$key]);
         }
-        $inside = ['juegos' => LOCAL_OKSIGENIACLASSTOOLS_GAMES, 'material' => LOCAL_OKSIGENIACLASSTOOLS_MATERIALS];
+        $inside = ['juegos' => LOCAL_TEKOCLASSTOOLS_GAMES, 'material' => LOCAL_TEKOCLASSTOOLS_MATERIALS];
         return count($parts) === 2 && isset($inside[$parts[0]][$parts[1]]);
     }
 
@@ -203,12 +203,12 @@ class tally {
      */
     public static function name(string $key): string {
         global $CFG;
-        require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
-        $component = 'local_oksigeniaclasstools';
+        require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
+        $component = 'local_tekoclasstools';
         [$tool, $part] = array_pad(explode('/', $key, 2), 2, '');
-        $name = get_string(LOCAL_OKSIGENIACLASSTOOLS_TOOLS[$tool], $component);
+        $name = get_string(LOCAL_TEKOCLASSTOOLS_TOOLS[$tool], $component);
         if ($part !== '') {
-            $inside = $tool === 'juegos' ? LOCAL_OKSIGENIACLASSTOOLS_GAMES : LOCAL_OKSIGENIACLASSTOOLS_MATERIALS;
+            $inside = $tool === 'juegos' ? LOCAL_TEKOCLASSTOOLS_GAMES : LOCAL_TEKOCLASSTOOLS_MATERIALS;
             $name .= ' › ' . get_string($inside[$part], $component);
         }
         return $name;

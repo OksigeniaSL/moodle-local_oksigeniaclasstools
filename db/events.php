@@ -17,7 +17,7 @@
 /**
  * Event observers: picks are removed with their course or user.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,6 +25,6 @@
 defined('MOODLE_INTERNAL') || die();
 
 $observers = [
-    ['eventname' => '\core\event\course_deleted', 'callback' => '\local_oksigeniaclasstools\observer::course_deleted'],
-    ['eventname' => '\core\event\user_deleted', 'callback' => '\local_oksigeniaclasstools\observer::user_deleted'],
+    ['eventname' => '\core\event\course_deleted', 'callback' => '\local_tekoclasstools\observer::course_deleted'],
+    ['eventname' => '\core\event\user_deleted', 'callback' => '\local_tekoclasstools\observer::user_deleted'],
 ];

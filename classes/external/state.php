@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
@@ -24,7 +24,7 @@ use core_external\external_value;
  * What a teacher keeps of a tool in a course (scoreboard, letter wheels, quizzes, board pages…), to go on from another
  * computer.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -53,8 +53,8 @@ class state extends api {
     public static function save(int $courseid, string $tool, string $data): array {
         global $USER;
         $params = self::validate_parameters(self::save_parameters(), ['courseid' => $courseid, 'tool' => $tool, 'data' => $data]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
-        \local_oksigeniaclasstools\local\kept::save($course->id, $USER->id, $params['tool'], $params['data']);
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
+        \local_tekoclasstools\local\kept::save($course->id, $USER->id, $params['tool'], $params['data']);
         return ['ok' => true];
     }
 

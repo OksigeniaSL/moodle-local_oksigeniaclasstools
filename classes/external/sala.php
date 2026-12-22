@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaclasstools\local\sala as local_sala;
+use local_tekoclasstools\local\sala as local_sala;
 
 /**
  * The teachers' room: a teacher comes into it or leaves it, and the room as they see it.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -36,8 +36,8 @@ class sala extends api {
      */
     private static function room(): array {
         global $CFG, $USER;
-        require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
-        return self::json(local_oksigeniaclasstools_sala_view((int) $USER->id));
+        require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
+        return self::json(local_tekoclasstools_sala_view((int) $USER->id));
     }
 
     /**
@@ -48,7 +48,7 @@ class sala extends api {
         if (!local_sala::can_join((int) $USER->id)) {
             throw new \required_capability_exception(
                 \context_system::instance(),
-                'local/oksigeniaclasstools:use',
+                'local/tekoclasstools:use',
                 'nopermissions',
                 ''
             );

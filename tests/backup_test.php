@@ -14,9 +14,9 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools;
+namespace local_tekoclasstools;
 
-use local_oksigeniaclasstools\local\tally;
+use local_tekoclasstools\local\tally;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -25,22 +25,22 @@ require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
 require_once($CFG->dirroot . '/backup/util/includes/restore_includes.php');
 require_once($CFG->dirroot . '/backup/moodle2/backup_plan_builder.class.php');
 require_once($CFG->dirroot . '/backup/moodle2/restore_plan_builder.class.php');
-require_once($CFG->dirroot . '/local/oksigeniaclasstools/backup/moodle2/backup_local_oksigeniaclasstools_plugin.class.php');
-require_once($CFG->dirroot . '/local/oksigeniaclasstools/backup/moodle2/restore_local_oksigeniaclasstools_plugin.class.php');
+require_once($CFG->dirroot . '/local/tekoclasstools/backup/moodle2/backup_local_tekoclasstools_plugin.class.php');
+require_once($CFG->dirroot . '/local/tekoclasstools/backup/moodle2/restore_local_tekoclasstools_plugin.class.php');
 
 /**
  * Tests for the course backup: what the board keeps of a course goes with it to the restored course, with users or
  * only the use of the boards without them, and adds up when restored over a course that already has it.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \backup_local_oksigeniaclasstools_plugin
- * @covers     \restore_local_oksigeniaclasstools_plugin
+ * @covers     \backup_local_tekoclasstools_plugin
+ * @covers     \restore_local_tekoclasstools_plugin
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\backup_local_oksigeniaclasstools_plugin::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\restore_local_oksigeniaclasstools_plugin::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\backup_local_tekoclasstools_plugin::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\restore_local_tekoclasstools_plugin::class)]
 final class backup_test extends \advanced_testcase {
     /**
      * A course with a teacher, a student, a group and something of everything the board keeps.
@@ -58,16 +58,16 @@ final class backup_test extends \advanced_testcase {
         $day = (int) userdate(time(), '%Y%m%d', 99, false);
         tally::add_day($course->id, $day, 'student', 'pizarra', 3, 1800);
         tally::add_day($course->id, $day, 'teacher', 'juegos/rosco', 1, 300);
-        $DB->insert_record('local_oksigeniaclasstools_state', (object) ['courseid' => $course->id, 'userid' => $teacher->id,
+        $DB->insert_record('local_tekoclasstools_state', (object) ['courseid' => $course->id, 'userid' => $teacher->id,
             'tool' => 'scoreboard', 'data' => '{"teams":[{"name":"Red","points":4}]}', 'timemodified' => 1000]);
-        $DB->insert_record('local_oksigeniaclasstools_state', (object) ['courseid' => $course->id, 'userid' => $teacher->id,
+        $DB->insert_record('local_tekoclasstools_state', (object) ['courseid' => $course->id, 'userid' => $teacher->id,
             'tool' => 'tarjetas', 'data' => json_encode(['list' => 'g' . $group->id, 'count' => 1]), 'timemodified' => 1000]);
-        $DB->insert_record('local_oksigeniaclasstools_picks', (object) ['courseid' => $course->id, 'userid' => $student->id,
+        $DB->insert_record('local_tekoclasstools_picks', (object) ['courseid' => $course->id, 'userid' => $student->id,
             'teacherid' => $teacher->id, 'timecreated' => time()]);
-        $DB->insert_record('local_oksigeniaclasstools_uses', (object) ['userid' => $teacher->id, 'courseid' => $course->id,
+        $DB->insert_record('local_tekoclasstools_uses', (object) ['userid' => $teacher->id, 'courseid' => $course->id,
             'cromo' => 'tiradados', 'day' => $day, 'week' => (int) date('oW'), 'timecreated' => time()]);
         get_file_storage()->create_file_from_string([
-            'contextid' => \context_course::instance($course->id)->id, 'component' => 'local_oksigeniaclasstools',
+            'contextid' => \context_course::instance($course->id)->id, 'component' => 'local_tekoclasstools',
             'filearea' => 'quizimg', 'itemid' => $teacher->id, 'filepath' => '/', 'filename' => 'frog.png',
         ], 'a picture');
         return [$course, $teacher, $student, $group];
@@ -120,10 +120,10 @@ final class backup_test extends \advanced_testcase {
 
         $this->assertSame([1800, 300], array_map(
             fn($r) => (int) $r->seconds,
-            array_values($DB->get_records('local_oksigeniaclasstools_tally', ['courseid' => $new], 'seconds DESC'))
+            array_values($DB->get_records('local_tekoclasstools_tally', ['courseid' => $new], 'seconds DESC'))
         ));
         $kept = $DB->get_records_menu(
-            'local_oksigeniaclasstools_state',
+            'local_tekoclasstools_state',
             ['courseid' => $new, 'userid' => $teacher->id],
             'tool',
             'tool, data'
@@ -133,16 +133,16 @@ final class backup_test extends \advanced_testcase {
         $group = $DB->get_field('groups', 'id', ['courseid' => $new]);
         $this->assertSame('g' . $group, json_decode($kept['tarjetas'], true)['list']);
         $this->assertTrue($DB->record_exists(
-            'local_oksigeniaclasstools_picks',
+            'local_tekoclasstools_picks',
             ['courseid' => $new, 'userid' => $student->id, 'teacherid' => $teacher->id]
         ));
         $this->assertTrue($DB->record_exists(
-            'local_oksigeniaclasstools_uses',
+            'local_tekoclasstools_uses',
             ['courseid' => $new, 'userid' => $teacher->id, 'cromo' => 'tiradados']
         ));
         $files = get_file_storage()->get_area_files(
             \context_course::instance($new)->id,
-            'local_oksigeniaclasstools',
+            'local_tekoclasstools',
             'quizimg',
             $teacher->id,
             'id',
@@ -157,13 +157,13 @@ final class backup_test extends \advanced_testcase {
         $this->setAdminUser();
         [$course] = $this->make_course();
         $new = $this->backup_and_restore($course->id, false);
-        $this->assertSame(2, $DB->count_records('local_oksigeniaclasstools_tally', ['courseid' => $new]));
+        $this->assertSame(2, $DB->count_records('local_tekoclasstools_tally', ['courseid' => $new]));
         foreach (['state', 'picks', 'uses'] as $table) {
-            $this->assertSame(0, $DB->count_records('local_oksigeniaclasstools_' . $table, ['courseid' => $new]));
+            $this->assertSame(0, $DB->count_records('local_tekoclasstools_' . $table, ['courseid' => $new]));
         }
         $this->assertSame([], get_file_storage()->get_area_files(
             \context_course::instance($new)->id,
-            'local_oksigeniaclasstools',
+            'local_tekoclasstools',
             'quizimg',
             false,
             'id',
@@ -180,14 +180,14 @@ final class backup_test extends \advanced_testcase {
         $this->getDataGenerator()->enrol_user($teacher->id, $other->id, 'editingteacher');
         $day = (int) userdate(time(), '%Y%m%d', 99, false);
         tally::add_day($other->id, $day, 'student', 'pizarra', 1, 60);
-        $DB->insert_record('local_oksigeniaclasstools_state', (object) ['courseid' => $other->id, 'userid' => $teacher->id,
+        $DB->insert_record('local_tekoclasstools_state', (object) ['courseid' => $other->id, 'userid' => $teacher->id,
             'tool' => 'scoreboard', 'data' => '{"newer":true}', 'timemodified' => 2000]);
         $this->backup_and_restore($course->id, true, $other->id);
-        $board = $DB->get_record('local_oksigeniaclasstools_tally', ['courseid' => $other->id, 'who' => 'student',
+        $board = $DB->get_record('local_tekoclasstools_tally', ['courseid' => $other->id, 'who' => 'student',
             'tool' => 'pizarra']);
         $this->assertSame([4, 1860], [(int) $board->opens, (int) $board->seconds]);
         $this->assertSame('{"newer":true}', $DB->get_field(
-            'local_oksigeniaclasstools_state',
+            'local_tekoclasstools_state',
             'data',
             ['courseid' => $other->id, 'userid' => $teacher->id, 'tool' => 'scoreboard']
         ));

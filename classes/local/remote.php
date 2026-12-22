@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * The fixed remote of a teacher: an address for the phone that does not change and needs no login, with a key the
@@ -24,7 +24,7 @@ namespace local_oksigeniaclasstools\local;
  * it turns itself off after the hours without orders that the site chooses. From the phone, the board can also go to
  * another of the teacher's courses.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -70,7 +70,7 @@ class remote {
      */
     public static function get(int $userid): ?\stdClass {
         global $DB;
-        return $DB->get_record('local_oksigeniaclasstools_remote', ['userid' => $userid]) ?: null;
+        return $DB->get_record('local_tekoclasstools_remote', ['userid' => $userid]) ?: null;
     }
 
     /**
@@ -84,7 +84,7 @@ class remote {
         if (strlen($token) !== self::TOKEN_LENGTH || !ctype_alnum($token)) {
             return null;
         }
-        $row = $DB->get_record('local_oksigeniaclasstools_remote', ['token' => $token, 'enabled' => 1]) ?: null;
+        $row = $DB->get_record('local_tekoclasstools_remote', ['token' => $token, 'enabled' => 1]) ?: null;
         return $row && self::alive($row) ? $row : null;
     }
 
@@ -99,7 +99,7 @@ class remote {
         if (!$row->enabled) {
             return false;
         }
-        $setting = get_config('local_oksigeniaclasstools', 'remoteoff');
+        $setting = get_config('local_tekoclasstools', 'remoteoff');
         $hours = $setting === false ? 2 : (int) $setting;
         if ($hours <= 0) {
             return true;
@@ -129,7 +129,7 @@ class remote {
         global $DB;
         do {
             $token = random_string(self::TOKEN_LENGTH);
-        } while ($DB->record_exists('local_oksigeniaclasstools_remote', ['token' => $token]));
+        } while ($DB->record_exists('local_tekoclasstools_remote', ['token' => $token]));
         return $token;
     }
 
@@ -147,7 +147,7 @@ class remote {
         if (!$row) {
             $row = (object) ['userid' => $userid, 'token' => self::new_token(), 'enabled' => (int) $on,
                 'state' => json_encode(['since' => $now]), 'timecreated' => $now, 'timemodified' => $now];
-            $row->id = $DB->insert_record('local_oksigeniaclasstools_remote', $row);
+            $row->id = $DB->insert_record('local_tekoclasstools_remote', $row);
             return $row;
         }
         $row->enabled = (int) $on;
@@ -158,7 +158,7 @@ class remote {
             $state['since'] = $now;
             $row->state = json_encode($state);
         }
-        $DB->update_record('local_oksigeniaclasstools_remote', $row);
+        $DB->update_record('local_tekoclasstools_remote', $row);
         return $row;
     }
 
@@ -174,7 +174,7 @@ class remote {
         $row->token = self::new_token();
         $row->state = json_encode(['since' => time()]);
         $row->timemodified = time();
-        $DB->update_record('local_oksigeniaclasstools_remote', $row);
+        $DB->update_record('local_tekoclasstools_remote', $row);
         return $row;
     }
 
@@ -185,7 +185,7 @@ class remote {
      * @return string
      */
     public static function url(\stdClass $row): string {
-        return (new \moodle_url('/local/oksigeniaclasstools/mando.php', ['k' => $row->token]))->out(false);
+        return (new \moodle_url('/local/tekoclasstools/mando.php', ['k' => $row->token]))->out(false);
     }
 
     /**
@@ -221,7 +221,7 @@ class remote {
         global $DB;
         $row->state = json_encode($state);
         $row->timemodified = time();
-        $DB->update_record('local_oksigeniaclasstools_remote', $row);
+        $DB->update_record('local_tekoclasstools_remote', $row);
     }
 
     /**
@@ -312,7 +312,7 @@ class remote {
         $list = [];
         foreach (enrol_get_users_courses($userid, true, 'id, shortname, fullname') as $course) {
             $context = \context_course::instance($course->id);
-            if (!has_capability('local/oksigeniaclasstools:use', $context, $userid)) {
+            if (!has_capability('local/tekoclasstools:use', $context, $userid)) {
                 continue;
             }
             $name = format_string($course->fullname, true, ['context' => $context, 'escape' => false]);
@@ -417,6 +417,6 @@ class remote {
      */
     public static function delete(int $userid): void {
         global $DB;
-        $DB->delete_records('local_oksigeniaclasstools_remote', ['userid' => $userid]);
+        $DB->delete_records('local_tekoclasstools_remote', ['userid' => $userid]);
     }
 }

@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools;
+namespace local_tekoclasstools;
 
 /**
  * Shared set-up for the tests: a course with a teacher and students, the screen page ready.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -55,6 +55,6 @@ trait generator_trait {
         global $PAGE;
         $PAGE = new \moodle_page();
         $PAGE->set_context(\context_course::instance($course->id));
-        $PAGE->set_url('/local/oksigeniaclasstools/index.php', ['id' => $course->id]);
+        $PAGE->set_url('/local/tekoclasstools/index.php', ['id' => $course->id]);
     }
 }

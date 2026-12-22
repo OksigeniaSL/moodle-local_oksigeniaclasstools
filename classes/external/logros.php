@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaclasstools\local\logros as local_logros;
+use local_tekoclasstools\local\logros as local_logros;
 
 /**
  * The teacher's stickers: a real use of a tool with a class, and the «Now you» of its guided help, done.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -51,7 +51,7 @@ class logros extends api {
     public static function record(int $courseid, string $cromo): array {
         global $USER;
         $params = self::validate_parameters(self::record_parameters(), ['courseid' => $courseid, 'cromo' => $cromo]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
         if (!local_logros::on()) {
             return ['off' => true];
         }
@@ -92,7 +92,7 @@ class logros extends api {
     public static function learn(int $courseid, string $cromo): array {
         global $USER;
         $params = self::validate_parameters(self::learn_parameters(), ['courseid' => $courseid, 'cromo' => $cromo]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
         if (!local_logros::on()) {
             return ['off' => true];
         }

@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * The teacher's stickers («Mis logros»): one per tool, raised a level by real uses with a class (the board says when a
  * use is real, with the thresholds the administrator chooses). At most one use counts per sticker, course and day; the
  * level comes from the different days of use: 1, 3, 8, 20 and 50. Never a ranking between teachers.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -49,7 +49,7 @@ class logros {
      * @return bool
      */
     public static function on(): bool {
-        return get_config('local_oksigeniaclasstools', 'logros') !== '0';
+        return get_config('local_tekoclasstools', 'logros') !== '0';
     }
 
     /**
@@ -58,7 +58,7 @@ class logros {
      * @return array devices (live sessions), picks (whose turn) and students (groups).
      */
     public static function thresholds(): array {
-        $get = fn(string $name, int $default) => max(1, (int) (get_config('local_oksigeniaclasstools', $name) ?: $default));
+        $get = fn(string $name, int $default) => max(1, (int) (get_config('local_tekoclasstools', $name) ?: $default));
         return [
             'devices' => $get('logros_devices', 5),
             'picks' => $get('logros_picks', 5),
@@ -91,7 +91,7 @@ class logros {
     public static function days(int $userid): array {
         global $DB;
         $rows = $DB->get_records_sql(
-            'SELECT cromo, COUNT(DISTINCT day) AS days FROM {local_oksigeniaclasstools_uses} WHERE userid = ? GROUP BY cromo',
+            'SELECT cromo, COUNT(DISTINCT day) AS days FROM {local_tekoclasstools_uses} WHERE userid = ? GROUP BY cromo',
             [$userid]
         );
         return array_map(fn($r) => (int) $r->days, $rows);
@@ -106,7 +106,7 @@ class logros {
     public static function weeks(int $userid): int {
         global $DB;
         return (int) $DB->count_records_sql(
-            'SELECT COUNT(DISTINCT week) FROM {local_oksigeniaclasstools_uses} WHERE userid = ?',
+            'SELECT COUNT(DISTINCT week) FROM {local_tekoclasstools_uses} WHERE userid = ?',
             [$userid]
         );
     }
@@ -129,9 +129,9 @@ class logros {
         $before = self::days($userid)[$cromo] ?? 0;
         $day = (int) userdate($now, '%Y%m%d', 99, false);
         $record = ['userid' => $userid, 'courseid' => $courseid, 'cromo' => $cromo, 'day' => $day];
-        if (!$DB->record_exists('local_oksigeniaclasstools_uses', $record)) {
+        if (!$DB->record_exists('local_tekoclasstools_uses', $record)) {
             try {
-                $DB->insert_record('local_oksigeniaclasstools_uses', (object) ($record + [
+                $DB->insert_record('local_tekoclasstools_uses', (object) ($record + [
                     'week' => (int) date('oW', $now), 'timecreated' => $now,
                 ]));
             } catch (\dml_write_exception $e) {
@@ -157,10 +157,10 @@ class logros {
         if (!isset(self::CROMOS[$cromo])) {
             throw new \moodle_exception('invalidparameter', 'debug');
         }
-        $before = $DB->record_exists('local_oksigeniaclasstools_learnt', ['userid' => $userid, 'cromo' => $cromo]);
+        $before = $DB->record_exists('local_tekoclasstools_learnt', ['userid' => $userid, 'cromo' => $cromo]);
         if (!$before) {
             try {
-                $DB->insert_record('local_oksigeniaclasstools_learnt', (object) [
+                $DB->insert_record('local_tekoclasstools_learnt', (object) [
                     'userid' => $userid, 'courseid' => $courseid, 'cromo' => $cromo, 'timecreated' => time(),
                 ]);
             } catch (\dml_write_exception $e) {
@@ -179,7 +179,7 @@ class logros {
      */
     public static function learned(int $userid): array {
         global $DB;
-        return array_values($DB->get_fieldset_select('local_oksigeniaclasstools_learnt', 'cromo', 'userid = ?', [$userid]));
+        return array_values($DB->get_fieldset_select('local_tekoclasstools_learnt', 'cromo', 'userid = ?', [$userid]));
     }
 
     /**
@@ -211,7 +211,7 @@ class logros {
     public static function delete(int $userid, ?int $courseid = null): void {
         global $DB;
         $where = ['userid' => $userid] + ($courseid ? ['courseid' => $courseid] : []);
-        $DB->delete_records('local_oksigeniaclasstools_uses', $where);
-        $DB->delete_records('local_oksigeniaclasstools_learnt', $where);
+        $DB->delete_records('local_tekoclasstools_uses', $where);
+        $DB->delete_records('local_tekoclasstools_learnt', $where);
     }
 }

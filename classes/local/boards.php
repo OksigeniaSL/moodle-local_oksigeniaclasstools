@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Drawing boards shared with a class: the image is saved in the course (section «Class boards», one folder per class,
  * restricted to its group when the class is a Moodle group) and its students get a Moodle notification.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class boards {
     /** Prefix of the idnumber of the folders, followed by the list id (how a class's folder is found again). */
-    const IDNUMBER_PREFIX = 'oksigeniaclasstools-board-';
+    const IDNUMBER_PREFIX = 'tekoclasstools-board-';
 
     /** Largest image accepted, in bytes. */
     const MAX_BYTES = 8 * 1024 * 1024;
@@ -59,7 +59,7 @@ class boards {
         $titled = $name !== '';
         if (!$titled) {
             $when = userdate(time(), get_string('strftimedatetimeshort', 'core_langconfig'));
-            $name = get_string('boardname', 'local_oksigeniaclasstools', $when);
+            $name = get_string('boardname', 'local_tekoclasstools', $when);
         }
         $cm = self::folder($course, $listid, $class);
         $context = \context_module::instance($cm->id);
@@ -96,7 +96,7 @@ class boards {
      */
     private static function resolve(\stdClass $course, string $listid): array {
         global $CFG, $DB;
-        require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+        require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
         $context = \context_course::instance($course->id);
         $students = array_map('intval', array_keys(get_enrolled_users(
             $context,
@@ -112,7 +112,7 @@ class boards {
         $id = (int) substr($listid, 1);
         $groupid = null;
         if ($kind === 'c' && $id == $course->id) {
-            $name = get_string('wholecourse', 'local_oksigeniaclasstools');
+            $name = get_string('wholecourse', 'local_tekoclasstools');
             $members = $students;
         } else if ($kind === 'g' && ($group = groups_get_group($id)) && $group->courseid == $course->id) {
             $name = format_string($group->name, true, ['context' => $context, 'escape' => false]);
@@ -129,7 +129,7 @@ class boards {
             throw new \moodle_exception('invalidparameter', 'debug');
         }
         $userids = array_values(array_intersect($students, $members));
-        $visible = local_oksigeniaclasstools_visible_userids($course, $context);
+        $visible = local_tekoclasstools_visible_userids($course, $context);
         if ($visible !== null) {
             $userids = array_values(array_intersect($userids, $visible));
         }
@@ -161,7 +161,7 @@ class boards {
             'section' => self::section($course),
             'visible' => 1,
             'visibleoncoursepage' => 1,
-            'name' => get_string('boardfolder', 'local_oksigeniaclasstools', $class['name']),
+            'name' => get_string('boardfolder', 'local_tekoclasstools', $class['name']),
             'intro' => '',
             'introformat' => FORMAT_HTML,
             'display' => FOLDER_DISPLAY_PAGE,
@@ -191,7 +191,7 @@ class boards {
      */
     private static function section(\stdClass $course): int {
         global $DB;
-        $name = get_string('boardsection', 'local_oksigeniaclasstools');
+        $name = get_string('boardsection', 'local_tekoclasstools');
         $section = $DB->get_record('course_sections', ['course' => $course->id, 'name' => $name], 'id, section', IGNORE_MULTIPLE);
         if ($section) {
             return (int) $section->section;
@@ -271,12 +271,12 @@ class boards {
             $a = (object) ['teacher' => fullname($USER), 'course' => $coursename, 'name' => $name,
                 'titled' => !empty($where['titled'])];
             $message = new \core\message\message();
-            $message->component = 'local_oksigeniaclasstools';
+            $message->component = 'local_tekoclasstools';
             $message->name = 'boardshared';
             $message->userfrom = $USER;
             $message->userto = $user;
             $message->subject = self::subject($a, $lang);
-            $message->fullmessage = $strings->get_string('boardshared_body', 'local_oksigeniaclasstools', $a, $lang);
+            $message->fullmessage = $strings->get_string('boardshared_body', 'local_tekoclasstools', $a, $lang);
             $message->fullmessageformat = FORMAT_PLAIN;
             $message->fullmessagehtml = '<p>' . s($message->fullmessage) . '</p>';
             $message->smallmessage = $message->fullmessage;
@@ -290,7 +290,7 @@ class boards {
             }
             $message->notification = 1;
             $message->contexturl = $url->out(false);
-            $message->contexturlname = $strings->get_string('boardshared_link', 'local_oksigeniaclasstools', null, $lang);
+            $message->contexturlname = $strings->get_string('boardshared_link', 'local_tekoclasstools', null, $lang);
             $message->courseid = $course->id;
             if ($mail) {
                 $letters[$lang] = $letters[$lang] ?? self::letter((object) ((array) $a + $where), $url, $picture, $lang);
@@ -317,7 +317,7 @@ class boards {
      */
     public static function letter(\stdClass $a, \moodle_url $url, ?string $picture, string $lang): array {
         $strings = get_string_manager();
-        $say = fn(string $key, $param = null) => $strings->get_string($key, 'local_oksigeniaclasstools', $param, $lang);
+        $say = fn(string $key, $param = null) => $strings->get_string($key, 'local_tekoclasstools', $param, $lang);
         $subject = self::subject($a, $lang);
         // A board with a name of its own is remembered by it: it heads the mail, and the first lines say who and where.
         $titled = !empty($a->titled);
@@ -356,8 +356,8 @@ class boards {
     public static function subject(\stdClass $a, string $lang): string {
         $strings = get_string_manager();
         return !empty($a->titled)
-            ? $strings->get_string('boardshared_subjectnamed', 'local_oksigeniaclasstools', $a, $lang)
-            : $strings->get_string('boardshared_subject', 'local_oksigeniaclasstools', $a->course, $lang);
+            ? $strings->get_string('boardshared_subjectnamed', 'local_tekoclasstools', $a, $lang)
+            : $strings->get_string('boardshared_subject', 'local_tekoclasstools', $a->course, $lang);
     }
 
     /**

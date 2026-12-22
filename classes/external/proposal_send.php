@@ -16,19 +16,19 @@
 
 // Copied from Marandu by kit/proponer: do not edit it here.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaclasstools\local\proposals;
+use local_tekoclasstools\local\proposals;
 
 /**
  * A proposal of improvement from the screen of a tool: what the person would change and the picture of the screen
  * with their marks.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -91,7 +91,7 @@ class proposal_send extends external_api {
         if (isguestuser()) {
             throw new \require_login_exception('A guest does not propose');
         }
-        require_capability('local/oksigeniaclasstools:propose', $context);
+        require_capability('local/tekoclasstools:propose', $context);
         return ['id' => proposals::save(
             (int)$USER->id,
             $params['component'],

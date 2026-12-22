@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/oksigeniaclasstools/db" VERSION="20261012" COMMENT="XMLDB file for local_oksigeniaclasstools"
+<XMLDB PATH="local/tekoclasstools/db" VERSION="20261012" COMMENT="XMLDB file for local_tekoclasstools"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
 >
   <TABLES>
-    <TABLE NAME="local_oksigeniaclasstools_picks" COMMENT="Each time a student is picked on the board (fair picking and participation)">
+    <TABLE NAME="local_tekoclasstools_picks" COMMENT="Each time a student is picked on the board (fair picking and participation)">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -21,7 +21,7 @@
         <INDEX NAME="courseid-timecreated" UNIQUE="false" FIELDS="courseid, timecreated"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_state" COMMENT="What each teacher keeps of each tool in each course (scoreboard, roscos…), to go on from any computer">
+    <TABLE NAME="local_tekoclasstools_state" COMMENT="What each teacher keeps of each tool in each course (scoreboard, roscos…), to go on from any computer">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -39,7 +39,7 @@
         <INDEX NAME="courseid-userid-tool" UNIQUE="true" FIELDS="courseid, userid, tool"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_live" COMMENT="Live sessions: students answer from their devices (votes, team buzzers) or the teacher's phone works as a remote">
+    <TABLE NAME="local_tekoclasstools_live" COMMENT="Live sessions: students answer from their devices (votes, team buzzers) or the teacher's phone works as a remote">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -63,7 +63,7 @@
         <INDEX NAME="timeend-timemodified" UNIQUE="false" FIELDS="timeend, timemodified"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_livein" COMMENT="Who is in a live session (round 0) and what each device answered in each round">
+    <TABLE NAME="local_tekoclasstools_livein" COMMENT="Who is in a live session (round 0) and what each device answered in each round">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="liveid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -76,14 +76,14 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="liveid" TYPE="foreign" FIELDS="liveid" REFTABLE="local_oksigeniaclasstools_live" REFFIELDS="id"/>
+        <KEY NAME="liveid" TYPE="foreign" FIELDS="liveid" REFTABLE="local_tekoclasstools_live" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>
         <INDEX NAME="liveid-round-device" UNIQUE="true" FIELDS="liveid, round, device"/>
         <INDEX NAME="userid" UNIQUE="false" FIELDS="userid"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_remote" COMMENT="The fixed remote of each teacher: the key of its address, whether it is on, and what is going on (open boards, orders)">
+    <TABLE NAME="local_tekoclasstools_remote" COMMENT="The fixed remote of each teacher: the key of its address, whether it is on, and what is going on (open boards, orders)">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The teacher"/>
@@ -101,7 +101,7 @@
         <INDEX NAME="token" UNIQUE="true" FIELDS="token"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_uses" COMMENT="Real uses of the tools with a class, for the teacher's stickers: one per sticker, course and day">
+    <TABLE NAME="local_tekoclasstools_uses" COMMENT="Real uses of the tools with a class, for the teacher's stickers: one per sticker, course and day">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The teacher"/>
@@ -119,7 +119,7 @@
         <INDEX NAME="userid-cromo-courseid-day" UNIQUE="true" FIELDS="userid, cromo, courseid, day"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_learnt" COMMENT="The stickers a teacher has learned: the «Now you» of their guided help, done on the practice board">
+    <TABLE NAME="local_tekoclasstools_learnt" COMMENT="The stickers a teacher has learned: the «Now you» of their guided help, done on the practice board">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The teacher"/>
@@ -135,7 +135,7 @@
         <INDEX NAME="userid-cromo" UNIQUE="true" FIELDS="userid, cromo"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_tally" COMMENT="How much each tool, game and material of the board is used, per course and day, by teachers and by students">
+    <TABLE NAME="local_tekoclasstools_tally" COMMENT="How much each tool, game and material of the board is used, per course and day, by teachers and by students">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -154,7 +154,7 @@
         <INDEX NAME="day" UNIQUE="false" FIELDS="day"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_shared" COMMENT="Class lists, letter wheels and locks a teacher shares with the whole site, for every teacher to use">
+    <TABLE NAME="local_tekoclasstools_shared" COMMENT="Class lists, letter wheels and locks a teacher shares with the whole site, for every teacher to use">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="kind" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="lists, roscos or locks"/>
@@ -172,7 +172,7 @@
         <INDEX NAME="kind-name" UNIQUE="false" FIELDS="kind, name"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_proposal" COMMENT="Proposals of improvement of a tool, with a picture of the screen: who, where and what they would change">
+    <TABLE NAME="local_tekoclasstools_proposal" COMMENT="Proposals of improvement of a tool, with a picture of the screen: who, where and what they would change">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Who proposes it"/>
@@ -217,7 +217,7 @@
         <INDEX NAME="remotestate" UNIQUE="false" FIELDS="remotestate"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_note" COMMENT="Notes pinned on a piece of a screen: of the centre, or the answer to doubts">
+    <TABLE NAME="local_tekoclasstools_note" COMMENT="Notes pinned on a piece of a screen: of the centre, or the answer to doubts">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="component" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="The tool"/>
@@ -244,7 +244,7 @@
         <INDEX NAME="component" UNIQUE="false" FIELDS="component"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaclasstools_help" COMMENT="The help of a piece made from an answer, and how often the help of a piece made it clear">
+    <TABLE NAME="local_tekoclasstools_help" COMMENT="The help of a piece made from an answer, and how often the help of a piece made it clear">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="component" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="The tool"/>

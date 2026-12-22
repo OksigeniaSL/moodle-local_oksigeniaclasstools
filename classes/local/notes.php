@@ -16,7 +16,7 @@
 
 // Copied from Marandu by kit/proponer: do not edit it here.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * «No entiendo algo», the second use of the piece of «Sugerencias»: a person rounds a piece of a screen they do not
@@ -28,16 +28,16 @@ namespace local_oksigeniaclasstools\local;
  * A piece is known by its common name (data-sg-anchor="<screen>.<piece>"), or, without one, by its words on its page.
  * A doubt is a suggestion of the kind «doubt» (proposals), so that it is kept, told and answered like the others.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class notes {
     /** @var string The notes pinned on a piece. */
-    public const TABLE = 'local_oksigeniaclasstools_note';
+    public const TABLE = 'local_tekoclasstools_note';
 
     /** @var string The help a piece got from an answer, and how often the help of a piece made it clear or not. */
-    public const HELP = 'local_oksigeniaclasstools_help';
+    public const HELP = 'local_tekoclasstools_help';
 
     /** @var int A note not seen on its screen for this long, and missed since, has no place. */
     public const LOST = 2 * DAYSECS;
@@ -46,7 +46,7 @@ class notes {
     public const MAX_TEXT = 2000;
 
     /** @var string The plugin. */
-    private const COMPONENT = 'local_oksigeniaclasstools';
+    private const COMPONENT = 'local_tekoclasstools';
 
     /**
      * The key of a piece: its common name; without one, its words.
@@ -313,7 +313,7 @@ class notes {
                 'note' => $body, 'noteid' => $noteid, 'doneby' => $userid, 'timedone' => $now, 'timetold' => null,
                 'timemodified' => $now]);
             // Heard a few seconds later: the time to undo it.
-            $task = new \local_oksigeniaclasstools\task\proposal_tell();
+            $task = new \local_tekoclasstools\task\proposal_tell();
             $task->set_custom_data(['id' => (int)$doubt->id, 'time' => $now]);
             $task->set_next_run_time($now + proposals::UNDO);
             \core\task\manager::queue_adhoc_task($task);

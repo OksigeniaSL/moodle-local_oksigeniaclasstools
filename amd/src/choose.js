@@ -20,7 +20,7 @@
  * to be seen, with their critter and their stickers). The board's own drawing scripts (app/critter.js, cromos.js,
  * logros.js and lib/qrcode.js) are loaded before it, as the board loads them.
  *
- * @module     local_oksigeniaclasstools/choose
+ * @module     local_tekoclasstools/choose
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,13 +28,13 @@
 import Ajax from 'core/ajax';
 
 /**
- * A web service of the board, without its «local_oksigeniaclasstools_».
+ * A web service of the board, without its «local_tekoclasstools_».
  *
  * @param {string} name
  * @param {Object} args
  * @returns {Promise}
  */
-const call = (name, args) => Ajax.call([{methodname: 'local_oksigeniaclasstools_' + name, args}])[0];
+const call = (name, args) => Ajax.call([{methodname: 'local_tekoclasstools_' + name, args}])[0];
 
 const $ = (s) => document.querySelector(s);
 

@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools;
+namespace local_tekoclasstools;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -23,11 +23,11 @@ require_once(__DIR__ . '/generator_trait.php');
 /**
  * Tests for the clean-up when a course or a user is deleted.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\observer
+ * @covers     \local_tekoclasstools\observer
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(observer::class)]
 final class observer_test extends \advanced_testcase {
@@ -40,8 +40,8 @@ final class observer_test extends \advanced_testcase {
         local\picks::record($course->id, $students[0]->id, $teacher->id);
         local\kept::save($course->id, $teacher->id, 'scoreboard', '{}');
         delete_course($course, false);
-        $this->assertSame(0, $DB->count_records('local_oksigeniaclasstools_picks'));
-        $this->assertSame(0, $DB->count_records('local_oksigeniaclasstools_state'));
+        $this->assertSame(0, $DB->count_records('local_tekoclasstools_picks'));
+        $this->assertSame(0, $DB->count_records('local_tekoclasstools_state'));
     }
 
     public function test_deleting_a_user_removes_their_data(): void {
@@ -53,8 +53,8 @@ final class observer_test extends \advanced_testcase {
         local\kept::save($course->id, $teacher->id, 'scoreboard', '{}');
         delete_user($students[0]);
         delete_user($teacher);
-        $this->assertSame(1, $DB->count_records('local_oksigeniaclasstools_picks'));
-        $this->assertSame(0, $DB->count_records('local_oksigeniaclasstools_picks', ['teacherid' => $teacher->id]));
-        $this->assertSame(0, $DB->count_records('local_oksigeniaclasstools_state'));
+        $this->assertSame(1, $DB->count_records('local_tekoclasstools_picks'));
+        $this->assertSame(0, $DB->count_records('local_tekoclasstools_picks', ['teacherid' => $teacher->id]));
+        $this->assertSame(0, $DB->count_records('local_tekoclasstools_state'));
     }
 }

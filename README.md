@@ -10,7 +10,7 @@ weeks, random groups that can become course groups, a scoreboard, chance tools a
 
 https://github.com/user-attachments/assets/eb6fe1a4-66fb-4d34-bb6d-4b03407691c2
 
-Local plugin (`local_oksigeniaclasstools`). It works with any theme and needs no external service: no CDN, no
+Local plugin (`local_tekoclasstools`). It works with any theme and needs no external service: no CDN, no
 tracking, no build step.
 
 [Leer en español](README.es.md)
@@ -89,7 +89,7 @@ group and a cohort with the same students appear once. Separate groups mode is r
 
 - Moodle 4.3 or later, tested on 4.3, 5.2, 5.3 and 6.0dev. From 4.4 the links go in the course bar and the main menu
   (navigation hooks). In 4.3 the link shows in the course's **More** menu, and the main-menu link is not available:
-  admins can add it as a custom menu item (`/local/oksigeniaclasstools/index.php`). Moodle 4.1 and 4.2 cannot hold
+  admins can add it as a custom menu item (`/local/tekoclasstools/index.php`). Moodle 4.1 and 4.2 cannot hold
   the plugin's table names, which are longer than 28 characters.
 - PHP as required by your Moodle.
 - Moodle's AJAX service, as it comes: the board talks to Moodle through its own web services (`db/services.php`).
@@ -109,10 +109,27 @@ group and a cohort with the same students appear once. Separate groups mode is r
 
 ```bash
 cd /path/to/moodle/public/local/
-git clone https://github.com/aguatacuperche/moodle-local_oksigeniaclasstools.git oksigeniaclasstools
+git clone https://github.com/aguatacuperche/moodle-local_tekoclasstools.git tekoclasstools
 ```
 
 Then visit *Site administration → Notifications* to finish the install.
+
+### A site that has the plugin under its old name
+
+Until its version 1.6.1 the component was `local_oksigeniaclasstools`. This plugin is the same one, and takes
+everything from it by itself when it is installed:
+
+1. Update the old plugin to its version 1.6.1, the last one (1.5.0 at least).
+2. Install this one, without removing the old one first. The install copies the tables with their ids, the settings,
+   the permissions of each role, the preferences of each teacher, the pictures, the scheduled tasks, the teachers'
+   tour, and what the board left in the courses (the folders of the boards shared with a class and the groupings saved
+   from the board).
+3. Uninstall the old plugin (*Site administration → Plugins → Plugins overview*): what it still holds is a copy.
+4. The address changes from `/local/oksigeniaclasstools/` to `/local/tekoclasstools/`. The links of the menu of the
+   site are changed by the install; for the ones written by hand in courses, or kept by teachers in their browsers, a
+   permanent redirect in the web server from the old folder to the new one keeps them working.
+
+Backups of courses made with the old plugin do not carry its data into this one.
 
 ## Who decides what
 
@@ -127,14 +144,14 @@ Then visit *Site administration → Notifications* to finish the install.
 | Tools, Games and Materials | All | Which tools, games and materials appear on the board. New ones are added to the choice when the plugin is upgraded. |
 | Notice for students | On | While a live session is open, its students see **Join** on the course pages. |
 | Open the board to students | Off | Students get only the tools without data of the class (games, materials, drawing board, timer, clock, QR): never names, photos, picks or groups, and nothing of theirs is saved. |
-| Share with the school | On | Teachers can share their lists pasted by hand, letter wheels and locks with every teacher of the site. Managers can remove any (capability `local/oksigeniaclasstools:manageshared`). |
+| Share with the school | On | Teachers can share their lists pasted by hand, letter wheels and locks with every teacher of the site. Managers can remove any (capability `local/tekoclasstools:manageshared`). |
 | Video or guide of help | The guide | The address the last step of the teachers' tour opens. Empty: the guide of Classtools, in each teacher's language. |
 | Link in the main menu | On | Inside each course the link is always in the course bar. |
 | Teachers' room | On | On **Which class?**, the teachers who want to appear, with their stickers. Each one decides (at first, no). Needs the stickers on. |
 | Weeks the room counts | 12 | The span of its levels, unless a season is on. |
 | Seasons of the room | None | One per line, «2026-09-08 \| First term»: the room counts from the beginning of the season on now. |
 
-**Roles** — capability `local/oksigeniaclasstools:use` (teacher, non-editing teacher and manager by default)
+**Roles** — capability `local/tekoclasstools:use` (teacher, non-editing teacher and manager by default)
 opens the tools with the students of a course. Saving teams as course groups also needs
 `moodle/course:managegroups`.
 
@@ -142,9 +159,9 @@ opens the tools with the students of a course. Saving teams as course groups als
 something that does not work, marked on a picture of the screen, or rounds a piece they do not understand and gets its
 help at once; if it does not make it clear, they ask, and the answer can stay pinned on that piece for everyone. They
 reach the administrators of the site (or the people of Marandu, when the site has it) and whoever has
-`local/oksigeniaclasstools:proposals` (managers by default), who read, answer and close them in *Site administration →
+`local/tekoclasstools:proposals` (managers by default), who read, answer and close them in *Site administration →
 Reports → Class tools: Suggestions*, with a summary of the ideas each day. Proposing needs
-`local/oksigeniaclasstools:propose` (every account by default; on the board, only teachers see it).
+`local/tekoclasstools:propose` (every account by default; on the board, only teachers see it).
 
 **Teachers** — inside each tool: their own lists, letter wheels, locks, quizzes, songs and board pages, and the options of
 each game. Lists pasted by hand and **who is missing today** stay in their browser; the scoreboard, letter wheels, locks,
@@ -163,21 +180,21 @@ in *Site administration → Appearance → User tours*.
 Four tables and one file area, all covered by the privacy provider (export and deletion) and removed with their
 course or user:
 
-- `local_oksigeniaclasstools_picks`: each time a student is picked (course, student, teacher, time). Deleted every
+- `local_tekoclasstools_picks`: each time a student is picked (course, student, teacher, time). Deleted every
   night once older than the days counted for fair picking.
-- `local_oksigeniaclasstools_state`: what each teacher keeps of each tool in each course.
-- `local_oksigeniaclasstools_live` and `local_oksigeniaclasstools_livein`: live sessions (who opened them and when)
+- `local_tekoclasstools_state`: what each teacher keeps of each tool in each course.
+- `local_tekoclasstools_live` and `local_tekoclasstools_livein`: live sessions (who opened them and when)
   and the answers of each device. With the code only, a device is a random token; anonymous with an account, a
   token from which the user cannot be known, and no user id is kept; by name, the user id. Deleted after a day.
 - The pictures of quiz questions, in the course for the teacher who put them; those that no quiz uses are deleted
   a day later.
-- `local_oksigeniaclasstools_tally`: how many times each tool, game and material was chosen and for how long, per
+- `local_tekoclasstools_tally`: how many times each tool, game and material was chosen and for how long, per
   course and day, on teachers' boards and on students' ones, with no user. The administrator sees it in *Site
   administration → Reports → Use of the boards*. Deleted with its course.
-- `local_oksigeniaclasstools_shared`: the class lists, letter wheels and locks a teacher shares with the school, with
+- `local_tekoclasstools_shared`: the class lists, letter wheels and locks a teacher shares with the school, with
   their author. Exported and deleted with the author's data and deleted with the user; they stay when a course is
   deleted.
-- `local_oksigeniaclasstools_proposal`, `local_oksigeniaclasstools_note` and `local_oksigeniaclasstools_help`: the
+- `local_tekoclasstools_proposal`, `local_tekoclasstools_note` and `local_tekoclasstools_help`: the
   suggestions (who, the page, the text, the browser and the picture of the screen with its marks), the notes pinned on
   the pieces with the questions they answer, and the helps made from an answer. Exported with the user and deleted with
   them: their suggestions and pictures go; what they answered, closed or pinned stays for the school without their name,
@@ -224,8 +241,8 @@ every day. What the first stable release brings:
 The board screen lives in `app/` and is also packaged as a standalone SCORM 1.2 package. `./build.sh` builds the
 installable ZIP in `dist/`. The end of `app/styles.css`, between its two marks, is the reserve for browsers without
 container queries (old classroom whiteboards): `python3 tools/cq_reserve.py` writes it from the rest of the sheet, and
-`./build.sh` stops if it is not up to date. The component name `local_oksigeniaclasstools` never changes, so each release installs
-over the previous one and keeps its data.
+`./build.sh` stops if it is not up to date. The component name is `local_tekoclasstools` since 1.7.0
+(before, `local_oksigeniaclasstools`): each release installs over the previous one and keeps its data.
 
 ## License
 

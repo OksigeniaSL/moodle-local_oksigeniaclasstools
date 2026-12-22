@@ -26,7 +26,7 @@ BANNER = """// This file is part of Moodle - https://moodle.org/
 
 
 def load(lang):
-    path = os.path.join(HERE, 'lang', lang, 'local_oksigeniaclasstools.php')
+    path = os.path.join(HERE, 'lang', lang, 'local_tekoclasstools.php')
     if not os.path.exists(path):
         return {}
     text = open(path, encoding='utf-8').read()

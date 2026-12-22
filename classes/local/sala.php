@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * The teachers' room, on «Which class?»: the colleagues who want to be seen, with their critter and the stickers they
@@ -22,13 +22,13 @@ namespace local_oksigeniaclasstools\local;
  * how many more play with their classes. Each teacher decides whether to appear (at first, no) and can leave whenever
  * they like. Never counts or hours, never ordered by use, never a report on anyone.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sala {
     /** The user preference that says whether the teacher appears in the room. */
-    const PREF = 'local_oksigeniaclasstools_sala';
+    const PREF = 'local_tekoclasstools_sala';
 
     /** The weeks the room counts when there are no seasons. */
     const WEEKS = 12;
@@ -39,7 +39,7 @@ class sala {
      * @return bool
      */
     public static function on(): bool {
-        return logros::on() && get_config('local_oksigeniaclasstools', 'sala') !== '0';
+        return logros::on() && get_config('local_tekoclasstools', 'sala') !== '0';
     }
 
     /**
@@ -49,7 +49,7 @@ class sala {
      */
     public static function seasons(): array {
         $seasons = [];
-        foreach (preg_split('/\R/', (string) get_config('local_oksigeniaclasstools', 'sala_seasons')) as $line) {
+        foreach (preg_split('/\R/', (string) get_config('local_tekoclasstools', 'sala_seasons')) as $line) {
             if (!preg_match('/^\s*(\d{4})-(\d{1,2})-(\d{1,2})\s*(?:\|\s*(.*?))?\s*$/', $line, $m)) {
                 continue;
             }
@@ -79,7 +79,7 @@ class sala {
             $from = $current['from'];
             $weeks = 0;
         } else {
-            $weeks = max(1, (int) (get_config('local_oksigeniaclasstools', 'sala_weeks') ?: self::WEEKS));
+            $weeks = max(1, (int) (get_config('local_tekoclasstools', 'sala_weeks') ?: self::WEEKS));
             $from = $now - $weeks * WEEKSECS;
         }
         return ['from' => $from, 'day' => (int) userdate($from, '%Y%m%d', 99, false),
@@ -103,7 +103,7 @@ class sala {
      * @return bool
      */
     public static function can_join(int $userid): bool {
-        return (bool) get_user_capability_course('local/oksigeniaclasstools:use', $userid, false, '', '', 1);
+        return (bool) get_user_capability_course('local/tekoclasstools:use', $userid, false, '', '', 1);
     }
 
     /**
@@ -133,7 +133,7 @@ class sala {
         $levels = [];
         $rows = $DB->get_recordset_sql(
             'SELECT userid, cromo, COUNT(DISTINCT day) AS days
-               FROM {local_oksigeniaclasstools_uses}
+               FROM {local_tekoclasstools_uses}
               WHERE day >= ?
            GROUP BY userid, cromo',
             [$span['day']]

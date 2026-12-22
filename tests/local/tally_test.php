@@ -14,22 +14,22 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
 
 /**
  * Tests for what the boards are used for: what a board sends adds up per course, day and kind of board, only items of
  * the board count, and the report puts first what students use most.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\tally
+ * @covers     \local_tekoclasstools\local\tally
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(tally::class)]
 final class tally_test extends \advanced_testcase {
@@ -43,7 +43,7 @@ final class tally_test extends \advanced_testcase {
         tally::add($course->id, 'teacher', ['pizarra' => [1, 30]], $now);
         // The next day, a row of its own.
         tally::add($course->id, 'student', ['pizarra' => [1, 15]], $now + DAYSECS);
-        $rows = $DB->get_records('local_oksigeniaclasstools_tally', ['courseid' => $course->id, 'tool' => 'pizarra'], 'day, who');
+        $rows = $DB->get_records('local_tekoclasstools_tally', ['courseid' => $course->id, 'tool' => 'pizarra'], 'day, who');
         $got = array_values(array_map(fn($r) => [(int) $r->day, $r->who, (int) $r->opens, (int) $r->seconds], $rows));
         $this->assertSame([[20261019, 'student', 1, 165], [20261019, 'teacher', 1, 30], [20261020, 'student', 1, 15]], $got);
     }
@@ -63,7 +63,7 @@ final class tally_test extends \advanced_testcase {
             'qr' => [0, 0],
         ]);
         $this->assertSame(2, $added);
-        $table = 'local_oksigeniaclasstools_tally';
+        $table = 'local_tekoclasstools_tally';
         $tools = $DB->get_fieldset_select($table, 'tool', 'courseid = ?', [$course->id]);
         $this->assertEqualsCanonicalizing(['juegos/rosco', 'material/tangram'], $tools);
         $this->assertSame(tally::MAXSECONDS, (int) $DB->get_field($table, 'seconds', ['tool' => 'juegos/rosco']));
@@ -88,8 +88,8 @@ final class tally_test extends \advanced_testcase {
         // In the first course: the board, then the rosco (students), then the timer (only teachers).
         $report = tally::report($one->id, 0);
         $this->assertSame(['pizarra', 'juegos/rosco', 'temporizador'], array_column($report, 'key'));
-        $this->assertSame(['key' => 'juegos/rosco', 'name' => get_string('app_tab_games', 'local_oksigeniaclasstools') . ' › '
-            . get_string('app_ro_name', 'local_oksigeniaclasstools'), 'sopens' => 1, 'sseconds' => 300, 'topens' => 2,
+        $this->assertSame(['key' => 'juegos/rosco', 'name' => get_string('app_tab_games', 'local_tekoclasstools') . ' › '
+            . get_string('app_ro_name', 'local_tekoclasstools'), 'sopens' => 1, 'sseconds' => 300, 'topens' => 2,
             'tseconds' => 900, 'days' => 1], $report[1]);
 
         // In all courses, the rosco adds up and goes first, on two days.
@@ -113,7 +113,7 @@ final class tally_test extends \advanced_testcase {
         tally::add($course->id, 'student', ['pizarra' => [1, 60]]);
         tally::add($other->id, 'student', ['pizarra' => [1, 60]]);
         delete_course($course, false);
-        $this->assertFalse($DB->record_exists('local_oksigeniaclasstools_tally', ['courseid' => $course->id]));
-        $this->assertTrue($DB->record_exists('local_oksigeniaclasstools_tally', ['courseid' => $other->id]));
+        $this->assertFalse($DB->record_exists('local_tekoclasstools_tally', ['courseid' => $course->id]));
+        $this->assertTrue($DB->record_exists('local_tekoclasstools_tally', ['courseid' => $other->id]));
     }
 }

@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaclasstools\local\ai as local_ai;
+use local_tekoclasstools\local\ai as local_ai;
 
 /**
  * Exercises written by the AI of the site: accepting its policy, and asking for some.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -47,9 +47,9 @@ class ai extends api {
     public static function accept(int $courseid): array {
         global $USER;
         $params = self::validate_parameters(self::accept_parameters(), ['courseid' => $courseid]);
-        [, $context] = self::course($params['courseid'], 'local/oksigeniaclasstools:generate');
+        [, $context] = self::course($params['courseid'], 'local/tekoclasstools:generate');
         if (!local_ai::available($context)) {
-            return ['ok' => false, 'error' => get_string('ai_unavailable', 'local_oksigeniaclasstools')];
+            return ['ok' => false, 'error' => get_string('ai_unavailable', 'local_tekoclasstools')];
         }
         local_ai::accept((int) $USER->id, $context);
         return ['ok' => true];
@@ -106,9 +106,9 @@ class ai extends api {
         $params = self::validate_parameters(self::generate_parameters(), [
             'courseid' => $courseid, 'type' => $type, 'level' => $level, 'n' => $n, 'topic' => $topic, 'letters' => $letters,
         ]);
-        [, $context] = self::course($params['courseid'], 'local/oksigeniaclasstools:generate');
+        [, $context] = self::course($params['courseid'], 'local/tekoclasstools:generate');
         if (!local_ai::available($context)) {
-            return ['ok' => false, 'error' => get_string('ai_unavailable', 'local_oksigeniaclasstools')];
+            return ['ok' => false, 'error' => get_string('ai_unavailable', 'local_tekoclasstools')];
         }
         if (!local_ai::accepted((int) $USER->id)) {
             return ['ok' => false, 'policy' => local_ai::policy()];

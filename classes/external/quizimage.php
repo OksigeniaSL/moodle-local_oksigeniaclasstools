@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
@@ -23,7 +23,7 @@ use core_external\external_value;
 /**
  * The picture of a quiz question, kept for the teacher in the course (the board sends it already made smaller).
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -50,9 +50,9 @@ class quizimage extends api {
     public static function save(int $courseid, string $image): array {
         global $USER;
         $params = self::validate_parameters(self::save_parameters(), ['courseid' => $courseid, 'image' => $image]);
-        [, $context] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        [, $context] = self::course($params['courseid'], 'local/tekoclasstools:use');
         $bytes = preg_match('#^data:image/[a-z]+;base64,(.+)$#s', $params['image'], $m) ? base64_decode($m[1], true) : false;
-        $name = \local_oksigeniaclasstools\local\quizimages::save($context, (int) $USER->id, $bytes === false ? '' : $bytes);
+        $name = \local_tekoclasstools\local\quizimages::save($context, (int) $USER->id, $bytes === false ? '' : $bytes);
         return ['ok' => true, 'name' => $name];
     }
 

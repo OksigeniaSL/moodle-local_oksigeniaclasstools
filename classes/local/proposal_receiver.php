@@ -16,7 +16,7 @@
 
 // Copied from Marandu by kit/proponer: do not edit it here.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * The receiver for the suggestions that are about a tool and not about the organization, the one the site sets
@@ -24,7 +24,7 @@ namespace local_oksigeniaclasstools\local;
  * 201 when new and 200 when it already had it (the same site and ref); a GET of its id with the key says how it goes
  * (received, done or turned down) and its answer. 400 and 413 are final; 429 and 5xx, to try again.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -48,7 +48,7 @@ class proposal_receiver {
      * @return string Empty if there is none.
      */
     public static function url(): string {
-        $said = trim((string)get_config('local_oksigeniaclasstools', 'proposalreceiver'));
+        $said = trim((string)get_config('local_tekoclasstools', 'proposalreceiver'));
         return preg_match('~^https://~i', $said) ? rtrim($said, '/') : '';
     }
 

@@ -1055,11 +1055,11 @@
     };
     // Which web services of the board this teacher has here (lib.php says it: what the site turns off is false).
     const hasService = (name) => !!(MOODLE && MOODLE.ajax && MOODLE.services && MOODLE.services[name]);
-    // A web service of the board (db/services.php, without its «local_oksigeniaclasstools_»), through Moodle's AJAX
+    // A web service of the board (db/services.php, without its «local_tekoclasstools_»), through Moodle's AJAX
     // service: the data it answers, or an Error with Moodle's errorcode. Without a session, the board says so.
     const callMoodle = (name, args = {}, { keepalive = false } = {}) => {
         if (!MOODLE || !MOODLE.ajax) { return Promise.reject(new Error('nomoodle')); }
-        const methodname = 'local_oksigeniaclasstools_' + name;
+        const methodname = 'local_tekoclasstools_' + name;
         const url = `${MOODLE.ajax}?sesskey=${encodeURIComponent(MOODLE.sesskey || '')}&info=${methodname}`;
         return fetch(url, {
             method: 'POST', credentials: 'same-origin', keepalive, headers: { 'Content-Type': 'application/json' },

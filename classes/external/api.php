@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_api;
 use core_external\external_single_structure;
@@ -25,7 +25,7 @@ use core_external\external_value;
  * switch of live sessions, and the answers that are a JSON document (the state of a live session, the teachers' room…),
  * too nested and too changing for a fixed structure.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -51,8 +51,8 @@ abstract class api extends external_api {
      * Live sessions and the fixed remote, unless the site turns them off.
      */
     protected static function require_live(): void {
-        if (get_config('local_oksigeniaclasstools', 'live') === '0') {
-            throw new \moodle_exception('livedisabled', 'local_oksigeniaclasstools');
+        if (get_config('local_tekoclasstools', 'live') === '0') {
+            throw new \moodle_exception('livedisabled', 'local_tekoclasstools');
         }
     }
 

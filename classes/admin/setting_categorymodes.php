@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\admin;
+namespace local_tekoclasstools\admin;
 
 /**
  * The screen mode a course starts in, by its category: a choice for each category of the site («Like the site», or
  * «Like the category above» for a subcategory, or one of the modes). Kept as JSON (category id => mode), only for the
  * categories that have one.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -31,9 +31,9 @@ class setting_categorymodes extends \admin_setting {
      */
     public function __construct() {
         parent::__construct(
-            'local_oksigeniaclasstools/categorymodes',
-            get_string('categorymodes', 'local_oksigeniaclasstools'),
-            get_string('categorymodes_desc', 'local_oksigeniaclasstools'),
+            'local_tekoclasstools/categorymodes',
+            get_string('categorymodes', 'local_tekoclasstools'),
+            get_string('categorymodes_desc', 'local_tekoclasstools'),
             ''
         );
     }
@@ -56,7 +56,7 @@ class setting_categorymodes extends \admin_setting {
     public function write_setting($data) {
         $map = [];
         foreach (is_array($data) ? $data : [] as $id => $mode) {
-            if ((int) $id > 0 && in_array($mode, LOCAL_OKSIGENIACLASSTOOLS_MODES, true)) {
+            if ((int) $id > 0 && in_array($mode, LOCAL_TEKOCLASSTOOLS_MODES, true)) {
                 $map[(int) $id] = $mode;
             }
         }
@@ -73,15 +73,15 @@ class setting_categorymodes extends \admin_setting {
     public function output_html($data, $query = '') {
         $map = json_decode((string) $data, true) ?: [];
         $modes = [];
-        foreach (LOCAL_OKSIGENIACLASSTOOLS_MODES as $mode) {
-            $modes[$mode] = get_string('mode_' . $mode, 'local_oksigeniaclasstools');
+        foreach (LOCAL_TEKOCLASSTOOLS_MODES as $mode) {
+            $modes[$mode] = get_string('mode_' . $mode, 'local_tekoclasstools');
         }
         $rows = '';
         foreach (\core_course_category::make_categories_list() as $id => $name) {
             // A subcategory is named with its path («Primary / Year 1»).
             $inherit = strpos($name, ' / ') === false ? 'categorymodes_site' : 'categorymodes_parent';
             $select = \html_writer::select(
-                ['' => get_string($inherit, 'local_oksigeniaclasstools')] + $modes,
+                ['' => get_string($inherit, 'local_tekoclasstools')] + $modes,
                 $this->get_full_name() . '[' . $id . ']',
                 $map[$id] ?? '',
                 false,

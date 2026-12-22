@@ -18,7 +18,7 @@
  * The video or guide of help of the classroom tools, from the last step of the teachers' tour: the one the site chose,
  * or the official page of Classtools in the teacher's language.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,4 +26,4 @@
 require(__DIR__ . '/../../config.php');
 
 require_login();
-redirect(\local_oksigeniaclasstools\local\tour::help_url());
+redirect(\local_tekoclasstools\local\tour::help_url());

@@ -15,18 +15,18 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Version metadata for local_oksigeniaclasstools.
+ * Version metadata for local_tekoclasstools.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->component = 'local_oksigeniaclasstools';
-$plugin->version   = 2026122201;
-$plugin->release   = '1.6.1';
+$plugin->component = 'local_tekoclasstools';
+$plugin->version   = 2026122202;
+$plugin->release   = '1.7.0';
 $plugin->maturity  = MATURITY_STABLE;
 $plugin->requires  = 2023100900; // Moodle 4.3: before it, table names could not be longer than 28 characters.
 $plugin->supported = [403, 503];

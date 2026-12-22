@@ -17,12 +17,12 @@
 /**
  * Event observers.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_oksigeniaclasstools;
+namespace local_tekoclasstools;
 
 /**
  * Removes picks and kept tools when a course or a user is deleted, and what was counted of a deleted course.
@@ -35,9 +35,9 @@ class observer {
      */
     public static function course_deleted(\core\event\course_deleted $event): void {
         global $DB;
-        $DB->delete_records('local_oksigeniaclasstools_picks', ['courseid' => $event->objectid]);
-        $DB->delete_records('local_oksigeniaclasstools_state', ['courseid' => $event->objectid]);
-        \local_oksigeniaclasstools\local\tally::delete_course((int) $event->objectid);
+        $DB->delete_records('local_tekoclasstools_picks', ['courseid' => $event->objectid]);
+        $DB->delete_records('local_tekoclasstools_state', ['courseid' => $event->objectid]);
+        \local_tekoclasstools\local\tally::delete_course((int) $event->objectid);
     }
 
     /**
@@ -47,9 +47,9 @@ class observer {
      */
     public static function user_deleted(\core\event\user_deleted $event): void {
         global $DB;
-        $DB->delete_records('local_oksigeniaclasstools_picks', ['userid' => $event->objectid]);
-        $DB->set_field('local_oksigeniaclasstools_picks', 'teacherid', 0, ['teacherid' => $event->objectid]);
-        $DB->delete_records('local_oksigeniaclasstools_state', ['userid' => $event->objectid]);
-        $DB->delete_records('local_oksigeniaclasstools_shared', ['userid' => $event->objectid]);
+        $DB->delete_records('local_tekoclasstools_picks', ['userid' => $event->objectid]);
+        $DB->set_field('local_tekoclasstools_picks', 'teacherid', 0, ['teacherid' => $event->objectid]);
+        $DB->delete_records('local_tekoclasstools_state', ['userid' => $event->objectid]);
+        $DB->delete_records('local_tekoclasstools_shared', ['userid' => $event->objectid]);
     }
 }

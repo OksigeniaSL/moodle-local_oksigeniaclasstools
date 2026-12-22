@@ -11,7 +11,7 @@ para toda la clase.
 
 https://github.com/user-attachments/assets/e6534d17-944f-4d81-a77c-73291a06ca21
 
-Plugin local (`local_oksigeniaclasstools`). Funciona con cualquier tema y no necesita servicios externos: sin CDN,
+Plugin local (`local_tekoclasstools`). Funciona con cualquier tema y no necesita servicios externos: sin CDN,
 sin seguimiento y sin paso de compilación.
 
 [Read in English](README.md)
@@ -92,7 +92,7 @@ entero. Un grupo y una cohorte con los mismos alumnos aparecen una sola vez. Se 
 - Moodle 4.3 o posterior, probado en 4.3, 5.2, 5.3 y 6.0dev. Desde la 4.4 los enlaces van en la barra del curso y
   en el menú principal (ganchos de navegación). En la 4.3 el enlace aparece en el menú **Más** del curso y no hay
   enlace en el menú principal: el administrador puede añadirlo como elemento de menú personalizado
-  (`/local/oksigeniaclasstools/index.php`). Moodle 4.1 y 4.2 no admiten los nombres de tabla del plugin, que pasan
+  (`/local/tekoclasstools/index.php`). Moodle 4.1 y 4.2 no admiten los nombres de tabla del plugin, que pasan
   de 28 caracteres.
 - PHP, el que pida la versión de Moodle.
 - El servicio AJAX de Moodle, tal como viene: la pizarra habla con Moodle con sus propios servicios web
@@ -113,10 +113,28 @@ entero. Un grupo y una cohorte con los mismos alumnos aparecen una sola vez. Se 
 
 ```bash
 cd /ruta/a/moodle/public/local/
-git clone https://github.com/aguatacuperche/moodle-local_oksigeniaclasstools.git oksigeniaclasstools
+git clone https://github.com/aguatacuperche/moodle-local_tekoclasstools.git tekoclasstools
 ```
 
 Después, *Administración del sitio → Notificaciones* para terminar la instalación.
+
+### Un sitio que tiene el plugin con su nombre anterior
+
+Hasta la versión 1.6.1 el componente era `local_oksigeniaclasstools`. Este plugin es el mismo, y se trae todo lo de
+aquel él solo al instalarse:
+
+1. Actualiza el plugin viejo a su versión 1.6.1, la última (la 1.5.0 como mínimo).
+2. Instala este, sin quitar antes el viejo. La instalación copia las tablas con sus identificadores, los ajustes, los
+   permisos de cada rol, las preferencias de cada profesor, las imágenes, las tareas programadas, el recorrido de
+   profesores y lo que la pizarra dejó en los cursos (las carpetas de las pizarras compartidas con una clase y los
+   agrupamientos guardados desde la pizarra).
+3. Desinstala el plugin viejo (*Administración del sitio → Extensiones → Vista general de extensiones*): lo que
+   conserva es una copia.
+4. La dirección pasa de `/local/oksigeniaclasstools/` a `/local/tekoclasstools/`. Los enlaces del menú del sitio los
+   cambia la instalación; para los escritos a mano en los cursos, o los que los profesores guardan en su navegador,
+   una redirección permanente en el servidor web de la carpeta vieja a la nueva los mantiene.
+
+Las copias de seguridad de cursos hechas con el plugin viejo no traen sus datos a este.
 
 ## Lo que decide cada uno
 
@@ -132,14 +150,14 @@ Después, *Administración del sitio → Notificaciones* para terminar la instal
 | Herramientas, Juegos y Materiales | Todo | Qué herramientas, juegos y materiales aparecen en la pantalla. Los nuevos se añaden a la selección al actualizar el plugin. |
 | Aviso a los alumnos | Activado | Mientras hay una sesión en vivo abierta, sus alumnos ven **Entrar** en las páginas del curso. |
 | Abrir la pantalla a los alumnos | Desactivado | Los alumnos solo tienen las herramientas sin datos de la clase (juegos, material, pizarra, temporizador, reloj, QR): nunca nombres, fotos, sorteos ni grupos, y no se guarda nada suyo. |
-| Compartir con el centro | Activado | Los profesores pueden compartir sus listas pegadas a mano, ruedas de letras y candados con todos los profesores del sitio. Los gestores pueden quitar cualquiera (capacidad `local/oksigeniaclasstools:manageshared`). |
+| Compartir con el centro | Activado | Los profesores pueden compartir sus listas pegadas a mano, ruedas de letras y candados con todos los profesores del sitio. Los gestores pueden quitar cualquiera (capacidad `local/tekoclasstools:manageshared`). |
 | Vídeo o guía de ayuda | La guía | La dirección que abre el último paso del recorrido de profesores. Vacío: la guía de Classtools, en el idioma de cada profesor. |
 | Enlace en el menú principal | Activado | Dentro de cada curso el enlace está siempre en la barra del curso. |
 | Sala de profes | Activada | En **¿Con qué clase?**, los profesores que quieran aparecer, con sus cromos. Cada uno decide (de partida, no). Necesita los cromos encendidos. |
 | Semanas que cuenta la sala | 12 | El tiempo de sus niveles, salvo que haya una temporada en curso. |
 | Temporadas de la sala | Ninguna | Una por línea, «2026-09-08 \| Primer trimestre»: la sala cuenta desde el comienzo de la temporada en curso. |
 
-**Roles**: la capacidad `local/oksigeniaclasstools:use` (por defecto profesor, profesor sin permiso de edición y
+**Roles**: la capacidad `local/tekoclasstools:use` (por defecto profesor, profesor sin permiso de edición y
 gestor) abre las herramientas con los alumnos de un curso. Guardar equipos como grupos del curso necesita además
 `moodle/course:managegroups`.
 
@@ -147,9 +165,9 @@ gestor) abre las herramientas con los alumnos de un curso. Guardar equipos como 
 algo que no funciona, marcado sobre una captura de la pantalla, o rodea una pieza que no entiende y le sale su ayuda al
 momento; si no le aclara, pregunta, y la respuesta puede quedarse pegada en esa pieza para todos. Les llegan a los
 administradores del sitio (o a las personas de Marandu, si el sitio lo tiene) y a quien tenga
-`local/oksigeniaclasstools:proposals` (por defecto, los gestores), que las leen, responden y cierran en *Administración
+`local/tekoclasstools:proposals` (por defecto, los gestores), que las leen, responden y cierran en *Administración
 del sitio → Informes → Herramientas de clase: Sugerencias*, con un resumen de las ideas cada día. Proponer necesita
-`local/oksigeniaclasstools:propose` (por defecto, toda cuenta; en la pizarra solo la ven los profesores).
+`local/tekoclasstools:propose` (por defecto, toda cuenta; en la pizarra solo la ven los profesores).
 
 **Profesores**: dentro de cada herramienta, sus propias listas, ruedas de letras, candados, concursos, canciones y páginas de
 la pizarra, y las opciones de cada juego. Las listas pegadas a mano y **¿Quién falta hoy?** se quedan en su navegador;
@@ -169,22 +187,22 @@ puede editar o desactivar en *Administración del sitio → Apariencia → Recor
 Cuatro tablas y un área de archivos, todas cubiertas por el proveedor de privacidad (exportación y borrado) y que se
 borran con su curso o su usuario:
 
-- `local_oksigeniaclasstools_picks`: cada vez que sale un alumno (curso, alumno, profesor, hora). Se borra cada
+- `local_tekoclasstools_picks`: cada vez que sale un alumno (curso, alumno, profesor, hora). Se borra cada
   noche lo que pasa de los días que cuentan para el sorteo justo.
-- `local_oksigeniaclasstools_state`: lo que guarda cada profesor de cada herramienta en cada curso.
-- `local_oksigeniaclasstools_live` y `local_oksigeniaclasstools_livein`: las sesiones en vivo (quién las abrió y
+- `local_tekoclasstools_state`: lo que guarda cada profesor de cada herramienta en cada curso.
+- `local_tekoclasstools_live` y `local_tekoclasstools_livein`: las sesiones en vivo (quién las abrió y
   cuándo) y las respuestas de cada dispositivo. Solo con el código, un dispositivo es un identificador al azar;
   anónimo con cuenta, un identificador del que no se puede saber el usuario, y no se guarda ningún id de usuario; con
   nombre, el id del usuario. Se borran al cabo de un día.
 - Las imágenes de las preguntas del concurso, en el curso y para el profesor que las puso; las que no usa ningún
   concurso se borran al día siguiente.
-- `local_oksigeniaclasstools_tally`: cuántas veces se eligió cada herramienta, juego y material y cuánto tiempo, por
+- `local_tekoclasstools_tally`: cuántas veces se eligió cada herramienta, juego y material y cuánto tiempo, por
   curso y día, en las pizarras de los profesores y en las de los alumnos, sin usuario. El administrador lo ve en
   *Administración del sitio → Informes → Uso de las pizarras*. Se borra con su curso.
-- `local_oksigeniaclasstools_shared`: las listas de clase, ruedas de letras y candados que un profesor comparte con el
+- `local_tekoclasstools_shared`: las listas de clase, ruedas de letras y candados que un profesor comparte con el
   centro, con su autor. Se exportan y se borran con los datos del autor y se borran con el usuario; se quedan aunque se
   borre un curso.
-- `local_oksigeniaclasstools_proposal`, `local_oksigeniaclasstools_note` y `local_oksigeniaclasstools_help`: las
+- `local_tekoclasstools_proposal`, `local_tekoclasstools_note` y `local_tekoclasstools_help`: las
   sugerencias (quién, la página, el texto, el navegador y la captura de la pantalla con sus marcas), las notas pegadas en
   las piezas con las dudas que responden, y las ayudas hechas con una respuesta. Se exportan con el usuario y se borran
   con él: sus sugerencias y sus capturas se van; lo que respondió, cerró o pegó se queda para el centro sin su nombre, y
@@ -232,8 +250,8 @@ se usa a diario. Lo que trae la primera versión estable:
 La pantalla vive en `app/` y también se empaqueta como paquete SCORM 1.2 independiente. `./build.sh` crea el ZIP
 instalable en `dist/`. El final de `app/styles.css`, entre sus dos marcas, es la reserva para navegadores sin
 consultas de contenedor (pizarras de aula antiguas): la escribe `python3 tools/cq_reserve.py` a partir del resto de la
-hoja, y `./build.sh` se para si no está al día. El nombre del componente, `local_oksigeniaclasstools`, no cambia nunca, así que cada versión
-se instala sobre la anterior y conserva sus datos.
+hoja, y `./build.sh` se para si no está al día. El nombre del componente es `local_tekoclasstools` desde la 1.7.0 (antes,
+`local_oksigeniaclasstools`): cada versión se instala sobre la anterior y conserva sus datos.
 
 ## Licencia
 

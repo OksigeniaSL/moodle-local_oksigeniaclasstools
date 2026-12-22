@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * Tests for live sessions: votes, team buzzers, brainstorms and the teacher's phone as a remote.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\live
+ * @covers     \local_tekoclasstools\local\live
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(live::class)]
 final class live_test extends \advanced_testcase {
@@ -71,7 +71,7 @@ final class live_test extends \advanced_testcase {
         // Changing it at once is a burst of taps: it stays; later it changes.
         live::answer($live, $b, 'no');
         $this->assertSame(['yes' => 2, 'no' => 0], live::board_view($live)['results']);
-        $DB->set_field('local_oksigeniaclasstools_livein', 'timecreated', 0, ['liveid' => $live->id, 'device' => $b, 'round' => 1]);
+        $DB->set_field('local_tekoclasstools_livein', 'timecreated', 0, ['liveid' => $live->id, 'device' => $b, 'round' => 1]);
         live::answer($live, $b, 'no');
         $view = live::board_view($live);
         $this->assertSame(['yes' => 1, 'no' => 1], $view['results']);
@@ -106,7 +106,7 @@ final class live_test extends \advanced_testcase {
         $state = json_decode($live->state, true);
         $state['closesat'] = time() - 1;
         $live->state = json_encode($state);
-        $DB->set_field('local_oksigeniaclasstools_live', 'state', $live->state, ['id' => $live->id]);
+        $DB->set_field('local_tekoclasstools_live', 'state', $live->state, ['id' => $live->id]);
         $this->assertFalse(live::board_view($live)['open']);
         $this->assertSame(0, live::board_view($live)['left']);
         $this->assertSame(['yes' => 1, 'no' => 0], live::device_view($live, $b)['results']);
@@ -220,7 +220,7 @@ final class live_test extends \advanced_testcase {
         $live = live::control($live, 'open');
         live::answer($live, $device, 'B');
         // No user id kept and no name on the board; the device sees its own token (for its critter).
-        $named = $DB->count_records_select('local_oksigeniaclasstools_livein', 'liveid = ? AND userid <> 0', [$live->id]);
+        $named = $DB->count_records_select('local_tekoclasstools_livein', 'liveid = ? AND userid <> 0', [$live->id]);
         $this->assertSame(0, $named);
         $view = live::board_view($live);
         $this->assertSame('', $view['devices'][0]['name']);
@@ -290,7 +290,7 @@ final class live_test extends \advanced_testcase {
         live::answer($fast, $devices[1], '0');
         $late = json_decode($fast->state, true)['qs'][1]['at'] + 10300;
         $DB->set_field(
-            'local_oksigeniaclasstools_livein',
+            'local_tekoclasstools_livein',
             'timecreated',
             $late,
             ['liveid' => $fast->id, 'device' => $devices[1], 'round' => 1]
@@ -420,11 +420,11 @@ final class live_test extends \advanced_testcase {
         // Remotes do not count: they are one phone.
         $this->assertSame(1, live::others($mine->id));
         live::join($mine, str_repeat('a', 32));
-        $DB->set_field('local_oksigeniaclasstools_live', 'timecreated', time() - 2 * DAYSECS, ['id' => $mine->id]);
+        $DB->set_field('local_tekoclasstools_live', 'timecreated', time() - 2 * DAYSECS, ['id' => $mine->id]);
         live::cleanup();
-        $this->assertFalse($DB->record_exists('local_oksigeniaclasstools_live', ['id' => $mine->id]));
-        $this->assertFalse($DB->record_exists('local_oksigeniaclasstools_livein', ['liveid' => $mine->id]));
-        $this->assertSame(2, $DB->count_records('local_oksigeniaclasstools_live'));
+        $this->assertFalse($DB->record_exists('local_tekoclasstools_live', ['id' => $mine->id]));
+        $this->assertFalse($DB->record_exists('local_tekoclasstools_livein', ['liveid' => $mine->id]));
+        $this->assertSame(2, $DB->count_records('local_tekoclasstools_live'));
     }
 
     public function test_a_session_without_the_board_expires(): void {
@@ -432,7 +432,7 @@ final class live_test extends \advanced_testcase {
         $this->resetAfterTest();
         $course = $this->getDataGenerator()->create_course();
         $live = live::start($course, 2, 'vote', 'anon');
-        $DB->set_field('local_oksigeniaclasstools_live', 'timemodified', time() - live::IDLE - 1, ['id' => $live->id]);
+        $DB->set_field('local_tekoclasstools_live', 'timemodified', time() - live::IDLE - 1, ['id' => $live->id]);
         $this->assertNull(live::by_code($live->code));
         // The board coming back keeps it alive.
         live::mine($live->id, 2);

@@ -14,25 +14,25 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
 
 /**
  * Tests for the signature of the product: its words, where it leads and the site that goes without it.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\local\signature
- * @covers     ::local_oksigeniaclasstools_site
+ * @covers     \local_tekoclasstools\local\signature
+ * @covers     ::local_tekoclasstools_site
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(signature::class)]
-#[\PHPUnit\Framework\Attributes\CoversFunction('local_oksigeniaclasstools_site')]
+#[\PHPUnit\Framework\Attributes\CoversFunction('local_tekoclasstools_site')]
 final class signature_test extends \advanced_testcase {
     /**
      * As installed: the words, and no link, because the plugin leads nowhere by itself.
@@ -45,7 +45,7 @@ final class signature_test extends \advanced_testcase {
         $foot = signature::foot();
         $this->assertStringContainsString('Classtools', $foot);
         $this->assertStringNotContainsString('<a ', $foot);
-        $this->assertSame(signature::pieces(), local_oksigeniaclasstools_site()['sign']);
+        $this->assertSame(signature::pieces(), local_tekoclasstools_site()['sign']);
     }
 
     /**
@@ -53,10 +53,10 @@ final class signature_test extends \advanced_testcase {
      */
     public function test_link_from_the_settings(): void {
         $this->resetAfterTest();
-        set_config('signurl', 'https://example.com/', 'local_oksigeniaclasstools');
+        set_config('signurl', 'https://example.com/', 'local_tekoclasstools');
         $this->assertSame('https://example.com/', signature::url());
         $this->assertStringContainsString('href="https://example.com/"', signature::foot());
-        set_config('signurl', 'javascript:alert(1)', 'local_oksigeniaclasstools');
+        set_config('signurl', 'javascript:alert(1)', 'local_tekoclasstools');
         $this->assertSame('', signature::url());
         $this->assertStringNotContainsString('<a ', signature::foot());
     }
@@ -70,14 +70,14 @@ final class signature_test extends \advanced_testcase {
         $a = (object) ['teacher' => 'Ana Ruiz', 'course' => 'Maths', 'name' => 'Fractions', 'titled' => true];
         $url = new \moodle_url('/course/view.php', ['id' => 2]);
         $this->assertSame('Classtools', boards::letter($a, $url, null, 'en')['credit']);
-        set_config('signurl', 'https://example.com/', 'local_oksigeniaclasstools');
-        set_config('unsigned', 1, 'local_oksigeniaclasstools');
+        set_config('signurl', 'https://example.com/', 'local_tekoclasstools');
+        set_config('unsigned', 1, 'local_tekoclasstools');
         $this->assertTrue(signature::unsigned());
         $this->assertSame('', signature::text('en'));
         $this->assertSame('', signature::url());
         $this->assertNull(signature::pieces());
         $this->assertSame('', signature::foot());
-        $this->assertNull(local_oksigeniaclasstools_site()['sign']);
+        $this->assertNull(local_tekoclasstools_site()['sign']);
         $this->assertArrayNotHasKey('credit', boards::letter($a, $url, null, 'en'));
     }
 }

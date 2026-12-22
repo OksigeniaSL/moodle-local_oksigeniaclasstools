@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * The user tour that announces the classroom tools to teachers: it points at the link in the course bar and in the
@@ -22,13 +22,13 @@ namespace local_oksigeniaclasstools\local;
  * It appears once per teacher (Moodle remembers who has seen it) and can be edited or switched off in
  * Site administration → Appearance → User tours.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class tour {
     /** Language string that names the tour (also how it is found again). */
-    const NAME = 'tourname,local_oksigeniaclasstools';
+    const NAME = 'tourname,local_tekoclasstools';
 
     /**
      * Adds the tour if it is not there yet (and the user tours tool is installed).
@@ -43,10 +43,10 @@ class tour {
         if ($id = $DB->get_field('tool_usertours_tours', 'id', ['name' => self::NAME], IGNORE_MULTIPLE)) {
             return (int) $id;
         }
-        $link = 'li[data-key="local_oksigeniaclasstools"]';
+        $link = 'li[data-key="local_tekoclasstools"]';
         $step = fn(int $n, int $type, string $target, array $config = []) => [
-            'title' => "tourstep{$n}title,local_oksigeniaclasstools",
-            'content' => "tourstep{$n}content,local_oksigeniaclasstools",
+            'title' => "tourstep{$n}title,local_tekoclasstools",
+            'content' => "tourstep{$n}content,local_tekoclasstools",
             'contentformat' => FORMAT_HTML,
             'targettype' => (string) $type,
             'targetvalue' => $target,
@@ -55,7 +55,7 @@ class tour {
         ];
         $tour = [
             'name' => self::NAME,
-            'description' => 'tourdescription,local_oksigeniaclasstools',
+            'description' => 'tourdescription,local_tekoclasstools',
             'pathmatch' => '/course/view.php%',
             'enabled' => '1',
             'endtourlabel' => '',
@@ -93,7 +93,7 @@ class tour {
             return false;
         }
         $id = $DB->get_field('tool_usertours_tours', 'id', ['name' => self::NAME], IGNORE_MULTIPLE);
-        $title = 'tourstep4title,local_oksigeniaclasstools';
+        $title = 'tourstep4title,local_tekoclasstools';
         $where = 'tourid = ? AND ' . $DB->sql_compare_text('title') . ' = ' . $DB->sql_compare_text('?');
         if (!$id || $DB->record_exists_select('tool_usertours_steps', $where, [$id, $title])) {
             return false;
@@ -102,7 +102,7 @@ class tour {
         $step = new \tool_usertours\step();
         $step->set_tourid($id);
         $step->set_title($title);
-        $step->set_content('tourstep4content,local_oksigeniaclasstools', FORMAT_HTML);
+        $step->set_content('tourstep4content,local_tekoclasstools', FORMAT_HTML);
         $step->set_targettype(\tool_usertours\target::TARGET_UNATTACHED);
         $step->set_targetvalue('');
         $step->set_config('orphan', '1');
@@ -120,9 +120,9 @@ class tour {
      * @return \moodle_url
      */
     public static function help_url(): \moodle_url {
-        $url = trim((string) get_config('local_oksigeniaclasstools', 'helpurl'));
+        $url = trim((string) get_config('local_tekoclasstools', 'helpurl'));
         if (!preg_match('~^https?://~i', $url)) {
-            $url = get_string('help_guide_url', 'local_oksigeniaclasstools');
+            $url = get_string('help_guide_url', 'local_tekoclasstools');
         }
         return new \moodle_url($url);
     }

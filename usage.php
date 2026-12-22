@@ -18,7 +18,7 @@
  * What the boards are used for: each tool, game and material, how many times students and teachers chose it and for how
  * long, in a course or in all of them, over a period. To see what classes like most and get ideas from it.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,7 +27,7 @@ require(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 require_once(__DIR__ . '/lib.php');
 
-use local_oksigeniaclasstools\local\tally;
+use local_tekoclasstools\local\tally;
 
 $courseid = optional_param('course', 0, PARAM_INT);
 $period = optional_param('period', 'month', PARAM_ALPHA);
@@ -35,9 +35,9 @@ $download = optional_param('download', '', PARAM_ALPHA);
 if (!array_key_exists($period, tally::PERIODS)) {
     $period = 'month';
 }
-admin_externalpage_setup('local_oksigeniaclasstools_usage', '', ['course' => $courseid, 'period' => $period]);
-$component = 'local_oksigeniaclasstools';
-$url = new moodle_url('/local/oksigeniaclasstools/usage.php', ['course' => $courseid, 'period' => $period]);
+admin_externalpage_setup('local_tekoclasstools_usage', '', ['course' => $courseid, 'period' => $period]);
+$component = 'local_tekoclasstools';
+$url = new moodle_url('/local/tekoclasstools/usage.php', ['course' => $courseid, 'period' => $period]);
 $items = tally::report($courseid, tally::since($period));
 $columns = [
     'name' => get_string('usage_tool', $component),
@@ -71,7 +71,7 @@ $periods = [];
 foreach (array_keys(tally::PERIODS) as $key) {
     $periods[$key] = get_string('usage_period_' . $key, $component);
 }
-$base = '/local/oksigeniaclasstools/usage.php';
+$base = '/local/tekoclasstools/usage.php';
 echo html_writer::start_div('d-flex flex-wrap align-items-center mb-3');
 $byperiod = new moodle_url($base, ['period' => $period]);
 $bycourse = new moodle_url($base, ['course' => $courseid]);
@@ -104,5 +104,5 @@ if (!$items) {
     $label = get_string('downloadas', 'table');
     echo $OUTPUT->download_dataformat_selector($label, $url->out_omit_querystring(), 'download', $params);
 }
-echo \local_oksigeniaclasstools\local\signature::foot();
+echo \local_tekoclasstools\local\signature::foot();
 echo $OUTPUT->footer();

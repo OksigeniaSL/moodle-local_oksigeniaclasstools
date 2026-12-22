@@ -19,7 +19,7 @@
  * the address alone it asks for the code. With the code only nobody logs in; with their account (named or anonymous),
  * Moodle asks them to.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,11 +28,11 @@
 require(__DIR__ . '/../../config.php');
 require_once(__DIR__ . '/lib.php');
 
-use local_oksigeniaclasstools\local\live;
+use local_tekoclasstools\local\live;
 
 $code = optional_param('c', '', PARAM_ALPHANUM);
-if (get_config('local_oksigeniaclasstools', 'live') === '0') {
-    throw new moodle_exception('livedisabled', 'local_oksigeniaclasstools');
+if (get_config('local_tekoclasstools', 'live') === '0') {
+    throw new moodle_exception('livedisabled', 'local_tekoclasstools');
 }
 $live = $code !== '' ? live::by_code($code) : null;
 if ($live && in_array($live->identity, ['moodle', 'hidden'], true)) {
@@ -40,5 +40,5 @@ if ($live && in_array($live->identity, ['moodle', 'hidden'], true)) {
 } else {
     $PAGE->set_context(context_system::instance());
 }
-$PAGE->set_url(new moodle_url('/local/oksigeniaclasstools/join.php', $code !== '' ? ['c' => $code] : []));
-local_oksigeniaclasstools_join_output($live, $code);
+$PAGE->set_url(new moodle_url('/local/tekoclasstools/join.php', $code !== '' ? ['c' => $code] : []));
+local_tekoclasstools_join_output($live, $code);

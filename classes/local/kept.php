@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * What each teacher keeps of each tool in each course (scoreboard, letter wheels, locks…), to go on from any computer.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -49,22 +49,22 @@ class kept {
             throw new \moodle_exception('invalidparameter', 'debug');
         }
         $where = ['courseid' => $courseid, 'userid' => $userid, 'tool' => $tool];
-        $id = $DB->get_field('local_oksigeniaclasstools_state', 'id', $where);
+        $id = $DB->get_field('local_tekoclasstools_state', 'id', $where);
         if (!$id) {
             try {
                 $record = (object) ($where + ['data' => $data, 'timemodified' => time()]);
-                $DB->insert_record('local_oksigeniaclasstools_state', $record);
+                $DB->insert_record('local_tekoclasstools_state', $record);
                 self::after($courseid, $userid, $tool, $data);
                 return;
             } catch (\dml_write_exception $e) {
                 // Another save got there first (two tabs, or the save on leaving the page): update that one.
-                $id = $DB->get_field('local_oksigeniaclasstools_state', 'id', $where);
+                $id = $DB->get_field('local_tekoclasstools_state', 'id', $where);
                 if (!$id) {
                     throw $e;
                 }
             }
         }
-        $DB->update_record('local_oksigeniaclasstools_state', (object) ['id' => $id, 'data' => $data, 'timemodified' => time()]);
+        $DB->update_record('local_tekoclasstools_state', (object) ['id' => $id, 'data' => $data, 'timemodified' => time()]);
         self::after($courseid, $userid, $tool, $data);
     }
 
@@ -92,7 +92,7 @@ class kept {
     public static function all(int $courseid, int $userid): array {
         global $DB;
         $kept = [];
-        foreach ($DB->get_records('local_oksigeniaclasstools_state', ['courseid' => $courseid, 'userid' => $userid]) as $row) {
+        foreach ($DB->get_records('local_tekoclasstools_state', ['courseid' => $courseid, 'userid' => $userid]) as $row) {
             $kept[$row->tool] = json_decode($row->data, true);
         }
         return $kept;

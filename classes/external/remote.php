@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaclasstools\local\remote as local_remote;
+use local_tekoclasstools\local\remote as local_remote;
 
 /**
  * The teacher's fixed remote, from the board: the board asks for its orders, and the teacher turns the remote on or
  * off or changes its address.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -64,7 +64,7 @@ class remote extends api {
         $params = self::validate_parameters(self::poll_parameters(), [
             'courseid' => $courseid, 'since' => $since, 'tool' => $tool, 'tools' => $tools, 'here' => $here,
         ]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
         self::require_live();
         // Every second and a half: the session is not kept locked.
         \core\session\manager::write_close();
@@ -112,7 +112,7 @@ class remote extends api {
     public static function status(int $courseid): array {
         global $USER;
         $params = self::validate_parameters(self::status_parameters(), ['courseid' => $courseid]);
-        self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        self::course($params['courseid'], 'local/tekoclasstools:use');
         self::require_live();
         return local_remote::status((int) $USER->id);
     }
@@ -151,7 +151,7 @@ class remote extends api {
     public static function enable(int $courseid, bool $on): array {
         global $USER;
         $params = self::validate_parameters(self::enable_parameters(), ['courseid' => $courseid, 'on' => $on]);
-        self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        self::course($params['courseid'], 'local/tekoclasstools:use');
         self::require_live();
         local_remote::set_enabled((int) $USER->id, (bool) $params['on']);
         return local_remote::status((int) $USER->id);
@@ -184,7 +184,7 @@ class remote extends api {
     public static function rotate(int $courseid): array {
         global $USER;
         $params = self::validate_parameters(self::rotate_parameters(), ['courseid' => $courseid]);
-        self::course($params['courseid'], 'local/oksigeniaclasstools:use');
+        self::course($params['courseid'], 'local/tekoclasstools:use');
         self::require_live();
         local_remote::rotate((int) $USER->id);
         return local_remote::status((int) $USER->id);

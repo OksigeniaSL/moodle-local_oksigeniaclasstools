@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
@@ -23,7 +23,7 @@ use core_external\external_value;
 /**
  * A course on «Which class?»: hidden from that page, or shown again.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -50,8 +50,8 @@ class course extends api {
     public static function hide(int $courseid, bool $hide): array {
         global $USER;
         $params = self::validate_parameters(self::hide_parameters(), ['courseid' => $courseid, 'hide' => $hide]);
-        [$course] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
-        \local_oksigeniaclasstools\local\hidden::set((int) $USER->id, (int) $course->id, (bool) $params['hide']);
+        [$course] = self::course($params['courseid'], 'local/tekoclasstools:use');
+        \local_tekoclasstools\local\hidden::set((int) $USER->id, (int) $course->id, (bool) $params['hide']);
         return ['ok' => true, 'hidden' => (bool) $params['hide']];
     }
 

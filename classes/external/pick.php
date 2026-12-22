@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\external;
+namespace local_tekoclasstools\external;
 
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
@@ -23,7 +23,7 @@ use core_external\external_value;
 /**
  * The turn of a student picked on the board, for fair picking.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -49,14 +49,14 @@ class pick extends api {
      */
     public static function record(int $courseid, int $userid): array {
         global $CFG, $USER;
-        require_once($CFG->dirroot . '/local/oksigeniaclasstools/lib.php');
+        require_once($CFG->dirroot . '/local/tekoclasstools/lib.php');
         $params = self::validate_parameters(self::record_parameters(), ['courseid' => $courseid, 'userid' => $userid]);
-        [$course, $context] = self::course($params['courseid'], 'local/oksigeniaclasstools:use');
-        $visible = local_oksigeniaclasstools_visible_userids($course, $context);
+        [$course, $context] = self::course($params['courseid'], 'local/tekoclasstools:use');
+        $visible = local_tekoclasstools_visible_userids($course, $context);
         if ($visible !== null && !in_array($params['userid'], $visible, true)) {
             throw new \moodle_exception('invaliduser');
         }
-        \local_oksigeniaclasstools\local\picks::record($course->id, $params['userid'], $USER->id);
+        \local_tekoclasstools\local\picks::record($course->id, $params['userid'], $USER->id);
         return ['ok' => true];
     }
 

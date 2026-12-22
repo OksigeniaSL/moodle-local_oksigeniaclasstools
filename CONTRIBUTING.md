@@ -1,4 +1,4 @@
-# Contributing to local_oksigeniaclasstools
+# Contributing to local_tekoclasstools
 
 Thanks for taking the time. This plugin is FOSS and we want it to stay simple and useful in a real classroom.
 Below are the few things to keep in mind before opening a PR.

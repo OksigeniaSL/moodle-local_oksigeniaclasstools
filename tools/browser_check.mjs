@@ -66,7 +66,7 @@ window.SONG = ${JSON.stringify(process.env.SONG ? readFileSync(process.env.SONG,
     const VOTES = { abcd: ['A', 'B', 'C', 'D'], yesno: ['yes', 'no'], light: ['green', 'yellow', 'red'], five: ['1', '2', '3', '4', '5'] };
     let S = null;
     const view = () => ({ id: 7, code: 'TEST42', kind: 'vote', identity: 'anon', ended: S.ended, round: S.round, open: S.open, show: false,
-        others: 0, notice: false, seq: 0, url: 'https://example.org/local/oksigeniaclasstools/join.php?c=TEST42', devices: [],
+        others: 0, notice: false, seq: 0, url: 'https://example.org/local/tekoclasstools/join.php?c=TEST42', devices: [],
         vote: S.vote, options: VOTES[S.vote], results: Object.fromEntries(VOTES[S.vote].map((o) => [o, 0])) });
     // Each web service: the old endpoint it answers as, and its action (null: the action the call brings).
     const ROUTES = { bank_categories: ['bank', 'categories'], bank_pairs: ['bank', 'pairs'], bank_questions: ['bank', 'questions'],
@@ -84,7 +84,7 @@ window.SONG = ${JSON.stringify(process.env.SONG ? readFileSync(process.env.SONG,
     const real = window.fetch;
     window.fetch = (url, opts) => {
         if (!String(url).startsWith('fake://service')) { return real(url, opts); }
-        const [call] = JSON.parse(String(opts && opts.body)), name = call.methodname.replace(/^local_oksigeniaclasstools_/, '');
+        const [call] = JSON.parse(String(opts && opts.body)), name = call.methodname.replace(/^local_tekoclasstools_/, '');
         // What the school shares (FAKE.shared, by kind; the page /shared.html brings one of each, by another teacher).
         if (name.startsWith('shared_')) {
             const sa = call.args || {}, S = FAKE.shared || (FAKE.shared = {});
@@ -132,7 +132,7 @@ window.SONG = ${JSON.stringify(process.env.SONG ? readFileSync(process.env.SONG,
         // The fixed remote, as remote_* give it: on and off, a new address, and the orders queued in FAKE.remoteCmds.
         if (String(url).startsWith('fake://remote')) {
             const R = FAKE.remote || (FAKE.remote = { on: false, n: 1, seq: 0 });
-            const status = () => (R.on ? { on: true, url: 'https://example.org/local/oksigeniaclasstools/mando.php?k=key' + R.n } : { on: false });
+            const status = () => (R.on ? { on: true, url: 'https://example.org/local/tekoclasstools/mando.php?k=key' + R.n } : { on: false });
             if (a === 'on' || a === 'off') { R.on = a === 'on'; return json(status()); }
             if (a === 'rotate') { R.n++; return json(status()); }
             if (a === 'poll') {
@@ -1072,8 +1072,8 @@ const CHECKS = {
         button.click();
         await sleep(150);
         if (!sheet.hidden) { return 'the guide stays open over the board'; }
-        if (opened.length !== 1 || opened[0].component !== 'local_oksigeniaclasstools' || opened[0].screen !== 'Whose turn?'
-            || opened[0].service !== 'local_oksigeniaclasstools_proposal_send' || opened[0].notes !== 'local_oksigeniaclasstools_notes'
+        if (opened.length !== 1 || opened[0].component !== 'local_tekoclasstools' || opened[0].screen !== 'Whose turn?'
+            || opened[0].service !== 'local_tekoclasstools_proposal_send' || opened[0].notes !== 'local_tekoclasstools_notes'
             || opened[0].release !== '1.5.0' || opened[0].keeper !== false) {
             return `the proposal opened with ${JSON.stringify(opened)}`;
         }
@@ -1796,7 +1796,7 @@ const CHECKS = {
             if (c.action === 'reopen') { L.open = true; }
             if (c.action === 'end') { L.ended = true; }
             return { id: 8, code: 'EXIT42', kind: 'exit', identity: 'anon', round: L.round, open: L.open, left: 0, show: false, ended: L.ended,
-                others: 0, notice: false, url: 'https://example.org/local/oksigeniaclasstools/join.php?c=EXIT42', devices,
+                others: 0, notice: false, url: 'https://example.org/local/tekoclasstools/join.php?c=EXIT42', devices,
                 feel: L.feel, prompts: L.prompts, tickets: L.tickets };
         };
         (await until('#t-envivo')).click();
@@ -2762,7 +2762,7 @@ const CHECKS = {
         const sent = window.FAKE.beacons.pop();
         if (!sent || !sent.url.startsWith('fake://service?sesskey=x&')) { return `sent to ${sent && sent.url}`; }
         const [call] = JSON.parse(await sent.body.text());
-        if (call.methodname !== 'local_oksigeniaclasstools_tally_add' || call.args.courseid !== 1) { return `sent: ${JSON.stringify(call)}`; }
+        if (call.methodname !== 'local_tekoclasstools_tally_add' || call.args.courseid !== 1) { return `sent: ${JSON.stringify(call)}`; }
         const opens = Object.fromEntries(call.args.items.map((x) => [x.tool, x.opens]));
         const want = { pizarra: 2, [`juegos/${first}`]: 1, [`juegos/${other}`]: 1, [`material/${material}`]: 1 };
         if (JSON.stringify(Object.entries(opens).sort()) !== JSON.stringify(Object.entries(want).sort())) { return `counted ${JSON.stringify(opens)}`; }
@@ -3137,7 +3137,7 @@ const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 const langStrings = () => {
     const lang = process.env.BOARD_LANG;
     if (!lang) { return ''; }
-    const php = readFileSync(join(APP, '..', 'lang', lang, 'local_oksigeniaclasstools.php'), 'utf8'), str = {};
+    const php = readFileSync(join(APP, '..', 'lang', lang, 'local_tekoclasstools.php'), 'utf8'), str = {};
     for (const m of php.matchAll(/^\$string\['app_([^']+)'\] = '((?:[^'\\]|\\.)*)';/gms)) { str[m[1]] = m[2].replace(/\\(['\\])/g, '$1'); }
     return `\n<script>Object.assign(window.CLASSTOOLS_STR, ${JSON.stringify(str)}); window.CLASSTOOLS_LANG = ${JSON.stringify(lang)};</script>`;
 };
@@ -3171,14 +3171,14 @@ const server = createServer((req, res) => {
         // The board with «Sugerencias», as Moodle gives it to a teacher, and a pretend sheet that keeps what it was asked
         // to open.
         const config = '<script>window.FAKE_PROPOSALS = []; window.MaranduProposal = { open: (o) => window.FAKE_PROPOSALS.push(o) };'
-            + 'window.CLASSTOOLS_SITE = { teacher: true, proposal: { component: "local_oksigeniaclasstools", label: "Suggestions", tool: "Class tools",'
-            + ' release: "1.5.0", service: "local_oksigeniaclasstools_proposal_send", notes: "local_oksigeniaclasstools_notes", count: 0, keeper: false },'
+            + 'window.CLASSTOOLS_SITE = { teacher: true, proposal: { component: "local_tekoclasstools", label: "Suggestions", tool: "Class tools",'
+            + ' release: "1.5.0", service: "local_tekoclasstools_proposal_send", notes: "local_tekoclasstools_notes", count: 0, keeper: false },'
             + ' pieces: { \'.pestana[data-h="quien"]\': "tabs.picker", "#h-quien": "tools.picker" } };</script>\n';
         const html = readFileSync(join(APP, 'index.html'), 'utf8').replace('<script src="strings.js"></script>', '<script src="/fake.js"></script>\n' + config + '<script src="strings.js"></script>');
         res.writeHead(200, { 'Content-Type': 'text/html' }); res.end(html); return;
     }
     if (path === '/student.html') {
-        // The board as Moodle gives it to a student when the site opens it to them (local_oksigeniaclasstools_student_data):
+        // The board as Moodle gives it to a student when the site opens it to them (local_tekoclasstools_student_data):
         // no lists, no addresses of the course, only the tools without data of the class.
         const config = '<script src="/fake.js"></script>\n<script>window.CLASSTOOLS_SITE = { teacher: false };'
             + 'window.CLASSTOOLS = { course: "Science", back: "course.html", lists: [], courseid: 1, mode: "student",'

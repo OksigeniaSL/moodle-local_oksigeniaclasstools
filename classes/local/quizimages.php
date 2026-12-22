@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools\local;
+namespace local_tekoclasstools\local;
 
 /**
  * The pictures of the quiz questions: kept in the course for the teacher who put them (a file area of the plugin,
@@ -22,7 +22,7 @@ namespace local_oksigeniaclasstools\local;
  * that name. A picture of the question bank is copied here when its question comes to the board, and those that no
  * set uses any more go away a day later.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -58,7 +58,7 @@ class quizimages {
         }
         $name = sha1($bytes) . '.' . self::TYPES[$info['mime']];
         $fs = get_file_storage();
-        $file = $fs->get_file($context->id, 'local_oksigeniaclasstools', self::AREA, $userid, '/', $name);
+        $file = $fs->get_file($context->id, 'local_tekoclasstools', self::AREA, $userid, '/', $name);
         if ($file) {
             // Already there: it is fresh again.
             $file->set_timemodified(time());
@@ -84,7 +84,7 @@ class quizimages {
                 continue;
             }
             $name = $file->get_contenthash() . '.' . self::TYPES[$file->get_mimetype()];
-            $here = $fs->get_file($context->id, 'local_oksigeniaclasstools', self::AREA, $userid, '/', $name);
+            $here = $fs->get_file($context->id, 'local_tekoclasstools', self::AREA, $userid, '/', $name);
             if ($here) {
                 $here->set_timemodified(time());
             } else {
@@ -103,7 +103,7 @@ class quizimages {
      * @return string
      */
     public static function base(\context_course $context, int $userid): string {
-        $url = \moodle_url::make_pluginfile_url($context->id, 'local_oksigeniaclasstools', self::AREA, $userid, '/', '');
+        $url = \moodle_url::make_pluginfile_url($context->id, 'local_tekoclasstools', self::AREA, $userid, '/', '');
         return $url->out(false);
     }
 
@@ -115,7 +115,7 @@ class quizimages {
      * @param string $sets The sets as they are kept (JSON).
      */
     public static function tidy(\context_course $context, int $userid, string $sets): void {
-        $files = get_file_storage()->get_area_files($context->id, 'local_oksigeniaclasstools', self::AREA, $userid, 'id', false);
+        $files = get_file_storage()->get_area_files($context->id, 'local_tekoclasstools', self::AREA, $userid, 'id', false);
         foreach ($files as $file) {
             if ($file->get_timemodified() < time() - self::GRACE && strpos($sets, $file->get_filename()) === false) {
                 $file->delete();
@@ -132,7 +132,7 @@ class quizimages {
      * @return array
      */
     private static function record(\context_course $context, int $userid, string $name): array {
-        return ['contextid' => $context->id, 'component' => 'local_oksigeniaclasstools', 'filearea' => self::AREA,
+        return ['contextid' => $context->id, 'component' => 'local_tekoclasstools', 'filearea' => self::AREA,
             'itemid' => $userid, 'filepath' => '/', 'filename' => $name, 'userid' => $userid];
     }
 }

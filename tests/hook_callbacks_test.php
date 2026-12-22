@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaclasstools;
+namespace local_tekoclasstools;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -23,11 +23,11 @@ require_once(__DIR__ . '/generator_trait.php');
 /**
  * Tests for the links to the class tools in the course bar and the main menu.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @category   test
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaclasstools\hook_callbacks
+ * @covers     \local_tekoclasstools\hook_callbacks
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(hook_callbacks::class)]
 final class hook_callbacks_test extends \advanced_testcase {
@@ -64,8 +64,8 @@ final class hook_callbacks_test extends \advanced_testcase {
         [$course, $teacher] = $this->make_class(1);
         $this->setUser($teacher);
         [$secondary, $primary] = $this->navigation($course);
-        $this->assertNotEmpty($secondary->find('local_oksigeniaclasstools', null));
-        $this->assertNotEmpty($primary->find('local_oksigeniaclasstools', null));
+        $this->assertNotEmpty($secondary->find('local_tekoclasstools', null));
+        $this->assertNotEmpty($primary->find('local_tekoclasstools', null));
     }
 
     public function test_students_do_not_get_the_links(): void {
@@ -73,39 +73,39 @@ final class hook_callbacks_test extends \advanced_testcase {
         [$course, , $students] = $this->make_class(1);
         $this->setUser($students[0]);
         [$secondary, $primary] = $this->navigation($course);
-        $this->assertEmpty($secondary->find('local_oksigeniaclasstools', null));
-        $this->assertEmpty($primary->find('local_oksigeniaclasstools', null));
+        $this->assertEmpty($secondary->find('local_tekoclasstools', null));
+        $this->assertEmpty($primary->find('local_tekoclasstools', null));
     }
 
     public function test_students_get_the_course_link_when_the_site_opens_the_board(): void {
         $this->resetAfterTest();
         [$course, , $students] = $this->make_class(1);
-        set_config('students', 1, 'local_oksigeniaclasstools');
+        set_config('students', 1, 'local_tekoclasstools');
         $this->setUser($students[0]);
         [$secondary, $primary] = $this->navigation($course);
-        $this->assertNotEmpty($secondary->find('local_oksigeniaclasstools', null));
-        $this->assertEmpty($primary->find('local_oksigeniaclasstools', null));
+        $this->assertNotEmpty($secondary->find('local_tekoclasstools', null));
+        $this->assertEmpty($primary->find('local_tekoclasstools', null));
     }
 
     public function test_the_course_link_goes_right_after_course_for_everyone(): void {
         $this->resetAfterTest();
         [$course, $teacher, $students] = $this->make_class(1);
-        set_config('students', 1, 'local_oksigeniaclasstools');
+        set_config('students', 1, 'local_tekoclasstools');
         foreach ([$teacher, $students[0]] as $user) {
             $this->setUser($user);
             [$secondary] = $this->navigation($course);
             // The last ones of the bar go to «More» when they do not fit: a student has to see it without opening anything.
-            $this->assertSame('local_oksigeniaclasstools', $secondary->get_children_key_list()[1]);
+            $this->assertSame('local_tekoclasstools', $secondary->get_children_key_list()[1]);
         }
     }
 
     public function test_the_main_menu_link_can_be_turned_off(): void {
         $this->resetAfterTest();
         [$course, $teacher] = $this->make_class(1);
-        set_config('menu', 0, 'local_oksigeniaclasstools');
+        set_config('menu', 0, 'local_tekoclasstools');
         $this->setUser($teacher);
         [$secondary, $primary] = $this->navigation($course);
-        $this->assertNotEmpty($secondary->find('local_oksigeniaclasstools', null));
-        $this->assertEmpty($primary->find('local_oksigeniaclasstools', null));
+        $this->assertNotEmpty($secondary->find('local_tekoclasstools', null));
+        $this->assertEmpty($primary->find('local_tekoclasstools', null));
     }
 }

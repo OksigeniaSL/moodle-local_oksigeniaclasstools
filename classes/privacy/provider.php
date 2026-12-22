@@ -17,12 +17,12 @@
 /**
  * Privacy provider.
  *
- * @package    local_oksigeniaclasstools
+ * @package    local_tekoclasstools
  * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_oksigeniaclasstools\privacy;
+namespace local_tekoclasstools\privacy;
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
@@ -31,12 +31,12 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
-use local_oksigeniaclasstools\local\hidden;
-use local_oksigeniaclasstools\local\notes;
-use local_oksigeniaclasstools\local\proposals;
-use local_oksigeniaclasstools\local\quizimages;
-use local_oksigeniaclasstools\local\remote;
-use local_oksigeniaclasstools\local\sala;
+use local_tekoclasstools\local\hidden;
+use local_tekoclasstools\local\notes;
+use local_tekoclasstools\local\proposals;
+use local_tekoclasstools\local\quizimages;
+use local_tekoclasstools\local\remote;
+use local_tekoclasstools\local\sala;
 
 /**
  * Stores the picks (who was picked and when), what each teacher keeps of each tool in each course, the live sessions,
@@ -54,27 +54,27 @@ class provider implements
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('local_oksigeniaclasstools_picks', [
+        $collection->add_database_table('local_tekoclasstools_picks', [
             'courseid' => 'privacy:metadata:picks:courseid',
             'userid' => 'privacy:metadata:picks:userid',
             'teacherid' => 'privacy:metadata:picks:teacherid',
             'timecreated' => 'privacy:metadata:picks:timecreated',
         ], 'privacy:metadata:picks');
-        $collection->add_database_table('local_oksigeniaclasstools_state', [
+        $collection->add_database_table('local_tekoclasstools_state', [
             'courseid' => 'privacy:metadata:state:courseid',
             'userid' => 'privacy:metadata:state:userid',
             'tool' => 'privacy:metadata:state:tool',
             'data' => 'privacy:metadata:state:data',
             'timemodified' => 'privacy:metadata:state:timemodified',
         ], 'privacy:metadata:state');
-        $collection->add_database_table('local_oksigeniaclasstools_uses', [
+        $collection->add_database_table('local_tekoclasstools_uses', [
             'userid' => 'privacy:metadata:uses:userid',
             'courseid' => 'privacy:metadata:uses:courseid',
             'cromo' => 'privacy:metadata:uses:cromo',
             'day' => 'privacy:metadata:uses:day',
             'timecreated' => 'privacy:metadata:uses:timecreated',
         ], 'privacy:metadata:uses');
-        $collection->add_database_table('local_oksigeniaclasstools_learnt', [
+        $collection->add_database_table('local_tekoclasstools_learnt', [
             'userid' => 'privacy:metadata:learnt:userid',
             'courseid' => 'privacy:metadata:learnt:courseid',
             'cromo' => 'privacy:metadata:learnt:cromo',
@@ -82,12 +82,12 @@ class provider implements
         ], 'privacy:metadata:learnt');
         $collection->add_user_preference(sala::PREF, 'privacy:metadata:preference:sala');
         $collection->add_user_preference(hidden::PREF, 'privacy:metadata:preference:hidden');
-        $collection->add_database_table('local_oksigeniaclasstools_live', [
+        $collection->add_database_table('local_tekoclasstools_live', [
             'courseid' => 'privacy:metadata:live:courseid',
             'userid' => 'privacy:metadata:live:userid',
             'timecreated' => 'privacy:metadata:live:timecreated',
         ], 'privacy:metadata:live');
-        $collection->add_database_table('local_oksigeniaclasstools_livein', [
+        $collection->add_database_table('local_tekoclasstools_livein', [
             'userid' => 'privacy:metadata:livein:userid',
             'team' => 'privacy:metadata:livein:team',
             'answer' => 'privacy:metadata:livein:answer',
@@ -97,13 +97,13 @@ class provider implements
         $collection->add_subsystem_link('core_message', [], 'privacy:metadata:core_message');
         // The pictures of the quiz questions, kept for the teacher who put them.
         $collection->add_subsystem_link('core_files', [], 'privacy:metadata:core_files');
-        $collection->add_database_table('local_oksigeniaclasstools_remote', [
+        $collection->add_database_table('local_tekoclasstools_remote', [
             'userid' => 'privacy:metadata:remote:userid',
             'token' => 'privacy:metadata:remote:token',
             'enabled' => 'privacy:metadata:remote:enabled',
             'timecreated' => 'privacy:metadata:remote:timecreated',
         ], 'privacy:metadata:remote');
-        $collection->add_database_table('local_oksigeniaclasstools_shared', [
+        $collection->add_database_table('local_tekoclasstools_shared', [
             'kind' => 'privacy:metadata:shared:kind',
             'name' => 'privacy:metadata:shared:name',
             'data' => 'privacy:metadata:shared:data',
@@ -155,7 +155,7 @@ class provider implements
         $contextlist->add_from_sql(
             'SELECT ctx.id
                                       FROM {context} ctx
-                                      JOIN {local_oksigeniaclasstools_picks} p
+                                      JOIN {local_tekoclasstools_picks} p
                                            ON p.courseid = ctx.instanceid AND ctx.contextlevel = :level
                                      WHERE p.userid = :student OR p.teacherid = :teacher',
             ['level' => CONTEXT_COURSE, 'student' => $userid, 'teacher' => $userid]
@@ -163,7 +163,7 @@ class provider implements
         $contextlist->add_from_sql(
             'SELECT ctx.id
                                       FROM {context} ctx
-                                      JOIN {local_oksigeniaclasstools_state} s
+                                      JOIN {local_tekoclasstools_state} s
                                            ON s.courseid = ctx.instanceid AND ctx.contextlevel = :level
                                      WHERE s.userid = :userid',
             ['level' => CONTEXT_COURSE, 'userid' => $userid]
@@ -171,44 +171,44 @@ class provider implements
         $contextlist->add_from_sql(
             'SELECT ctx.id
                FROM {context} ctx
-               JOIN {local_oksigeniaclasstools_uses} u ON u.courseid = ctx.instanceid AND ctx.contextlevel = :level
+               JOIN {local_tekoclasstools_uses} u ON u.courseid = ctx.instanceid AND ctx.contextlevel = :level
               WHERE u.userid = :userid',
             ['level' => CONTEXT_COURSE, 'userid' => $userid]
         );
         $contextlist->add_from_sql(
             'SELECT ctx.id
                FROM {context} ctx
-               JOIN {local_oksigeniaclasstools_learnt} l ON l.courseid = ctx.instanceid AND ctx.contextlevel = :level
+               JOIN {local_tekoclasstools_learnt} l ON l.courseid = ctx.instanceid AND ctx.contextlevel = :level
               WHERE l.userid = :userid',
             ['level' => CONTEXT_COURSE, 'userid' => $userid]
         );
         $contextlist->add_from_sql(
             'SELECT ctx.id
                                       FROM {context} ctx
-                                      JOIN {local_oksigeniaclasstools_live} l
+                                      JOIN {local_tekoclasstools_live} l
                                            ON l.courseid = ctx.instanceid AND ctx.contextlevel = :level
-                                 LEFT JOIN {local_oksigeniaclasstools_livein} li ON li.liveid = l.id AND li.userid = :student
+                                 LEFT JOIN {local_tekoclasstools_livein} li ON li.liveid = l.id AND li.userid = :student
                                      WHERE l.userid = :teacher OR li.id IS NOT NULL',
             ['level' => CONTEXT_COURSE, 'student' => $userid, 'teacher' => $userid]
         );
         $contextlist->add_from_sql(
             "SELECT DISTINCT f.contextid
                FROM {files} f
-              WHERE f.component = 'local_oksigeniaclasstools' AND f.filearea = :area AND f.itemid = :userid
+              WHERE f.component = 'local_tekoclasstools' AND f.filearea = :area AND f.itemid = :userid
                     AND f.filename <> '.'",
             ['area' => quizimages::AREA, 'userid' => $userid]
         );
         $contextlist->add_from_sql(
             'SELECT ctx.id
                FROM {context} ctx
-               JOIN {local_oksigeniaclasstools_remote} r ON r.userid = ctx.instanceid AND ctx.contextlevel = :level
+               JOIN {local_tekoclasstools_remote} r ON r.userid = ctx.instanceid AND ctx.contextlevel = :level
               WHERE r.userid = :userid',
             ['level' => CONTEXT_USER, 'userid' => $userid]
         );
         $contextlist->add_from_sql(
             'SELECT ctx.id
                FROM {context} ctx
-               JOIN {local_oksigeniaclasstools_shared} s ON s.userid = ctx.instanceid AND ctx.contextlevel = :level
+               JOIN {local_tekoclasstools_shared} s ON s.userid = ctx.instanceid AND ctx.contextlevel = :level
               WHERE s.userid = :userid',
             ['level' => CONTEXT_USER, 'userid' => $userid]
         );
@@ -228,19 +228,19 @@ class provider implements
         $value = get_user_preferences(sala::PREF, null, $userid);
         if ($value !== null) {
             writer::export_user_preference(
-                'local_oksigeniaclasstools',
+                'local_tekoclasstools',
                 sala::PREF,
                 $value,
-                get_string($value ? 'privacy:sala_in' : 'privacy:sala_out', 'local_oksigeniaclasstools')
+                get_string($value ? 'privacy:sala_in' : 'privacy:sala_out', 'local_tekoclasstools')
             );
         }
         $hidden = get_user_preferences(hidden::PREF, null, $userid);
         if ($hidden !== null) {
             writer::export_user_preference(
-                'local_oksigeniaclasstools',
+                'local_tekoclasstools',
                 hidden::PREF,
                 $hidden,
-                get_string('privacy:hidden', 'local_oksigeniaclasstools', $hidden)
+                get_string('privacy:hidden', 'local_tekoclasstools', $hidden)
             );
         }
     }
@@ -255,12 +255,12 @@ class provider implements
         if ($context->contextlevel == CONTEXT_USER) {
             $userlist->add_from_sql(
                 'userid',
-                'SELECT userid FROM {local_oksigeniaclasstools_remote} WHERE userid = :userid',
+                'SELECT userid FROM {local_tekoclasstools_remote} WHERE userid = :userid',
                 ['userid' => $context->instanceid]
             );
             $userlist->add_from_sql(
                 'userid',
-                'SELECT userid FROM {local_oksigeniaclasstools_shared} WHERE userid = :userid',
+                'SELECT userid FROM {local_tekoclasstools_shared} WHERE userid = :userid',
                 ['userid' => $context->instanceid]
             );
             if (self::has_suggestions((int) $context->instanceid)) {
@@ -274,46 +274,46 @@ class provider implements
         $params = ['courseid' => $context->instanceid];
         $userlist->add_from_sql(
             'userid',
-            'SELECT userid FROM {local_oksigeniaclasstools_picks} WHERE courseid = :courseid',
+            'SELECT userid FROM {local_tekoclasstools_picks} WHERE courseid = :courseid',
             $params
         );
         $userlist->add_from_sql(
             'teacherid',
-            'SELECT teacherid FROM {local_oksigeniaclasstools_picks} WHERE courseid = :courseid AND teacherid > 0',
+            'SELECT teacherid FROM {local_tekoclasstools_picks} WHERE courseid = :courseid AND teacherid > 0',
             $params
         );
         $userlist->add_from_sql(
             'userid',
-            'SELECT userid FROM {local_oksigeniaclasstools_state} WHERE courseid = :courseid',
+            'SELECT userid FROM {local_tekoclasstools_state} WHERE courseid = :courseid',
             $params
         );
         $userlist->add_from_sql(
             'userid',
-            'SELECT userid FROM {local_oksigeniaclasstools_uses} WHERE courseid = :courseid',
+            'SELECT userid FROM {local_tekoclasstools_uses} WHERE courseid = :courseid',
             $params
         );
         $userlist->add_from_sql(
             'userid',
-            'SELECT userid FROM {local_oksigeniaclasstools_learnt} WHERE courseid = :courseid',
+            'SELECT userid FROM {local_tekoclasstools_learnt} WHERE courseid = :courseid',
             $params
         );
         $userlist->add_from_sql(
             'userid',
-            'SELECT userid FROM {local_oksigeniaclasstools_live} WHERE courseid = :courseid',
+            'SELECT userid FROM {local_tekoclasstools_live} WHERE courseid = :courseid',
             $params
         );
         $userlist->add_from_sql(
             'userid',
             'SELECT li.userid
-               FROM {local_oksigeniaclasstools_livein} li
-               JOIN {local_oksigeniaclasstools_live} l ON l.id = li.liveid
+               FROM {local_tekoclasstools_livein} li
+               JOIN {local_tekoclasstools_live} l ON l.id = li.liveid
               WHERE l.courseid = :courseid AND li.userid > 0',
             $params
         );
         $userlist->add_from_sql(
             'itemid',
             "SELECT itemid FROM {files}
-              WHERE contextid = :contextid AND component = 'local_oksigeniaclasstools' AND filearea = :area AND filename <> '.'",
+              WHERE contextid = :contextid AND component = 'local_tekoclasstools' AND filearea = :area AND filename <> '.'",
             ['contextid' => $context->id, 'area' => quizimages::AREA]
         );
     }
@@ -332,7 +332,7 @@ class provider implements
                 $row = remote::get((int) $userid);
                 if ($row) {
                     writer::with_context($context)->export_data(
-                        [get_string('privacy:remote', 'local_oksigeniaclasstools')],
+                        [get_string('privacy:remote', 'local_tekoclasstools')],
                         (object) [
                             'enabled' => transform::yesno($row->enabled),
                             'timecreated' => transform::datetime($row->timecreated),
@@ -340,10 +340,10 @@ class provider implements
                     );
                 }
                 // What they shared with the school.
-                $items = \local_oksigeniaclasstools\local\shared::of_user((int) $userid);
+                $items = \local_tekoclasstools\local\shared::of_user((int) $userid);
                 if ($items) {
                     writer::with_context($context)->export_data(
-                        [get_string('privacy:shared', 'local_oksigeniaclasstools')],
+                        [get_string('privacy:shared', 'local_tekoclasstools')],
                         (object) ['items' => array_map(fn($i) => (object) [
                             'kind' => $i->kind,
                             'name' => $i->name,
@@ -360,72 +360,72 @@ class provider implements
                 continue;
             }
             $picks = $DB->get_fieldset_select(
-                'local_oksigeniaclasstools_picks',
+                'local_tekoclasstools_picks',
                 'timecreated',
                 'courseid = ? AND userid = ?',
                 [$context->instanceid, $userid]
             );
             if ($picks) {
                 writer::with_context($context)->export_data(
-                    [get_string('pluginname', 'local_oksigeniaclasstools')],
+                    [get_string('pluginname', 'local_tekoclasstools')],
                     (object) ['picks' => array_map(fn($t) => transform::datetime($t), $picks)]
                 );
             }
-            $kept = $DB->get_records('local_oksigeniaclasstools_state', ['courseid' => $context->instanceid, 'userid' => $userid]);
+            $kept = $DB->get_records('local_tekoclasstools_state', ['courseid' => $context->instanceid, 'userid' => $userid]);
             foreach ($kept as $row) {
                 writer::with_context($context)->export_data(
-                    [get_string('pluginname', 'local_oksigeniaclasstools'), $row->tool],
+                    [get_string('pluginname', 'local_tekoclasstools'), $row->tool],
                     (object) ['data' => json_decode($row->data), 'timemodified' => transform::datetime($row->timemodified)]
                 );
             }
             // The real uses of the tools kept for their stickers: the days of each one.
             $where = ['courseid' => $context->instanceid, 'userid' => $userid];
-            $uses = $DB->get_records('local_oksigeniaclasstools_uses', $where, 'day');
+            $uses = $DB->get_records('local_tekoclasstools_uses', $where, 'day');
             if ($uses) {
                 $bycromo = [];
                 foreach ($uses as $use) {
                     $bycromo[$use->cromo][] = transform::date($use->timecreated);
                 }
                 $path = [
-                    get_string('pluginname', 'local_oksigeniaclasstools'),
-                    get_string('privacy:uses', 'local_oksigeniaclasstools'),
+                    get_string('pluginname', 'local_tekoclasstools'),
+                    get_string('privacy:uses', 'local_tekoclasstools'),
                 ];
                 writer::with_context($context)->export_data($path, (object) ['uses' => $bycromo]);
             }
             // The stickers learned in the guided helps opened in this course.
-            $learnt = $DB->get_records('local_oksigeniaclasstools_learnt', $where, 'timecreated');
+            $learnt = $DB->get_records('local_tekoclasstools_learnt', $where, 'timecreated');
             if ($learnt) {
                 $path = [
-                    get_string('pluginname', 'local_oksigeniaclasstools'),
-                    get_string('privacy:learnt', 'local_oksigeniaclasstools'),
+                    get_string('pluginname', 'local_tekoclasstools'),
+                    get_string('privacy:learnt', 'local_tekoclasstools'),
                 ];
                 $list = array_map(fn($l) => ['cromo' => $l->cromo, 'timecreated' => transform::datetime($l->timecreated)], $learnt);
                 writer::with_context($context)->export_data($path, (object) ['learnt' => array_values($list)]);
             }
             // Live sessions: the ones they opened, and what they answered in the others.
             $opened = $DB->get_records(
-                'local_oksigeniaclasstools_live',
+                'local_tekoclasstools_live',
                 ['courseid' => $context->instanceid, 'userid' => $userid],
                 'timecreated',
                 'id, kind, timecreated'
             );
             $answers = $DB->get_records_sql(
                 'SELECT li.id, l.kind, li.round, li.team, li.answer, li.timecreated
-                   FROM {local_oksigeniaclasstools_livein} li
-                   JOIN {local_oksigeniaclasstools_live} l ON l.id = li.liveid
+                   FROM {local_tekoclasstools_livein} li
+                   JOIN {local_tekoclasstools_live} l ON l.id = li.liveid
                   WHERE l.courseid = ? AND li.userid = ? AND li.round > 0
                ORDER BY li.timecreated',
                 [$context->instanceid, $userid]
             );
             writer::with_context($context)->export_area_files(
-                [get_string('pluginname', 'local_oksigeniaclasstools'), quizimages::AREA],
-                'local_oksigeniaclasstools',
+                [get_string('pluginname', 'local_tekoclasstools'), quizimages::AREA],
+                'local_tekoclasstools',
                 quizimages::AREA,
                 $userid
             );
             if ($opened || $answers) {
                 writer::with_context($context)->export_data(
-                    [get_string('pluginname', 'local_oksigeniaclasstools'), get_string('live', 'local_oksigeniaclasstools')],
+                    [get_string('pluginname', 'local_tekoclasstools'), get_string('live', 'local_tekoclasstools')],
                     (object) [
                         'opened' => array_values(array_map(fn($l) => ['kind' => $l->kind,
                             'timecreated' => transform::datetime($l->timecreated)], $opened)),
@@ -447,32 +447,32 @@ class provider implements
      */
     private static function delete_live(int $courseid, ?array $userids): void {
         global $DB;
-        $ids = $DB->get_fieldset_select('local_oksigeniaclasstools_live', 'id', 'courseid = ?', [$courseid]);
+        $ids = $DB->get_fieldset_select('local_tekoclasstools_live', 'id', 'courseid = ?', [$courseid]);
         if (!$ids) {
             return;
         }
         [$inlive, $liveparams] = $DB->get_in_or_equal($ids);
         if ($userids === null) {
-            $DB->delete_records_select('local_oksigeniaclasstools_livein', "liveid $inlive", $liveparams);
-            $DB->delete_records_select('local_oksigeniaclasstools_live', "id $inlive", $liveparams);
+            $DB->delete_records_select('local_tekoclasstools_livein', "liveid $inlive", $liveparams);
+            $DB->delete_records_select('local_tekoclasstools_live', "id $inlive", $liveparams);
             return;
         }
         [$inuser, $userparams] = $DB->get_in_or_equal($userids);
         $DB->delete_records_select(
-            'local_oksigeniaclasstools_livein',
+            'local_tekoclasstools_livein',
             "liveid $inlive AND userid $inuser",
             array_merge($liveparams, $userparams)
         );
         $theirs = $DB->get_fieldset_select(
-            'local_oksigeniaclasstools_live',
+            'local_tekoclasstools_live',
             'id',
             "courseid = ? AND userid $inuser",
             array_merge([$courseid], $userparams)
         );
         if ($theirs) {
             [$in, $params] = $DB->get_in_or_equal($theirs);
-            $DB->delete_records_select('local_oksigeniaclasstools_livein', "liveid $in", $params);
-            $DB->delete_records_select('local_oksigeniaclasstools_live', "id $in", $params);
+            $DB->delete_records_select('local_tekoclasstools_livein', "liveid $in", $params);
+            $DB->delete_records_select('local_tekoclasstools_live', "id $in", $params);
         }
     }
 
@@ -485,16 +485,16 @@ class provider implements
         global $DB;
         if ($context->contextlevel == CONTEXT_USER) {
             remote::delete((int) $context->instanceid);
-            \local_oksigeniaclasstools\local\shared::delete_user((int) $context->instanceid);
+            \local_tekoclasstools\local\shared::delete_user((int) $context->instanceid);
             self::delete_suggestions((int) $context->instanceid);
         }
         if ($context->contextlevel == CONTEXT_COURSE) {
-            $DB->delete_records('local_oksigeniaclasstools_picks', ['courseid' => $context->instanceid]);
-            $DB->delete_records('local_oksigeniaclasstools_state', ['courseid' => $context->instanceid]);
-            $DB->delete_records('local_oksigeniaclasstools_uses', ['courseid' => $context->instanceid]);
-            $DB->delete_records('local_oksigeniaclasstools_learnt', ['courseid' => $context->instanceid]);
+            $DB->delete_records('local_tekoclasstools_picks', ['courseid' => $context->instanceid]);
+            $DB->delete_records('local_tekoclasstools_state', ['courseid' => $context->instanceid]);
+            $DB->delete_records('local_tekoclasstools_uses', ['courseid' => $context->instanceid]);
+            $DB->delete_records('local_tekoclasstools_learnt', ['courseid' => $context->instanceid]);
             self::delete_live((int) $context->instanceid, null);
-            get_file_storage()->delete_area_files($context->id, 'local_oksigeniaclasstools', quizimages::AREA);
+            get_file_storage()->delete_area_files($context->id, 'local_tekoclasstools', quizimages::AREA);
         }
     }
 
@@ -509,25 +509,25 @@ class provider implements
         foreach ($contextlist->get_contexts() as $context) {
             if ($context->contextlevel == CONTEXT_USER && (int) $context->instanceid === (int) $userid) {
                 remote::delete((int) $userid);
-                \local_oksigeniaclasstools\local\shared::delete_user((int) $userid);
+                \local_tekoclasstools\local\shared::delete_user((int) $userid);
                 self::delete_suggestions((int) $userid);
                 continue;
             }
             if ($context->contextlevel != CONTEXT_COURSE) {
                 continue;
             }
-            $DB->delete_records('local_oksigeniaclasstools_picks', ['courseid' => $context->instanceid, 'userid' => $userid]);
+            $DB->delete_records('local_tekoclasstools_picks', ['courseid' => $context->instanceid, 'userid' => $userid]);
             $DB->set_field(
-                'local_oksigeniaclasstools_picks',
+                'local_tekoclasstools_picks',
                 'teacherid',
                 0,
                 ['courseid' => $context->instanceid, 'teacherid' => $userid]
             );
-            $DB->delete_records('local_oksigeniaclasstools_state', ['courseid' => $context->instanceid, 'userid' => $userid]);
-            $DB->delete_records('local_oksigeniaclasstools_uses', ['courseid' => $context->instanceid, 'userid' => $userid]);
-            $DB->delete_records('local_oksigeniaclasstools_learnt', ['courseid' => $context->instanceid, 'userid' => $userid]);
+            $DB->delete_records('local_tekoclasstools_state', ['courseid' => $context->instanceid, 'userid' => $userid]);
+            $DB->delete_records('local_tekoclasstools_uses', ['courseid' => $context->instanceid, 'userid' => $userid]);
+            $DB->delete_records('local_tekoclasstools_learnt', ['courseid' => $context->instanceid, 'userid' => $userid]);
             self::delete_live((int) $context->instanceid, [$userid]);
-            get_file_storage()->delete_area_files($context->id, 'local_oksigeniaclasstools', quizimages::AREA, $userid);
+            get_file_storage()->delete_area_files($context->id, 'local_tekoclasstools', quizimages::AREA, $userid);
         }
     }
 
@@ -541,7 +541,7 @@ class provider implements
         $context = $userlist->get_context();
         if ($context->contextlevel == CONTEXT_USER && in_array($context->instanceid, $userlist->get_userids())) {
             remote::delete((int) $context->instanceid);
-            \local_oksigeniaclasstools\local\shared::delete_user((int) $context->instanceid);
+            \local_tekoclasstools\local\shared::delete_user((int) $context->instanceid);
             self::delete_suggestions((int) $context->instanceid);
             return;
         }
@@ -550,17 +550,17 @@ class provider implements
         }
         [$insql, $params] = $DB->get_in_or_equal($userlist->get_userids(), SQL_PARAMS_NAMED);
         $params['courseid'] = $context->instanceid;
-        $DB->delete_records_select('local_oksigeniaclasstools_picks', "courseid = :courseid AND userid $insql", $params);
+        $DB->delete_records_select('local_tekoclasstools_picks', "courseid = :courseid AND userid $insql", $params);
         $DB->execute(
-            "UPDATE {local_oksigeniaclasstools_picks} SET teacherid = 0 WHERE courseid = :courseid AND teacherid $insql",
+            "UPDATE {local_tekoclasstools_picks} SET teacherid = 0 WHERE courseid = :courseid AND teacherid $insql",
             $params
         );
-        $DB->delete_records_select('local_oksigeniaclasstools_state', "courseid = :courseid AND userid $insql", $params);
-        $DB->delete_records_select('local_oksigeniaclasstools_uses', "courseid = :courseid AND userid $insql", $params);
-        $DB->delete_records_select('local_oksigeniaclasstools_learnt', "courseid = :courseid AND userid $insql", $params);
+        $DB->delete_records_select('local_tekoclasstools_state', "courseid = :courseid AND userid $insql", $params);
+        $DB->delete_records_select('local_tekoclasstools_uses', "courseid = :courseid AND userid $insql", $params);
+        $DB->delete_records_select('local_tekoclasstools_learnt', "courseid = :courseid AND userid $insql", $params);
         self::delete_live((int) $context->instanceid, $userlist->get_userids());
         foreach ($userlist->get_userids() as $userid) {
-            get_file_storage()->delete_area_files($context->id, 'local_oksigeniaclasstools', quizimages::AREA, $userid);
+            get_file_storage()->delete_area_files($context->id, 'local_tekoclasstools', quizimages::AREA, $userid);
         }
     }
 
@@ -596,7 +596,7 @@ class provider implements
             return;
         }
         writer::with_context($context)->export_data(
-            [get_string('proposal:button', 'local_oksigeniaclasstools')],
+            [get_string('proposal:button', 'local_tekoclasstools')],
             (object) [
                 'proposals' => array_values(array_map(fn($one) => [
                     'screen' => (string) $one->screen,
@@ -625,7 +625,7 @@ class provider implements
         foreach ($DB->get_fieldset_select(proposals::TABLE, 'id', 'userid = ?', [$userid]) as $proposalid) {
             get_file_storage()->delete_area_files(
                 \context_system::instance()->id,
-                'local_oksigeniaclasstools',
+                'local_tekoclasstools',
                 proposals::AREA,
                 (int) $proposalid
             );
