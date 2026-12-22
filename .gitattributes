@@ -5,7 +5,6 @@
 /.gitleaks.toml  export-ignore
 /.gitleaksignore export-ignore
 /.github         export-ignore
-/.githooks       export-ignore
 /build.sh        export-ignore
 /docs            export-ignore
 /provenance      export-ignore

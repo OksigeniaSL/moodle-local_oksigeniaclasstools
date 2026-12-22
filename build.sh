@@ -10,7 +10,7 @@ python3 "$HERE/tools/cq_reserve.py" --check
 python3 "$HERE/tools/strings.py" en "$HERE/app/strings.js" >/dev/null
 mkdir "$TMP/tekoclasstools"
 (cd "$HERE" && git ls-files --cached --others --exclude-standard 2>/dev/null || find . -type f -not -path './.git/*' -not -path './dist/*' | sed 's|^\./||') \
-    | grep -v -E '^(build\.sh|\.gitattributes|\.gitignore|\.gitleaks\.toml|\.gitleaksignore|\.github/|\.githooks/|dist/|docs/|provenance/|tools/)' | while read -r f; do
+    | grep -v -E '^(build\.sh|\.gitattributes|\.gitignore|\.gitleaks\.toml|\.gitleaksignore|\.github/|dist/|docs/|provenance/|tools/)' | while read -r f; do
         mkdir -p "$TMP/tekoclasstools/$(dirname "$f")"; cp "$HERE/$f" "$TMP/tekoclasstools/$f"; done
 mkdir -p "$HERE/dist"
 ZIP="$HERE/dist/local_tekoclasstools-$RELEASE.zip"
